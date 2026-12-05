@@ -92,9 +92,20 @@ where Kofi Emma content legitimately still belongs).
   amber/red/blue shades in components (they break in light mode); for chart libraries use
   `lib/themeColor.ts`. Settings → Appearance: Light / Dark / Match phone (schema v6 moved the old,
   never-chosen `"system"` to `"light"`).
-- **App icon** — `public/icons/icon.svg` and `public/favicon.svg` (identical file): a 512×512
-  square icon, crossed drumsticks over a drumhead, supplied directly by the user (not generated).
-  Referenced from `vite.config.ts`'s PWA manifest and `index.html`.
+- **Real drum photos + no "AI look" (2026-12-05)** — the user asked for real drum photography
+  instead of icons/illustrations, and nothing that looks AI-made. Photos live in `public/photos/`
+  (WebP, ~440 KB total, precached for offline) and are described in `src/data/photos.ts` with
+  photographer credits (shown in Settings → Photo credits). All are from Pexels: free for apps,
+  attribution optional, BUT never usable as a logo/trademark and must not imply endorsement — so
+  only photos with no readable drum/cymbal brand logos and no identifiable people. Use
+  `components/media/PhotoHeader.tsx` for page headers. Avoid: Sparkles/Zap icons, icon-in-a-box
+  tiles, ALL-CAPS "eyebrow" labels above titles, numbered section labels that aren't a sequence,
+  decorative rings/glows, and buzzword copy.
+- **App icon / logo** — `public/icons/icon.svg` (= `public/favicon.svg`): a flat side-on snare
+  drum with a stick, original artwork (2026-12-05, replacing the earlier glowing crossed-sticks
+  icon). Same drawing as `components/media/BrandMark.tsx`; PNGs (`icon-192/512`, maskable,
+  `apple-touch-icon`) are rendered from it. The logo must stay original art — see photo licence.
+  The page title no longer starts with "Kofi Emma" (avoid implying his endorsement).
 - **Wordmark lockup** — `public/brand/wordmark-lockup.svg`: a horizontal icon + "ABELE / DRUMS
   COACH" wordmark, also user-supplied. Copied into the project but **not yet wired into any UI** —
   it's available for a future header/splash/marketing surface, not forced in everywhere per the

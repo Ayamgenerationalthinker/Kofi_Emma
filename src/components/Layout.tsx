@@ -1,3 +1,4 @@
+import { BrandMark } from "./media/BrandMark";
 import { useState, useEffect } from "react";
 import { Link, Outlet } from "react-router-dom";
 import {
@@ -58,7 +59,8 @@ export function Layout() {
           style={{ paddingTop: "var(--safe-area-top)" }}
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
-            <Link to="/" className="flex items-baseline gap-2 leading-tight">
+            <Link to="/" className="flex items-center gap-2 leading-tight">
+              <BrandMark size={28} />
               <span className="font-display text-lg font-bold text-parchment">Abele</span>
               <span className="rounded-full bg-gold-500/15 px-2 py-0.5 text-[11px] font-semibold text-gold-300">
                 Level {state.currentPhaseNumber}

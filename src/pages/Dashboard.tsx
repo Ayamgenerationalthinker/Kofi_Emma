@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Play, Flame, Mic, ChevronRight } from "lucide-react";
+import { Play, Flame, ChevronRight } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
@@ -10,6 +10,7 @@ import { generateTodayLesson, readTodayLesson } from "../services/practicePlanne
 import { shouldShowAccountPrompt, dismissAccountPrompt } from "../services/settingsService";
 import { getExercise } from "../data/curriculum";
 import { loadTimingStore } from "../lib/timingStore";
+import { PHOTOS } from "../data/photos";
 import { AccountSheet } from "../components/account/AccountSheet";
 
 function getGreeting(name?: string): string {
@@ -94,31 +95,43 @@ export function Dashboard() {
         </div>
       </header>
 
-      {/* Spotlight: the one thing to do now */}
-      <section className="stage-hero p-6 md:p-10" aria-labelledby="next-lesson-title">
-        <div className="drumhead-rings -right-24 -top-24 h-72 w-72 md:-right-10 md:-top-32 md:h-[26rem] md:w-[26rem]" aria-hidden="true" />
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
-            <p className="text-sm font-semibold text-charcoal-950/70">
+      {/* The one thing to do now, set on a real drum photo */}
+      <section
+        className="relative isolate overflow-hidden rounded-[1.75rem] bg-[#111] text-white"
+        aria-labelledby="next-lesson-title"
+      >
+        <img
+          src={PHOTOS.sticksOnSnare.src}
+          alt={PHOTOS.sticksOnSnare.alt}
+          className="absolute inset-0 -z-10 h-full w-full object-cover md:left-auto md:w-[58%]"
+          style={{ objectPosition: PHOTOS.sticksOnSnare.focus }}
+          decoding="async"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 to-black/5 md:bg-gradient-to-r md:from-[#111] md:from-40% md:via-[#111]/80 md:via-55% md:to-transparent"
+        />
+        <div className="flex min-h-[420px] flex-col justify-end gap-6 p-6 md:min-h-[340px] md:max-w-[58%] md:justify-center md:p-10">
+          <div>
+            <p className="text-sm font-medium text-white/70">
               Up next · {stage.label} of {totalStages}
             </p>
-            <h2 id="next-lesson-title" className="mt-2 text-[2rem] font-extrabold leading-[1.05] md:text-5xl">
+            <h2 id="next-lesson-title" className="mt-2 text-[2rem] font-bold leading-[1.05] md:text-[2.75rem]">
               {activeExercise?.name ?? "Double Stroke Roll — Open/Close/Open"}
             </h2>
-            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-charcoal-950/75 md:text-base">
+            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/75 md:text-base">
               {activeExercise?.description ?? "Develop clean diddle rebound and smooth tempo modulation."}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
-              <span className="rounded-full bg-charcoal-950/10 px-3 py-1">Target {activeExercise?.targetBpm ?? 80} BPM</span>
-              <span className="rounded-full bg-charcoal-950/10 px-3 py-1">{activeExercise?.durationMinutes ?? 5} min</span>
-            </div>
+            <p className="mt-4 text-sm text-white/70">
+              Target {activeExercise?.targetBpm ?? 80} BPM · {activeExercise?.durationMinutes ?? 5} min
+            </p>
           </div>
 
           <Link
             to={activeExercise?.id ? `/curriculum/${activeExercise.id}` : "/learn"}
-            className="group inline-flex items-center gap-3 self-start rounded-full bg-charcoal-950 py-2 pl-2 pr-6 font-display text-lg font-bold text-parchment shadow-[0_14px_30px_-12px_rgb(var(--c-shadow)/0.8)] transition active:scale-[0.98] md:self-auto"
+            className="group inline-flex items-center gap-3 self-start rounded-full bg-white py-2 pl-2 pr-6 font-display text-lg font-bold text-[#111] transition active:scale-[0.98]"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 transition group-hover:scale-105">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#111] text-white transition group-hover:scale-105">
               <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
             </span>
             Start Lesson
@@ -177,11 +190,19 @@ export function Dashboard() {
 
           {/* Timing check */}
           <Link to="/timing-coach" className="panel group flex items-center gap-5 p-5 transition hover:bg-charcoal-900">
-            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-ember-500/15 text-ember-400">
-              {lastTake ? (
-                <span className="font-display text-2xl font-bold">{lastTake.accuracyPercent}%</span>
-              ) : (
-                <Mic className="h-7 w-7" aria-hidden="true" />
+            <div className="relative isolate flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-2xl">
+              <img
+                src={PHOTOS.stageLights.srcSmall}
+                alt=""
+                className="absolute inset-0 -z-10 h-full w-full object-cover"
+                style={{ objectPosition: PHOTOS.stageLights.focus }}
+                loading="lazy"
+                decoding="async"
+              />
+              {lastTake && (
+                <span className="flex h-full w-full items-center justify-center bg-black/55 font-display text-xl font-bold text-white">
+                  {lastTake.accuracyPercent}%
+                </span>
               )}
             </div>
             <div className="min-w-0 flex-1">
