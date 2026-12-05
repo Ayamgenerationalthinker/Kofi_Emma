@@ -4,8 +4,7 @@ import { DOUBLE_BASS_EXERCISES, type DoubleBassExercise, getDoubleBassExercisesB
 import { AudioEngine } from "../audio/AudioEngine";
 import { MetronomeEngine, clampBpm } from "../audio/MetronomeEngine";
 import { useAppContext } from "../context/AppContext";
-import { recordAttempt } from "../services/performanceAnalysisService";
-import { newId } from "../lib/localDb";
+import { logFreePractice } from "../services/freePracticeService";
 
 export function DoubleBassSchool() {
   const { user } = useAppContext();
@@ -96,14 +95,7 @@ export function DoubleBassSchool() {
 
   const handleLogSession = () => {
     if (!user) return;
-    recordAttempt({
-      clientAttemptId: newId(),
-      exerciseId: "P1-E04",
-      cleanBpm: bpm,
-      accuracy: 92,
-      durationMinutes: Math.max(1, Math.round(practiceSeconds / 60)),
-      notes: `Double Bass Lab: ${selectedExercise.name} (Level ${selectedLevel} @ ${bpm} BPM, ${practiceSeconds}s)`,
-    });
+    logFreePractice({ timezone: user.timezone || "UTC", seconds: practiceSeconds });
     setSessionLogged(true);
   };
 

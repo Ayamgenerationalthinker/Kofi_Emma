@@ -3,8 +3,7 @@ import { Play, Square, FastForward, Volume2, VolumeX, ShieldCheck } from "lucide
 import { AudioEngine } from "../audio/AudioEngine";
 import { MetronomeEngine, clampBpm } from "../audio/MetronomeEngine";
 import { getMeasureStructure, getMeterDefinition, type TimeSignature, type Subdivision } from "../audio/meter";
-import { recordAttempt } from "../services/performanceAnalysisService";
-import { newId } from "../lib/localDb";
+import { logFreePractice } from "../services/freePracticeService";
 import { useAppContext } from "../context/AppContext";
 
 export function TempoBuilder() {
@@ -102,14 +101,7 @@ export function TempoBuilder() {
 
     // Record session data if practiced for more than 10 seconds
     if (totalSecondsElapsed > 10 && user) {
-      recordAttempt({
-        clientAttemptId: newId(),
-        exerciseId: "P1-E04", // General timing attempt
-        cleanBpm: highestBpm,
-        accuracy: 92,
-        durationMinutes: Math.max(1, Math.round(totalSecondsElapsed / 60)),
-        notes: `Tempo Builder: ${startBpm} -> ${highestBpm} BPM (${totalSecondsElapsed}s)`,
-      });
+      logFreePractice({ timezone: user.timezone || "UTC", seconds: totalSecondsElapsed });
     }
   };
 

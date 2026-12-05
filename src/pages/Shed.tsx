@@ -27,8 +27,7 @@ import { AudioEngine } from "../audio/AudioEngine";
 import { MetronomeEngine, clampBpm } from "../audio/MetronomeEngine";
 import { getMeasureStructure, getMeterDefinition, type TimeSignature, type Subdivision } from "../audio/meter";
 import { useAppContext } from "../context/AppContext";
-import { recordAttempt } from "../services/performanceAnalysisService";
-import { newId } from "../lib/localDb";
+import { logFreePractice } from "../services/freePracticeService";
 
 type FilterValue = "All" | "Favorites" | (typeof VIDEO_CATEGORIES)[number];
 type ShedStyle = "Gospel" | "Praise" | "Worship" | "Highlife" | "Afro-Gospel";
@@ -218,14 +217,7 @@ export function Shed() {
     if (audioEngineRef.current) audioEngineRef.current.setVolume(80);
 
     if (elapsedSeconds > 15 && user) {
-      recordAttempt({
-        clientAttemptId: newId(),
-        exerciseId: "P1-E04",
-        cleanBpm: bpm,
-        accuracy: 92,
-        durationMinutes: Math.max(1, Math.round(elapsedSeconds / 60)),
-        notes: `Shed Session: ${selectedStyle} (${selectedMeter} @ ${bpm} BPM, ${elapsedSeconds}s)`,
-      });
+      logFreePractice({ timezone: user.timezone || "UTC", seconds: elapsedSeconds });
     }
   };
 
