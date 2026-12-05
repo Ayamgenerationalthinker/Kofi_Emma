@@ -8,20 +8,22 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.svg", "robots.txt"],
+      includeAssets: ["favicon.svg", "robots.txt", "icons/apple-touch-icon.png"],
       manifest: {
         name: "Abele Drums Coach",
         short_name: "Abele Drums Coach",
         description:
-          "Premium Ghanaian gospel drum practice coach. 100% client-side — your practice data never leaves this device.",
+          "Learn drums from beginner to professional: lessons, rudiments and a timing coach for Ghanaian gospel drummers.",
         theme_color: "#F6F7F9",
         background_color: "#F6F7F9",
         display: "standalone",
         orientation: "portrait",
         start_url: "/",
         icons: [
+          { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
           { src: "icons/icon.svg", sizes: "any", type: "image/svg+xml" },
-          { src: "icons/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
+          { src: "icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
       workbox: {
@@ -30,6 +32,8 @@ export default defineConfig({
         // so a plain cache-first precache of the build output is all that
         // is required for full offline use.
         navigateFallback: "/index.html",
+        // The drum photos are part of the look, so they are precached for offline use too.
+        globPatterns: ["**/*.{js,css,html,svg,png,webp,woff2}"],
       },
     }),
   ],

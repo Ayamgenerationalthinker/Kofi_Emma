@@ -1,3 +1,5 @@
+import { PhotoHeader } from "../components/media/PhotoHeader";
+import { PHOTOS } from "../data/photos";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
@@ -243,13 +245,10 @@ export function TimingCoach() {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="pt-2">
-        <h1 className="text-[1.75rem] font-bold leading-tight md:text-4xl">Timing Coach</h1>
-        <p className="mt-1 max-w-2xl text-sm text-parchment/60">
-          Play along with the click on a practice pad or snare. The app listens through your microphone and shows you
-          exactly where your timing drifts, then tells you what to work on next.
-        </p>
-      </div>
+      <PhotoHeader photo={PHOTOS.stageLights} title="Timing Coach" className="mt-2">
+        Play along with the click on a practice pad or snare. The app listens through your microphone and shows you exactly
+        where your timing drifts, then tells you what to work on next.
+      </PhotoHeader>
 
       {error && (
         <div role="alert" className="flex items-start gap-3 rounded-2xl border border-danger/50 bg-danger/10 p-4 text-sm text-parchment">

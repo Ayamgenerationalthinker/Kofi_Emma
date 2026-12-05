@@ -5,15 +5,9 @@ import {
   ArrowLeft,
   Play,
   Square,
-  Sparkles,
-  HelpCircle,
-  Volume2,
   CheckCircle2,
-  Layers,
-  Flame,
   ArrowRight,
   BookOpen,
-  Award,
 } from "lucide-react";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
 import { getDb } from "../lib/localDb";
@@ -176,18 +170,17 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       <BackLink />
 
       {/* Lesson Header */}
-      <header className="rounded-3xl border border-gold-500/40 bg-gradient-to-br from-charcoal-900 via-charcoal-900 to-charcoal-950 p-6 md:p-8 shadow-2xl">
+      <header className="panel p-6 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-gold-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-300">
-              {phase?.title}
+            <span className="text-sm text-parchment/55">
+              {phase?.title.replace(" — ", ": ")} · {exercise.styleLabel}
             </span>
-            <span className="text-xs text-parchment/50">&middot; {exercise.styleLabel}</span>
           </div>
           <StatusBadge status={progress?.status ?? "AVAILABLE"} />
         </div>
 
-        <h1 className="mt-3 text-2xl font-black text-parchment md:text-4xl">{exercise.name}</h1>
+        <h1 className="mt-3 text-[1.75rem] font-bold leading-tight text-parchment md:text-4xl">{exercise.name}</h1>
         <p className="mt-2 text-sm text-parchment/80 leading-relaxed">{exercise.description}</p>
 
         {/* Source Attribution Tag */}
@@ -205,10 +198,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
 
       {/* 1. UNDERSTAND & WHY */}
       <section className="panel p-6 shadow-md">
-        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-          <Sparkles className="h-4 w-4" /> 1. Understand & Purpose
-        </div>
-        <h2 className="mt-1 text-base font-bold text-parchment">Why You Are Learning This</h2>
+<h2 className="font-display text-lg font-bold text-parchment">Why you are learning this</h2>
         <p className="mt-2 text-sm text-parchment/80 leading-relaxed">{exercise.purpose}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -226,9 +216,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       {/* 2. LISTEN & VISUALIZE */}
       <section className="panel p-6 shadow-md">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-            <Volume2 className="h-4 w-4" /> 2. Sticking & Visualizer
-          </div>
+<h2 className="font-display text-lg font-bold text-parchment">Sticking</h2>
           <span className="text-xs font-bold text-parchment/60">
             {exercise.timeSignature} &middot; {exercise.subdivision}
           </span>
@@ -258,9 +246,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       {/* 3. INTERACTIVE PRACTICE ENGINE */}
       <section className="rounded-3xl border border-gold-500/30 bg-charcoal-900/90 p-6 md:p-8 shadow-xl">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-            <Flame className="h-4 w-4 text-warning" /> 3. Interactive Practice Engine
-          </div>
+<h2 className="font-display text-lg font-bold text-parchment">Play it</h2>
           {isPlaying && (
             <span className="flex items-center gap-1.5 rounded-full bg-success/20 px-3 py-1 text-xs font-bold text-success animate-pulse">
               <span className="h-2 w-2 rounded-full bg-success" />
@@ -318,16 +304,12 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       {/* 4. TECHNIQUE & COMMON MISTAKES */}
       <section className="grid gap-4 sm:grid-cols-2">
         <div className="panel p-5">
-          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-            <Sparkles className="h-4 w-4" /> Technique Keys
-          </div>
+<h2 className="font-display text-lg font-bold text-parchment">Technique</h2>
           <p className="mt-2 text-xs text-parchment/80 leading-relaxed">{exercise.techniqueNotes}</p>
         </div>
 
         <div className="panel p-5">
-          <div className="flex items-center gap-2 font-display text-base font-bold text-warning">
-            <HelpCircle className="h-4 w-4" /> Common Mistakes
-          </div>
+          <h2 className="font-display text-lg font-bold text-parchment">Common mistakes</h2>
           <ul className="mt-2 space-y-1.5 text-xs text-parchment/70 list-disc list-inside leading-relaxed">
             {exercise.commonMistakes.map((mistake, idx) => (
               <li key={idx}>{mistake}</li>
@@ -339,10 +321,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       {/* 5. MUSICAL APPLICATION */}
       {exercise.applications && exercise.applications.length > 0 && (
         <section className="rounded-2xl border border-gold-500/30 bg-charcoal-900/60 p-6">
-          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-            <Layers className="h-4 w-4" /> 5. Musical Drum Set Application
-          </div>
-          <h3 className="mt-1 text-sm font-bold text-parchment">Apply It on the Kit</h3>
+<h2 className="font-display text-lg font-bold text-parchment">On the kit</h2>
           <p className="mt-1 text-xs text-parchment/70">
             Take this pattern from the practice pad to the drum set:
           </p>
@@ -367,9 +346,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
 
       {/* 6. MASTERY CRITERIA & UNLOCK NEXT */}
       <section className="rounded-3xl border border-gold-500/40 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8 shadow-xl">
-        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-          <Award className="h-4 w-4" /> 6. Mastery & Progression
-        </div>
+<h2 className="font-display text-lg font-bold text-parchment">When it's mastered</h2>
 
         <div className="mt-4 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
@@ -412,7 +389,7 @@ function BackLink() {
       to="/learn"
       className="inline-flex items-center gap-1.5 text-xs font-bold text-parchment/60 hover:text-gold-400 transition-colors"
     >
-      <ArrowLeft className="h-4 w-4" /> Back to Learning Journey
+      <ArrowLeft className="h-4 w-4" /> Learn
     </Link>
   );
 }

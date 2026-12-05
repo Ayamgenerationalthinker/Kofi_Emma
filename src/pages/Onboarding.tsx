@@ -1,3 +1,5 @@
+import { PHOTOS } from "../data/photos";
+import { BrandMark } from "../components/media/BrandMark";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createUser } from "../services/profileService";
@@ -78,7 +80,17 @@ export function Onboarding() {
 
       {step === 0 && (
         <OnboardingScreen>
-          <h1 className="text-3xl font-black tracking-tight">Your rhythm starts here.</h1>
+          <div className="relative mb-8 h-60 overflow-hidden rounded-[1.75rem]">
+            <img
+              src={PHOTOS.stageLights.src}
+              alt={PHOTOS.stageLights.alt}
+              className="h-full w-full object-cover"
+              style={{ objectPosition: PHOTOS.stageLights.focus }}
+            />
+            
+          </div>
+          <BrandMark size={44} />
+          <h1 className="mt-4 text-3xl font-bold tracking-tight">Your rhythm starts here.</h1>
           <p className="mt-2 text-parchment/60">You don't need to be a drummer yet.</p>
           <label className="mt-8 block">
             <span className="mb-1 block text-sm text-parchment/60">What should we call you?</span>
