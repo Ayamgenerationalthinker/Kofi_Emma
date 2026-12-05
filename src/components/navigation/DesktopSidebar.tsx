@@ -1,3 +1,4 @@
+import { BrandMark } from "../media/BrandMark";
 import { NavLink } from "react-router-dom";
 import {
   Home,
@@ -7,7 +8,6 @@ import {
   Timer,
   CalendarDays,
   Settings,
-  Drum,
   Mic,
   User as UserIcon,
 } from "lucide-react";
@@ -80,9 +80,7 @@ export function DesktopSidebar() {
       <div className="flex flex-col space-y-6 p-5">
         {/* Brand Header */}
         <div className="flex items-center gap-3 px-1 pt-1">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_8px_20px_-8px_rgb(var(--c-ember-500)/0.7)]">
-            <Drum className="h-5 w-5" />
-          </div>
+          <BrandMark size={40} className="shrink-0" />
           <div>
             <p className="font-display text-lg font-bold leading-none text-parchment">Abele</p>
             <p className="mt-0.5 text-xs text-parchment/50">Drums Coach</p>

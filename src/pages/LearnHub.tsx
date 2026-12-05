@@ -1,14 +1,13 @@
+import { PhotoHeader } from "../components/media/PhotoHeader";
+import { PHOTOS } from "../data/photos";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  BookOpen,
-  Drum,
   ChevronDown,
   ChevronRight,
   Lock,
   CheckCircle2,
   Play,
-  PlayCircle,
   ArrowRight,
 } from "lucide-react";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
@@ -56,12 +55,11 @@ export function LearnHub() {
   return (
     <div className="mx-auto max-w-4xl space-y-8 pb-8">
       {/* Header */}
-      <header className="pt-2">
-        <h1 className="text-[1.75rem] font-bold leading-tight text-parchment md:text-4xl">Your journey</h1>
-        <p className="mt-1 max-w-xl text-sm text-parchment/60">
-          From your first grip to leading praise on a live church stage. Master each stage to unlock the next.
-        </p>
-        <div className="mt-5">
+      <PhotoHeader photo={PHOTOS.stageKit} title="Your journey">
+        From your first grip to leading praise on a live church stage. Master each stage to unlock the next.
+      </PhotoHeader>
+      <div>
+        <div>
           <div className="flex items-baseline justify-between text-sm">
             <span className="font-semibold text-parchment">
               Stage {currentActivePhase.number} of {lastStage}
@@ -74,7 +72,7 @@ export function LearnHub() {
             <div className="h-full rounded-full bg-gradient-to-r from-gold-400 to-ember-500" style={{ width: `${Math.max(overallPercent, 1.5)}%` }} />
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Continue */}
       {next && (
@@ -223,18 +221,16 @@ export function LearnHub() {
           {/* 40 PAS Rudiments */}
           <Link
             to="/rudiments"
-            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
+            className="panel group flex flex-col justify-between overflow-hidden transition hover:bg-charcoal-900"
           >
-            <div>
-              <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
-                <Drum className="h-5 w-5" />
-              </div>
-              <h3 className="mt-3 text-sm font-bold text-parchment">40 PAS Rudiments School</h3>
+            <img src={PHOTOS.snareStudio.srcSmall} alt="" className="h-36 w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: PHOTOS.snareStudio.focus }} loading="lazy" decoding="async" />
+            <div className="px-5 pt-4">
+              <h3 className="text-sm font-bold text-parchment">The 40 rudiments</h3>
               <p className="mt-1 text-xs text-parchment/60">
-                The authoritative international rudiments with Open-Close-Open tempo development.
+                Every standard rudiment with a full method: accents, inversions, grooves and fills.
               </p>
             </div>
-            <div className="mt-4 text-xs font-bold text-gold-400 flex items-center gap-1">
+            <div className="mt-4 flex items-center gap-1 px-5 pb-5 text-xs font-bold text-gold-400">
               Explore Rudiments <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>
@@ -242,17 +238,15 @@ export function LearnHub() {
 
 
           {/* Video study */}
-          <Link to="/videos" className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900">
-            <div>
-              <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
-                <PlayCircle className="h-5 w-5" />
-              </div>
-              <h3 className="mt-3 text-sm font-bold text-parchment">Video study</h3>
+          <Link to="/videos" className="panel group flex flex-col justify-between overflow-hidden transition hover:bg-charcoal-900">
+            <img src={PHOTOS.stageLights.srcSmall} alt="" className="h-36 w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: PHOTOS.stageLights.focus }} loading="lazy" decoding="async" />
+            <div className="px-5 pt-4">
+              <h3 className="text-sm font-bold text-parchment">Video study</h3>
               <p className="mt-1 text-xs text-parchment/60">
                 Watch Kofi Emma play and note what you hear: grooves, fills, and how he serves the song.
               </p>
             </div>
-            <div className="mt-4 text-xs font-bold text-gold-400 flex items-center gap-1">
+            <div className="mt-4 flex items-center gap-1 px-5 pb-5 text-xs font-bold text-gold-400">
               Study Videos <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>
@@ -260,18 +254,16 @@ export function LearnHub() {
           {/* Drummer's Library */}
           <Link
             to="/library"
-            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
+            className="panel group flex flex-col justify-between overflow-hidden transition hover:bg-charcoal-900"
           >
-            <div>
-              <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
-                <BookOpen className="h-5 w-5" />
-              </div>
-              <h3 className="mt-3 text-sm font-bold text-parchment">Drummer's Library</h3>
+            <img src={PHOTOS.blueToms.srcSmall} alt="" className="h-36 w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: PHOTOS.blueToms.focus }} loading="lazy" decoding="async" />
+            <div className="px-5 pt-4">
+              <h3 className="text-sm font-bold text-parchment">Drummer's Library</h3>
               <p className="mt-1 text-xs text-parchment/60">
                 Short reads on musicality, serving the church, Ghanaian heritage and technique.
               </p>
             </div>
-            <div className="mt-4 text-xs font-bold text-gold-400 flex items-center gap-1">
+            <div className="mt-4 flex items-center gap-1 px-5 pb-5 text-xs font-bold text-gold-400">
               Read Articles <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>

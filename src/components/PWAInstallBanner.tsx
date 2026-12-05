@@ -1,5 +1,6 @@
+import { BrandMark } from "./media/BrandMark";
 import { useState, useEffect } from "react";
-import { Download, X, Smartphone } from "lucide-react";
+import { Download, X } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -93,9 +94,7 @@ export function PWAInstallBanner() {
     <div className="fixed bottom-20 left-4 right-4 z-40 mx-auto max-w-lg rounded-2xl border border-gold-500/50 bg-charcoal-900/95 p-4 shadow-2xl backdrop-blur-md transition-all duration-300 sm:bottom-6">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400">
-            <Smartphone className="h-6 w-6" />
-          </div>
+          <BrandMark size={44} className="shrink-0" />
           <div>
             <h4 className="text-sm font-bold text-parchment">Install Abele Drums Coach</h4>
             <p className="mt-0.5 text-xs text-parchment/70">

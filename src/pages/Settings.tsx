@@ -1,3 +1,4 @@
+import { PHOTO_CREDITS, pexelsUrl } from "../data/photos";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Download, Upload, Trash2, BellRing, ExternalLink, Cloud, CloudOff, Timer, CalendarDays, Award } from "lucide-react";
@@ -240,6 +241,20 @@ export function Settings() {
       </SettingsSection>
 
       {saveMessage && <p className="text-sm text-parchment/60">{saveMessage}</p>}
+
+      <SettingsSection title="Photo credits">
+        <p className="mb-3 text-sm text-parchment/60">Drum photography from Pexels, used under the Pexels License.</p>
+        <ul className="space-y-1.5 text-sm">
+          {PHOTO_CREDITS.map((p) => (
+            <li key={p.pexelsId}>
+              <a href={pexelsUrl(p)} target="_blank" rel="noopener noreferrer" className="text-parchment/80 underline-offset-2 hover:underline">
+                {p.alt}
+              </a>
+              <span className="text-parchment/50"> by {p.photographer}</span>
+            </li>
+          ))}
+        </ul>
+      </SettingsSection>
 
       <SettingsSection title="Data">
         <p className="mb-3 text-sm text-parchment/60">
