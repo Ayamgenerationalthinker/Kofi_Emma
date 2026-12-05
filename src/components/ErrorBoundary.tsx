@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-charcoal-950 px-6 text-center text-parchment">
-        <AlertTriangle className="h-10 w-10 text-red-400" aria-hidden="true" />
+        <AlertTriangle className="h-10 w-10 text-danger" aria-hidden="true" />
         <h1 className="text-xl font-bold">Something went wrong.</h1>
         <p className="max-w-sm text-sm text-parchment/60">
           Your practice data is safe — it lives in this browser's storage, not in this screen. Reloading usually fixes it.

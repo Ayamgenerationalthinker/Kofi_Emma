@@ -116,7 +116,7 @@ export function Dashboard() {
 
           <Link
             to={activeExercise?.id ? `/curriculum/${activeExercise.id}` : "/learn"}
-            className="group inline-flex items-center gap-3 self-start rounded-full bg-charcoal-950 py-2 pl-2 pr-6 font-display text-lg font-bold text-parchment shadow-[0_14px_30px_-12px_rgb(11_9_7/0.8)] transition active:scale-[0.98] md:self-auto"
+            className="group inline-flex items-center gap-3 self-start rounded-full bg-charcoal-950 py-2 pl-2 pr-6 font-display text-lg font-bold text-parchment shadow-[0_14px_30px_-12px_rgb(var(--c-shadow)/0.8)] transition active:scale-[0.98] md:self-auto"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 transition group-hover:scale-105">
               <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function Dashboard() {
                 <span
                   className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                     step.current
-                      ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_16px_rgb(232_169_59/0.5)]"
+                      ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_16px_rgb(var(--c-gold-500)/0.5)]"
                       : "bg-charcoal-800 text-parchment/60"
                   }`}
                 >
@@ -231,11 +231,11 @@ function StageRing({ value }: { value: number }) {
       <svg viewBox="0 0 72 72" className="h-full w-full -rotate-90">
         <defs>
           <linearGradient id="stage-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F2C45C" />
-            <stop offset="100%" stopColor="#E0612B" />
+            <stop offset="0%" style={{ stopColor: "rgb(var(--c-gold-400))" }} />
+            <stop offset="100%" style={{ stopColor: "rgb(var(--c-ember-500))" }} />
           </linearGradient>
         </defs>
-        <circle cx="36" cy="36" r={r} fill="none" stroke="rgb(255 228 196 / 0.08)" strokeWidth="6" />
+        <circle cx="36" cy="36" r={r} fill="none" style={{ stroke: "rgb(var(--c-line) / 0.1)" }} strokeWidth="6" />
         <circle
           cx="36"
           cy="36"

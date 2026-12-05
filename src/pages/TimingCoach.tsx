@@ -403,7 +403,7 @@ export function TimingCoach() {
                 {phase === "results" ? "Start another take" : "Start take"}
               </button>
               {!calibration && (
-                <p className="mt-2 text-center text-xs text-amber-300">
+                <p className="mt-2 text-center text-xs text-warning">
                   Calibrate once first for accurate numbers — it takes 6 seconds.
                 </p>
               )}
@@ -506,7 +506,7 @@ function LiveTake({
             return (
               <span
                 key={i}
-                className={`absolute top-2 bottom-2 w-1 -translate-x-1/2 rounded-full ${ok ? "bg-success" : "bg-amber-400"}`}
+                className={`absolute top-2 bottom-2 w-1 -translate-x-1/2 rounded-full ${ok ? "bg-success" : "bg-warning"}`}
                 style={{ left: `${x}%`, opacity: fresh ? 1 : 0.25 + (0.6 * i) / Math.max(1, liveHits.length) }}
               />
             );
@@ -548,7 +548,7 @@ function InputMeter({ level }: { level: number }) {
 
 const TONE_STYLES: Record<FeedbackTone, string> = {
   good: "border-success/40 bg-success/10",
-  warn: "border-amber-500/40 bg-amber-500/10",
+  warn: "border-warning/40 bg-warning/10",
   info: "border-charcoal-700 bg-charcoal-950/60",
 };
 
@@ -565,7 +565,7 @@ function Results({
 }) {
   const heard = report.hits.length;
   return (
-    <section className="panel p-5 shadow-[inset_0_0_0_1px_rgb(232_169_59/0.25)] md:p-7">
+    <section className="panel p-5 shadow-[inset_0_0_0_1px_rgb(var(--c-gold-500)/0.25)] md:p-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm text-gold-300">
@@ -660,7 +660,7 @@ function HitChart({ report }: { report: TimingReport }) {
       <figcaption className="flex justify-between text-[11px] font-semibold text-parchment/50">
         <span>Every note, start → end</span>
         <span>
-          <span className="text-success">●</span> on time &nbsp; <span className="text-amber-400">●</span> off
+          <span className="text-success">●</span> on time &nbsp; <span className="text-warning">●</span> off
         </span>
       </figcaption>
       <svg
@@ -683,7 +683,7 @@ function HitChart({ report }: { report: TimingReport }) {
             cx={x(h.noteIndex)}
             cy={y(h.offsetMs)}
             r={3}
-            className={Math.abs(h.offsetMs) <= report.toleranceMs ? "fill-success" : "fill-amber-400"}
+            className={Math.abs(h.offsetMs) <= report.toleranceMs ? "fill-success" : "fill-warning"}
           />
         ))}
       </svg>
@@ -706,7 +706,7 @@ function PositionBreakdown({ report }: { report: TimingReport }) {
               <div className="relative h-3 rounded-full bg-charcoal-800">
                 <div className="absolute inset-y-0 left-1/2 w-px bg-parchment/40" />
                 <div
-                  className={`absolute inset-y-0 rounded-full ${Math.abs(p.meanOffsetMs) <= 10 ? "bg-success" : "bg-amber-400"}`}
+                  className={`absolute inset-y-0 rounded-full ${Math.abs(p.meanOffsetMs) <= 10 ? "bg-success" : "bg-warning"}`}
                   style={clamped < 0 ? { right: "50%", width: `${pct}%` } : { left: "50%", width: `${pct}%` }}
                 />
               </div>
@@ -750,12 +750,12 @@ function CalibrationCard({
           Delay: {calibration.latencyMs} ms
         </p>
       ) : (
-        <p className="mt-3 text-sm font-semibold text-amber-300">Not calibrated yet</p>
+        <p className="mt-3 text-sm font-semibold text-warning">Not calibrated yet</p>
       )}
 
       {calibration?.clickLeaks && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-parchment/80">
-          <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs text-parchment/80">
+          <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
           The mic can hear the click through the speaker, so it may count clicks as your hits. Use wired earphones for
           your takes (best), or lower the click volume.
         </div>
@@ -814,7 +814,7 @@ function History({ sessions }: { sessions: TimingSession[] }) {
               </p>
             </div>
             <span
-              className={`text-base font-black ${s.accuracyPercent >= 90 ? "text-success" : s.accuracyPercent >= 75 ? "text-gold-300" : "text-amber-400"}`}
+              className={`text-base font-black ${s.accuracyPercent >= 90 ? "text-success" : s.accuracyPercent >= 75 ? "text-gold-300" : "text-warning"}`}
             >
               {s.accuracyPercent}%
             </span>

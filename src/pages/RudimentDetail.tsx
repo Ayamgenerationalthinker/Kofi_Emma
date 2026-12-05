@@ -275,11 +275,11 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                     isActive
                       ? "scale-110 border-gold-400 bg-gold-500/30 shadow-lg shadow-gold-500/30 text-gold-300"
                       : isAccent
-                      ? "border-amber-500/60 bg-amber-500/10 text-amber-300"
+                      ? "border-warning/40 bg-warning/10 text-warning"
                       : "border-charcoal-700 bg-charcoal-900/70 text-parchment",
                   ].join(" ")}
                 >
-                  {isAccent && <span className="text-[10px] font-bold text-amber-400">&gt;</span>}
+                  {isAccent && <span className="text-[10px] font-bold text-warning">&gt;</span>}
                   <span className={[
                     "font-display font-black",
                     isGrace ? "text-sm sm:text-base" : "text-xl sm:text-2xl",
@@ -383,7 +383,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
               <button
                 type="button"
                 onClick={stopPlayback}
-                className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-amber-500 px-8 py-3 text-sm font-black text-charcoal-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95"
+                className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-warning px-8 py-3 text-sm font-black text-charcoal-950 shadow-lg shadow-warning/20 hover:bg-warning active:scale-95"
               >
                 <Square className="h-4 w-4 fill-current" />
                 STOP
