@@ -1,38 +1,45 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   darkMode: "class",
   theme: {
     extend: {
+      // Every brand colour is a CSS variable ("R G B") defined per theme in
+      // src/theme.css, so the whole look can change without touching
+      // components. Keys are semantic despite the historic names:
+      //   charcoal = surfaces (950 page … 500 strong line)
+      //   parchment = ink (main text)
+      //   gold = primary accent (300/400 = accent TEXT, 500 = fill, 600 = pressed)
+      //   ember = secondary accent
       colors: {
-        // Abele Drums Coach palette — the exact named colors from the
-        // product's visual-direction spec. Existing scale keys (charcoal/
-        // gold/parchment) are kept as-is (28 files already reference them)
-        // so this is a value swap, not a rename.
-        // "Stage night" (2026-12-05): the darks are warmed from neutral
-        // grey toward a stage at night, so every surface sits under the
-        // same amber light. Same keys, warmer values.
         charcoal: {
-          950: "#0B0907", // Stage black
-          900: "#16110D", // Panel
-          800: "#211912", // Raised
-          700: "#2E241B",
-          600: "#43362A",
+          950: v("charcoal-950"),
+          900: v("charcoal-900"),
+          800: v("charcoal-800"),
+          700: v("charcoal-700"),
+          600: v("charcoal-600"),
+          500: v("charcoal-500"),
         },
         gold: {
-          400: "#F2C45C", // Amber Highlight
-          500: "#D9A441", // Abele Gold
-          600: "#B88328",
+          300: v("gold-300"),
+          400: v("gold-400"),
+          500: v("gold-500"),
+          600: v("gold-600"),
+          950: v("gold-950"),
         },
         ember: {
-          400: "#F0814D",
-          500: "#E0612B", // Ember — heat accent next to gold
-          600: "#B9461A",
+          400: v("ember-400"),
+          500: v("ember-500"),
+          600: v("ember-600"),
         },
-        parchment: "#F5F1E8", // Warm Ivory
-        sand: "#A9A398", // Muted Sand
-        success: "#6FAF7B", // Muted Green
-        danger: "#C96B63", // Muted Red
+        parchment: v("parchment"),
+        sand: v("sand"),
+        success: v("success"),
+        warning: v("warning"),
+        info: v("info"),
+        danger: v("danger"),
       },
       fontFamily: {
         // Bundled with the app (@fontsource) so they work offline.

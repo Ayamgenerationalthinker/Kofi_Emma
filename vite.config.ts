@@ -14,8 +14,8 @@ export default defineConfig({
         short_name: "Abele Drums Coach",
         description:
           "Premium Ghanaian gospel drum practice coach. 100% client-side — your practice data never leaves this device.",
-        theme_color: "#0B0907",
-        background_color: "#0B0907",
+        theme_color: "#F6F7F9",
+        background_color: "#F6F7F9",
         display: "standalone",
         orientation: "portrait",
         start_url: "/",

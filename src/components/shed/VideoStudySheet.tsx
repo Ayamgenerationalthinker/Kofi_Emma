@@ -62,7 +62,7 @@ export function VideoStudySheet({ video, open, onClose }: { video: KofiEmmaVideo
             onClick={handleFavorite}
             aria-pressed={favorite}
             aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
-            className={["flex h-11 w-11 shrink-0 items-center justify-center rounded-full border", favorite ? "border-red-500 text-red-400" : "border-charcoal-600 text-parchment/50"].join(" ")}
+            className={["flex h-11 w-11 shrink-0 items-center justify-center rounded-full border", favorite ? "border-danger/50 text-danger" : "border-charcoal-600 text-parchment/50"].join(" ")}
           >
             <Heart className={favorite ? "h-5 w-5 fill-current" : "h-5 w-5"} />
           </button>

@@ -3,13 +3,12 @@ import { Link } from "react-router-dom";
 import {
   BookOpen,
   Drum,
-  Footprints,
   ChevronDown,
   ChevronRight,
   Lock,
   CheckCircle2,
   Play,
-  Flame,
+  PlayCircle,
   ArrowRight,
 } from "lucide-react";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
@@ -83,7 +82,7 @@ export function LearnHub() {
           to={`/curriculum/${next.exercise.id}`}
           className="panel group flex items-center gap-4 p-4 transition hover:bg-charcoal-900 md:p-5"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_8px_22px_-8px_rgb(224_97_43/0.7)]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_8px_22px_-8px_rgb(var(--c-ember-500)/0.7)]">
             <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
@@ -122,10 +121,10 @@ export function LearnHub() {
                     phase.isComplete
                       ? "bg-success text-charcoal-950"
                       : phase.isCurrent
-                        ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_24px_rgb(232_169_59/0.55)]"
+                        ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_24px_rgb(var(--c-gold-500)/0.55)]"
                         : phase.isUnlocked
                           ? "bg-charcoal-800 text-gold-300"
-                          : "bg-charcoal-900 text-parchment/35 shadow-[inset_0_0_0_1px_rgb(255_228_196/0.08)]",
+                          : "bg-charcoal-900 text-parchment/35 shadow-[inset_0_0_0_1px_rgb(var(--c-line)/0.08)]",
                   ].join(" ")}
                   aria-hidden="true"
                 >
@@ -216,11 +215,11 @@ export function LearnHub() {
       {/* SPECIALIZED SCHOOLS & LIBRARIES (EXPLORATION SPACE) */}
       <section className="space-y-4 pt-2">
         <div>
-          <h2 className="text-xl font-bold text-parchment">Go deeper</h2>
-          <p className="text-sm text-parchment/55">Reference schools you can dip into any time, alongside the path.</p>
+          <h2 className="text-xl font-bold text-parchment">Alongside the path</h2>
+          <p className="text-sm text-parchment/55">Technique, listening and musicianship — the other things a teacher would give you every week.</p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-3">
           {/* 40 PAS Rudiments */}
           <Link
             to="/rudiments"
@@ -240,41 +239,21 @@ export function LearnHub() {
             </div>
           </Link>
 
-          {/* Double Bass School */}
-          <Link
-            to="/double-bass"
-            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
-          >
-            <div>
-              <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
-                <Footprints className="h-5 w-5" />
-              </div>
-              <h3 className="mt-3 text-sm font-bold text-parchment">Double Bass Pedal School</h3>
-              <p className="mt-1 text-xs text-parchment/60">
-                Foot mechanics, slide doubles, endurance pyramids, and high-velocity gospel chops.
-              </p>
-            </div>
-            <div className="mt-4 text-xs font-bold text-gold-400 flex items-center gap-1">
-              Pedal Drills <ArrowRight className="h-3.5 w-3.5" />
-            </div>
-          </Link>
 
-          {/* Shed Tracks */}
-          <Link
-            to="/shed-tracks"
-            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
-          >
+
+          {/* Video study */}
+          <Link to="/videos" className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900">
             <div>
               <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
-                <Flame className="h-5 w-5 text-amber-400" />
+                <PlayCircle className="h-5 w-5" />
               </div>
-              <h3 className="mt-3 text-sm font-bold text-parchment">Shed Loops & Play-Alongs</h3>
+              <h3 className="mt-3 text-sm font-bold text-parchment">Video study</h3>
               <p className="mt-1 text-xs text-parchment/60">
-                Praise grooves, slow worship backing tracks, and tempo development tools.
+                Watch Kofi Emma play and note what you hear: grooves, fills, and how he serves the song.
               </p>
             </div>
             <div className="mt-4 text-xs font-bold text-gold-400 flex items-center gap-1">
-              Play Along <ArrowRight className="h-3.5 w-3.5" />
+              Study Videos <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>
 

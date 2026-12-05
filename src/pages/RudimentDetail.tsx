@@ -12,9 +12,9 @@ import { getRudimentById } from "../data/rudiments";
 import { RudimentAudioEngine, type RudimentPlayMode } from "../audio/RudimentAudioEngine";
 import { AudioEngine } from "../audio/AudioEngine";
 import { useAppContext } from "../context/AppContext";
-import { recordAttempt } from "../services/performanceAnalysisService";
-import { newId } from "../lib/localDb";
+import { logFreePractice } from "../services/freePracticeService";
 import { EmptyState } from "../components/StatusStates";
+import { RudimentMethod, stopRudimentMethod } from "../components/rudiments/RudimentMethod";
 
 export function RudimentDetail() {
   const { rudimentId } = useParams<{ rudimentId: string }>();
@@ -50,7 +50,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
 
   // Practice Timer
   const [practiceSeconds, setPracticeSeconds] = useState(0);
-  const [sessionCompleted, setSessionCompleted] = useState(false);
+  const [loggedMinutes, setLoggedMinutes] = useState<number | null>(null);
 
   const audioEngineRef = useRef<AudioEngine | null>(null);
   const rudimentEngineRef = useRef<RudimentAudioEngine | null>(null);
@@ -89,12 +89,13 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
 
   const startPlayback = async () => {
     if (!rudimentEngineRef.current || !audioEngineRef.current) return;
+    stopRudimentMethod();
     await audioEngineRef.current.resume();
 
     setActiveStrokeIndex(-1);
     setCountInBeat(null);
     setIsPlaying(true);
-    setSessionCompleted(false);
+    setLoggedMinutes(null);
 
     const startBpm = isOcoMode ? rudiment.minBpm : bpm;
     if (isOcoMode) {
@@ -164,17 +165,12 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
     }
   };
 
+  // Credits real practice time (studio + method) to minutes and streak.
+  // No accuracy is invented: free practice isn't a scored curriculum attempt.
   const handleLogPractice = () => {
-    if (!user) return;
-    recordAttempt({
-      clientAttemptId: newId(),
-      exerciseId: "P1-E04",
-      cleanBpm: bpm,
-      accuracy: 94,
-      durationMinutes: Math.max(1, Math.round(practiceSeconds / 60)),
-      notes: `PAS #${rudiment.number} ${rudiment.name} (${mode} mode @ ${bpm} BPM, ${practiceSeconds}s${isOcoMode ? ", OCO Auto-Ramp" : ""})`,
-    });
-    setSessionCompleted(true);
+    if (!user || practiceSeconds < 10) return;
+    setLoggedMinutes(logFreePractice({ timezone: user.timezone || "UTC", seconds: practiceSeconds }));
+    setPracticeSeconds(0);
   };
 
   const activeStrokes = useLeftLead && rudiment.alternateStrokes ? rudiment.alternateStrokes : rudiment.strokes;
@@ -279,11 +275,11 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                     isActive
                       ? "scale-110 border-gold-400 bg-gold-500/30 shadow-lg shadow-gold-500/30 text-gold-300"
                       : isAccent
-                      ? "border-amber-500/60 bg-amber-500/10 text-amber-300"
+                      ? "border-warning/40 bg-warning/10 text-warning"
                       : "border-charcoal-700 bg-charcoal-900/70 text-parchment",
                   ].join(" ")}
                 >
-                  {isAccent && <span className="text-[10px] font-bold text-amber-400">&gt;</span>}
+                  {isAccent && <span className="text-[10px] font-bold text-warning">&gt;</span>}
                   <span className={[
                     "font-display font-black",
                     isGrace ? "text-sm sm:text-base" : "text-xl sm:text-2xl",
@@ -387,7 +383,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
               <button
                 type="button"
                 onClick={stopPlayback}
-                className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-amber-500 px-8 py-3 text-sm font-black text-charcoal-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95"
+                className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-warning px-8 py-3 text-sm font-black text-charcoal-950 shadow-lg shadow-warning/20 hover:bg-warning active:scale-95"
               >
                 <Square className="h-4 w-4 fill-current" />
                 STOP
@@ -421,24 +417,39 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
         </div>
       </div>
 
+      <RudimentMethod
+        rudiment={rudiment}
+        onBeforePlay={() => stopPlayback()}
+        onPracticeSeconds={(sec) => {
+          setPracticeSeconds((s) => s + sec);
+          setLoggedMinutes(null);
+        }}
+      />
+
       {/* Challenge & Practice Logger */}
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-gold-500/30 bg-gold-500/5 p-6 sm:flex-row sm:items-center">
         <div>
           <span className="font-display text-base font-bold text-gold-300">Mastery Challenge</span>
           <h4 className="mt-1 text-base font-bold text-parchment">{rudiment.challengeTarget}</h4>
           <p className="mt-0.5 text-xs text-parchment/60">
-            Session timer: <strong className="text-parchment">{Math.floor(practiceSeconds / 60)}m {practiceSeconds % 60}s</strong>
+            {loggedMinutes !== null ? (
+              <>Logged {loggedMinutes} min — it counts toward your streak and practice time.</>
+            ) : (
+              <>
+                Practice so far: <strong className="text-parchment">{Math.floor(practiceSeconds / 60)}m {practiceSeconds % 60}s</strong>
+              </>
+            )}
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleLogPractice}
-          disabled={sessionCompleted}
+          disabled={practiceSeconds < 10}
           className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-2.5 text-xs font-bold text-charcoal-950 shadow hover:bg-gold-400 disabled:opacity-50"
         >
           <CheckCircle2 className="h-4 w-4" />
-          {sessionCompleted ? "SESSION RECORDED" : "LOG PRACTICE SESSION"}
+          {loggedMinutes !== null && practiceSeconds < 10 ? "Practice logged" : "Log my practice"}
         </button>
       </section>
 

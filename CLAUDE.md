@@ -82,6 +82,16 @@ where Kofi Emma content legitimately still belongs).
   gradient. Fonts are bundled via `@fontsource` (Inter Variable for body, Bricolage Grotesque for
   `h1`/`h2`/`.font-display`, condensed to 88%) so they work offline — no Google Fonts link. Prefer
   sentence-case headings over tracked ALL-CAPS labels in new UI.
+- **Theme system + "Clean light" (2026-12-05, supersedes Stage night)** — the user later found
+  Stage night not professional enough and chose "Clean light" from real screenshots of three
+  options. All colours now come from CSS variables in `src/theme.css` (`:root` = Clean light
+  default; `[data-theme="graphite"]` = the Dark option; `navy` and `stage` kept as alternates);
+  `tailwind.config.js` maps every palette key to `rgb(var(--c-…) / <alpha-value>)`. Key names are
+  historic but semantic: `charcoal` = surfaces, `parchment` = ink, `gold` = accent (300/400 accent
+  text), plus status tokens `success`/`warning`/`danger`/`info`. Never hard-code hex or Tailwind
+  amber/red/blue shades in components (they break in light mode); for chart libraries use
+  `lib/themeColor.ts`. Settings → Appearance: Light / Dark / Match phone (schema v6 moved the old,
+  never-chosen `"system"` to `"light"`).
 - **App icon** — `public/icons/icon.svg` and `public/favicon.svg` (identical file): a 512×512
   square icon, crossed drumsticks over a drumhead, supplied directly by the user (not generated).
   Referenced from `vite.config.ts`'s PWA manifest and `index.html`.
@@ -119,6 +129,33 @@ Total library size as of this update: **12 unique videos**. To add more, append 
 `titleSource` / provenance discipline above so future readers can tell fetched-but-unconfirmed
 titles apart from spec-provided ones.
 
+## Rudiment method (2026-12-05)
+
+Each of the 40 rudiments has a teacher-style method — Learn it → Accents and dynamics → Inversions
+→ New rhythms → Around the kit → Grooves → Fills — **generated** from the rudiment's own sticking
+by `src/data/rudimentMethod.ts` (standard development techniques, not transcriptions; covered by
+property tests across all 40). Played on the synthesized kit by `src/audio/KitPatternPlayer.ts`;
+progress lives in `LocalDbShape.rudimentMethod` (schema v5, `rudimentMethodService.ts`), local
+only for now (not in the Supabase mirror).
+
+- **Grace notes are ornaments, not notes.** In `src/data/rudiments.ts` a flam/drag grace is its own
+  stroke entry; always run strokes through `toNotes()` before timing anything, or flams play a
+  whole subdivision apart. `RudimentAudioEngine` does this.
+- **Free practice is not a curriculum attempt.** The rudiment pages log through `freePracticeService.logFreePractice()` (a COMPLETED session with
+  `dailyLessonId: null`): minutes and streak only, never an invented accuracy, never exercise
+  progress. The planner only treats sessions with a `dailyLessonId` as "today's lesson". (They
+  previously called `recordAttempt` with a non-existent exercise id and silently failed.)
+
+## Product scope — trimmed 2026-12-05
+
+The user asked for only what a professional teacher would use to take them from beginner to pro.
+Kept: Lessons (11-stage path), daily Practice, Rudiments + method, Timing Coach, Progress,
+Metronome, Study (Library articles + Kofi Emma video study at `/videos`), Settings (Calendar and
+Achievements reachable from there). **Removed** (old URLs redirect): Shed Labs, Tempo Builder, Fill
+Trainer, Transition Trainer, Live Church Simulator, Call & Response, Double Bass School (covered by
+curriculum stage 10) and Shed Tracks / stem mixer (placeholders only). Don't re-add standalone
+trainer pages; extend the curriculum or the rudiment method instead.
+
 ## Persistence discipline
 
 Per-user state (watched/favorite/notes for a video, curriculum progress, practice history,
@@ -145,8 +182,9 @@ also added then explicitly removed the same day — see "Email/password is the o
 above). **Explicitly deferred, with a scope decision already made for each so it isn't re-litigated
 accidentally:**
 
-- **Shed Tracks / loop player / stem mixer** (spec sections 26-29) — not built at all yet. When
-  built, it must be a **user-upload model**: users upload their own loop/stem audio files (there is
+- **Shed Tracks / loop player / stem mixer** (spec sections 26-29) — placeholder pages existed and
+  were removed in the 2026-12-05 trim. If ever built for real, it
+  must be a **user-upload model**: users upload their own loop/stem audio files (there is
   no curated or licensed audio library, and none should be fabricated or invented). This changes
   the architecture from "static bundled track library" to "per-user uploaded content," which likely
   needs Supabase Storage (not just Postgres rows) plus a new `track_progress`-style table keyed to

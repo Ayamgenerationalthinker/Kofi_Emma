@@ -40,7 +40,7 @@ export function ConfirmSheet({
   return (
     <ActionSheet open={open} onClose={handleClose} title={title}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <AlertTriangle className="h-10 w-10 text-red-400" aria-hidden="true" />
+        <AlertTriangle className="h-10 w-10 text-danger" aria-hidden="true" />
         <p className="text-parchment/80">{description}</p>
         <div className="flex w-full flex-col gap-2">
           <button
@@ -48,7 +48,7 @@ export function ConfirmSheet({
             onClick={handlePress}
             className={[
               "min-h-[44px] w-full rounded-md py-3 font-bold transition-colors",
-              armed ? "bg-red-600 text-white hover:bg-red-500" : "border border-red-500/60 text-red-300 hover:bg-red-950/40",
+              armed ? "bg-danger text-white hover:bg-danger" : "border border-danger/50 text-danger hover:bg-danger/10",
             ].join(" ")}
           >
             {armed ? `Confirm: ${confirmLabel}` : confirmLabel}

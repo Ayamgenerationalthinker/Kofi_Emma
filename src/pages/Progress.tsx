@@ -1,3 +1,4 @@
+import { themeColor } from "../lib/themeColor";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
@@ -73,7 +74,7 @@ export function Progress() {
           value={`${Math.floor(summary.totalMinutesPracticed / 60)}h ${summary.totalMinutesPracticed % 60}m`}
         />
         <SummaryCard
-          icon={<Flame className="h-5 w-5 text-amber-400" />}
+          icon={<Flame className="h-5 w-5 text-warning" />}
           label="Current Streak"
           value={`${summary.streak.currentStreak} Days`}
         />
@@ -91,7 +92,7 @@ export function Progress() {
 
       {/* SMART RECOMMENDATION ENGINE (DETERMINISTIC COACH) */}
       {summary.hasAnyData && (
-      <section className="panel p-6 shadow-[inset_0_0_0_1px_rgb(232_169_59/0.25)]">
+      <section className="panel p-6 shadow-[inset_0_0_0_1px_rgb(var(--c-gold-500)/0.25)]">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-gold-500/10 p-3 text-gold-400 shrink-0">
             <Sparkles className="h-6 w-6" />
@@ -102,13 +103,13 @@ export function Progress() {
               <div>
                 <h3 className="text-base font-bold text-parchment">You are locked in. Ready to increase tempo!</h3>
                 <p className="mt-1 text-xs text-parchment/70">
-                  Your accuracy average is {summary.averageAccuracy}%. Try nudging your practice tempo up by +5 BPM in the Tempo Builder.
+                  Your accuracy average is {summary.averageAccuracy}%. Raise your tempo by 4–5 BPM, then confirm it with a Timing Coach take before you move on.
                 </p>
                 <Link
-                  to="/tempo-builder"
+                  to="/timing-coach"
                   className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-gold-500 px-4 py-2 text-xs font-bold text-charcoal-950 hover:bg-gold-400"
                 >
-                  Launch Tempo Builder <ArrowRight className="h-3.5 w-3.5" />
+                  Check my timing <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             ) : weakestSkill?.hasData ? (
@@ -204,7 +205,7 @@ export function Progress() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="panel-raised p-4">
             <span className="text-xs text-parchment/50">Longest Streak</span>
-            <p className="mt-1 font-display text-2xl font-bold text-amber-400">{summary.streak.longestStreak} Days</p>
+            <p className="mt-1 font-display text-2xl font-bold text-warning">{summary.streak.longestStreak} Days</p>
           </div>
           <div className="panel-raised p-4">
             <span className="text-xs text-parchment/50">Fastest Clean Groove</span>
@@ -296,11 +297,11 @@ export function Progress() {
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <LineChart data={bpmData} margin={{ left: 0, right: 16, top: 8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#26262A" />
-                  <XAxis dataKey="dateLabel" stroke="#F5F1E8" tick={{ fontSize: 11, fill: "#F5F1E8AA" }} />
-                  <YAxis stroke="#F5F1E8" tick={{ fontSize: 11, fill: "#F5F1E8AA" }} width={36} />
-                  <Tooltip contentStyle={{ background: "#14171A", border: "1px solid #38383E", color: "#F5F1E8" }} />
-                  <Line type="monotone" dataKey="cleanBpm" name="Clean BPM" stroke="#D9A441" strokeWidth={2.5} dot={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={themeColor("line", 0.08)} />
+                  <XAxis dataKey="dateLabel" stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} />
+                  <YAxis stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} width={36} />
+                  <Tooltip contentStyle={{ background: themeColor("charcoal-900"), border: `1px solid ${themeColor("charcoal-600")}`, color: themeColor("parchment") }} />
+                  <Line type="monotone" dataKey="cleanBpm" name="Clean BPM" stroke={themeColor("gold-500")} strokeWidth={2.5} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             )}
@@ -314,11 +315,11 @@ export function Progress() {
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <LineChart data={accuracyData} margin={{ left: 0, right: 16, top: 8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#26262A" />
-                  <XAxis dataKey="dateLabel" stroke="#F5F1E8" tick={{ fontSize: 11, fill: "#F5F1E8AA" }} />
-                  <YAxis domain={[0, 100]} stroke="#F5F1E8" tick={{ fontSize: 11, fill: "#F5F1E8AA" }} width={36} />
-                  <Tooltip contentStyle={{ background: "#14171A", border: "1px solid #38383E", color: "#F5F1E8" }} />
-                  <Line type="monotone" dataKey="accuracy" name="Accuracy %" stroke="#6FAF7B" strokeWidth={2.5} dot={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={themeColor("line", 0.08)} />
+                  <XAxis dataKey="dateLabel" stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} />
+                  <YAxis domain={[0, 100]} stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} width={36} />
+                  <Tooltip contentStyle={{ background: themeColor("charcoal-900"), border: `1px solid ${themeColor("charcoal-600")}`, color: themeColor("parchment") }} />
+                  <Line type="monotone" dataKey="accuracy" name="Accuracy %" stroke={themeColor("success")} strokeWidth={2.5} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             )}
