@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, Outlet } from "react-router-dom";
 import {
   Settings as SettingsIcon,
+  Timer,
   AlertTriangle,
   WifiOff,
 } from "lucide-react";
@@ -53,13 +54,13 @@ export function Layout() {
         {/* Mobile / Tablet Compact Header */}
         <header
           hidden={immersive}
-          className="sticky top-0 z-40 border-b border-charcoal-800 bg-charcoal-950/95 backdrop-blur lg:hidden"
+          className="sticky top-0 z-40 bg-charcoal-950/70 backdrop-blur-xl lg:hidden"
           style={{ paddingTop: "var(--safe-area-top)" }}
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
             <Link to="/" className="flex items-baseline gap-2 leading-tight">
-              <span className="font-bold tracking-tight text-parchment">Abele Drums Coach</span>
-              <span className="rounded-full border border-gold-600/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold-300">
+              <span className="font-display text-lg font-bold text-parchment">Abele</span>
+              <span className="rounded-full bg-gold-500/15 px-2 py-0.5 text-[11px] font-semibold text-gold-300">
                 Level {state.currentPhaseNumber}
               </span>
             </Link>
@@ -78,6 +79,13 @@ export function Layout() {
                 </span>
               )}
               <Link
+                to="/metronome"
+                aria-label="Metronome"
+                className="rounded-full p-1.5 text-parchment/60 hover:bg-charcoal-800 hover:text-gold-300"
+              >
+                <Timer className="h-4 w-4" />
+              </Link>
+              <Link
                 to="/settings"
                 aria-label="Settings"
                 className="rounded-full p-1.5 text-parchment/60 hover:bg-charcoal-800 hover:text-gold-300"
@@ -94,7 +102,7 @@ export function Layout() {
           className={
             immersive
               ? "mx-auto w-full max-w-2xl px-4 py-4"
-              : "mx-auto w-full max-w-[1400px] px-4 pb-24 pt-6 md:px-8 md:pb-12 lg:px-10 lg:py-8"
+              : "mx-auto w-full max-w-[1400px] px-4 pb-32 pt-4 md:px-8 md:pb-12 lg:px-10 lg:py-8"
           }
           style={immersive ? { paddingTop: "calc(1rem + var(--safe-area-top))" } : undefined}
         >

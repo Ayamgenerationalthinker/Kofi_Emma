@@ -7,6 +7,8 @@ import { AppProvider } from "./context/AppContext";
 import { AuthProvider } from "./context/AuthContext";
 import { ImmersiveProvider } from "./context/ImmersiveContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "./index.css";
 
 // Automatically register service worker for offline caching and PWA installation

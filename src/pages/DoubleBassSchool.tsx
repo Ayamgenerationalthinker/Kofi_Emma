@@ -111,7 +111,7 @@ export function DoubleBassSchool() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <Footprints className="h-4 w-4" />
           Pedal Technique & Foot Control Laboratory
         </div>
@@ -148,7 +148,7 @@ export function DoubleBassSchool() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Left: Exercise Selector List */}
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-parchment/50">
+          <span className="text-sm font-semibold text-parchment/70">
             Level {selectedLevel} Workouts
           </span>
           <div className="space-y-2">
@@ -259,13 +259,13 @@ export function DoubleBassSchool() {
 
           {/* Drumeo Guidelines & Common Pitfalls */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-gold-400">Drumeo Technique Rule</h4>
+            <div className="panel p-5">
+              <h4 className="font-display text-base font-bold text-gold-300">Drumeo Technique Rule</h4>
               <p className="mt-2 text-xs text-parchment/80 leading-relaxed">{selectedExercise.drumeoGuideline}</p>
             </div>
 
-            <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400">Common Pitfalls to Avoid</h4>
+            <div className="panel p-5">
+              <h4 className="font-display text-base font-bold text-amber-300">Common Pitfalls to Avoid</h4>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-parchment/70">
                 {selectedExercise.commonMistakes.map((m, i) => (
                   <li key={i}>{m}</li>
@@ -275,7 +275,7 @@ export function DoubleBassSchool() {
           </div>
 
           {/* Session Logger */}
-          <div className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-900/40 p-4">
+          <div className="flex items-center justify-between panel p-4">
             <div className="text-xs text-parchment/60">
               Active timer: <strong className="text-parchment">{Math.floor(practiceSeconds / 60)}m {practiceSeconds % 60}s</strong>
             </div>

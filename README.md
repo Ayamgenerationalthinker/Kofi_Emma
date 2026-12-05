@@ -12,7 +12,7 @@ anything.
 
 ## Features
 
-- **Sequential curriculum**: 4 phases, 40 exercises, enforced prerequisites.
+- **Sequential curriculum**: 11 stages (Level 0–10), 58 exercises, enforced prerequisites.
 - **Mastery engine**: accuracy, target BPM, and consecutive clean attempts all have to pass —
   speed is never rewarded over accuracy.
 - **BPM progression**: a conservative algorithm that raises or lowers tempo recommendations based
@@ -39,7 +39,7 @@ anything.
 ```
 gospel-drum-coach/
   src/
-    data/curriculum.ts   Static curriculum content — 4 phases, 40 exercises (bundled, read-only)
+    data/curriculum.ts   Static curriculum content — 11 stages, 58 exercises (bundled, read-only)
     lib/localDb.ts        The entire persistence layer — a tiny JSON "database" over localStorage
     services/             Curriculum locking, mastery, BPM progression, daily planner, calendar,
                            progress analytics, export/import — all synchronous, all local
@@ -90,7 +90,7 @@ npm run test:watch    # watch mode
 
 Vitest + React Testing Library, run against the real bundled curriculum (no fixtures needed —
 `src/data/curriculum.ts` is imported directly). Covers: mastery logic, BPM progression, curriculum
-locking/unlocking against the full 40-exercise graph, idempotent attempt submission, ICS
+locking/unlocking against the full 58-exercise graph, idempotent attempt submission, ICS
 generation, dashboard rendering, locked-phase display, metronome controls, sticking visualization,
 and the performance log form.
 

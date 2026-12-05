@@ -32,7 +32,7 @@ export function RudimentsSchool() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <BookOpen className="h-4 w-4" />
           Percussive Arts Society Standard
         </div>
@@ -49,7 +49,7 @@ export function RudimentsSchool() {
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-gold-400">PAS Practice Method</span>
+            <span className="font-display text-base font-bold text-gold-300">PAS Practice Method</span>
             <h3 className="mt-1 text-sm font-bold text-parchment">Open &rarr; Close &rarr; Open Principle</h3>
             <p className="mt-1 text-xs text-parchment/70 leading-relaxed">
               Start <strong>Open (Slow & Controlled)</strong> &rarr; Gradually accelerate into <strong>Closed (Fastest Controlled Tempo)</strong> &rarr; Decelerate back to <strong>Open (Slow)</strong>. Never sacrifice even spacing or sound quality for raw speed.
@@ -85,7 +85,7 @@ export function RudimentsSchool() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search rudiment or sticking..."
-            className="w-full rounded-xl border border-charcoal-700 bg-charcoal-900/80 py-2 pl-9 pr-3 text-xs text-parchment placeholder-parchment/40 focus:border-gold-500 focus:outline-none"
+            className="w-full panel py-2 pl-9 pr-3 text-xs text-parchment placeholder-parchment/40 focus:border-gold-500 focus:outline-none"
           />
         </div>
       </div>
@@ -99,7 +99,7 @@ export function RudimentsSchool() {
             <Link
               key={rudiment.id}
               to={`/rudiments/${rudiment.id}`}
-              className="group flex flex-col justify-between rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5 transition-all hover:border-gold-500/50 hover:bg-charcoal-900 shadow-lg hover:shadow-gold-500/5"
+              className="group flex flex-col justify-between panel p-5 transition-all hover:border-gold-500/50 hover:bg-charcoal-900 shadow-lg hover:shadow-gold-500/5"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -143,7 +143,7 @@ export function RudimentsSchool() {
       </div>
 
       {/* Verified Resource Notice */}
-      <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/40 p-4 text-xs text-parchment/60 flex items-center justify-between gap-4">
+      <div className="panel p-4 text-xs text-parchment/60 flex items-center justify-between gap-4">
         <div>
           <strong className="text-parchment">Percussive Arts Society Reference:</strong> All 40 names, stickings, and groupings correspond directly to the official PAS 40 International Drum Rudiments standard.
         </div>

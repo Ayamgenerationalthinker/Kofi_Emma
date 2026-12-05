@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { Flame, Gauge, Clock, CheckCircle2, Sparkles, ArrowRight, Trophy, BarChart3 } from "lucide-react";
+import { Flame, Gauge, Clock, CheckCircle2, Sparkles, ArrowRight, Trophy } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
 import { getProgressSummary, getBpmHistory, getAccuracyHistory, getRecentSessions } from "../services/progressService";
@@ -60,15 +60,9 @@ export function Progress() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
-          <BarChart3 className="h-4 w-4" />
-          Analytics & Skill Tracking
-        </div>
-        <h1 className="mt-1 text-2xl font-black md:text-3xl">Progress & Records</h1>
-        <p className="mt-1 text-sm text-parchment/60">
-          Your work is becoming visible. Track timing accuracy, clean tempo ceiling, and skill development.
-        </p>
+      <div className="pt-2">
+        <h1 className="text-[1.75rem] font-bold leading-tight md:text-4xl">Your progress</h1>
+        <p className="mt-1 text-sm text-parchment/60">Every clean rep adds up. Here's what your practice has built so far.</p>
       </div>
 
       {/* Top 4 Core Metrics */}
@@ -96,13 +90,14 @@ export function Progress() {
       </div>
 
       {/* SMART RECOMMENDATION ENGINE (DETERMINISTIC COACH) */}
-      <section className="rounded-2xl border border-gold-500/40 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6">
+      {summary.hasAnyData && (
+      <section className="panel p-6 shadow-[inset_0_0_0_1px_rgb(232_169_59/0.25)]">
         <div className="flex items-start gap-4">
           <div className="rounded-xl bg-gold-500/10 p-3 text-gold-400 shrink-0">
             <Sparkles className="h-6 w-6" />
           </div>
           <div className="flex-1">
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-400">Coach Recommendation</span>
+            <span className="text-sm font-semibold text-gold-300">Coach says</span>
             {summary.averageAccuracy >= 94 ? (
               <div>
                 <h3 className="text-base font-bold text-parchment">You are locked in. Ready to increase tempo!</h3>
@@ -149,40 +144,46 @@ export function Progress() {
         </div>
       </section>
 
+      )}
+
       {/* Empty State Banner if no sessions yet */}
       {summary.totalMinutesPracticed === 0 && summary.masteredExercises === 0 && attempts.length === 0 && (
-        <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-6 text-center">
-          <p className="text-sm font-semibold text-parchment">
-            Complete your first practice session to build your skill history, personal records, and unlocked achievements.
-          </p>
-          <Link
-            to="/practice"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gold-500 px-6 py-2.5 text-xs font-bold text-charcoal-950 hover:bg-gold-400"
-          >
-            Start First Practice <ArrowRight className="h-4 w-4" />
-          </Link>
+        <div className="stage-hero p-6 md:p-8">
+          <div className="drumhead-rings -right-20 -top-20 h-60 w-60" aria-hidden="true" />
+          <div className="relative max-w-md">
+            <h2 className="text-2xl font-extrabold leading-tight">Your story starts with one session</h2>
+            <p className="mt-2 text-sm text-charcoal-950/75">
+              Complete your first practice session to build your skill history, personal records, and unlocked achievements.
+            </p>
+            <Link
+              to="/practice"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-charcoal-950 px-6 py-3 font-display font-bold text-parchment"
+            >
+              Start First Practice <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       )}
 
       {/* SKILL PROFILE RADAR & PROGRESS BARS */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-parchment/60">Skills</h2>
+          <h2 className="text-xl font-bold text-parchment">Skills</h2>
           <span className="text-xs text-parchment/40">Real Performance Data</span>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           {skills.map((s) => (
-            <div key={s.skill} className="rounded-xl border border-charcoal-800 bg-charcoal-900/60 p-4">
+            <div key={s.skill} className="panel p-4">
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-bold text-parchment">{s.skill}</span>
-                <span className="font-mono text-gold-400">
+                <span className="font-semibold text-gold-300">
                   {s.hasData ? `${s.percentage}% (${s.masteredCount}/${s.totalCount})` : "0%"}
                 </span>
               </div>
               <div className="h-2 w-full overflow-hidden rounded-full bg-charcoal-800">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-gold-400 to-ember-500 transition-all duration-500"
                   style={{ width: `${s.percentage}%` }}
                 />
               </div>
@@ -195,29 +196,29 @@ export function Progress() {
       </section>
 
       {/* PERSONAL RECORDS & MILESTONES */}
-      <section className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-6">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase text-gold-400">
+      <section className="panel p-6">
+        <div className="flex items-center gap-2 font-display text-lg font-bold text-gold-300">
           <Trophy className="h-4 w-4" />
           Personal Records & Milestones
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-charcoal-700 bg-charcoal-800/40 p-4">
+          <div className="panel-raised p-4">
             <span className="text-xs text-parchment/50">Longest Streak</span>
             <p className="mt-1 font-display text-2xl font-bold text-amber-400">{summary.streak.longestStreak} Days</p>
           </div>
-          <div className="rounded-xl border border-charcoal-700 bg-charcoal-800/40 p-4">
+          <div className="panel-raised p-4">
             <span className="text-xs text-parchment/50">Fastest Clean Groove</span>
             <p className="mt-1 font-display text-2xl font-bold text-gold-400">
               {fastestCleanAttempt ? `${fastestCleanAttempt.cleanBpm} BPM` : "—"}
             </p>
           </div>
-          <div className="rounded-xl border border-charcoal-700 bg-charcoal-800/40 p-4">
+          <div className="panel-raised p-4">
             <span className="text-xs text-parchment/50">Achievements unlocked</span>
             <p className="mt-1 font-display text-2xl font-bold text-parchment">
               {unlockedAchievements.length} / {ACHIEVEMENTS.length}
             </p>
           </div>
-          <div className="rounded-xl border border-charcoal-700 bg-charcoal-800/40 p-4">
+          <div className="panel-raised p-4">
             <span className="text-xs text-parchment/50">Shed videos studied</span>
             <p className="mt-1 font-display text-2xl font-bold text-parchment">
               {videosWatched} / {KOFI_EMMA_VIDEOS.length}
@@ -230,11 +231,11 @@ export function Progress() {
       {recentSessions.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-parchment/60">Practice History</h2>
+            <h2 className="text-xl font-bold text-parchment">Practice history</h2>
             <span className="text-xs text-parchment/40">{recentSessions.length} Recent Logs</span>
           </div>
 
-          <div className="divide-y divide-charcoal-800 rounded-2xl border border-charcoal-800 bg-charcoal-900/60">
+          <div className="divide-y divide-charcoal-800 panel">
             {recentSessions.map((s, i) => {
               const isToday = s.date.startsWith(todayStr);
               const isYesterday = s.date.startsWith(yesterday);
@@ -267,7 +268,7 @@ export function Progress() {
       {/* CHARTS WITH RANGE SELECTOR */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-parchment/60">Performance Trends</h2>
+          <h2 className="text-xl font-bold text-parchment">Trends</h2>
           <div className="flex flex-wrap gap-1.5">
             {RANGES.map((r) => (
               <button
@@ -288,7 +289,7 @@ export function Progress() {
 
         <div className="grid gap-4 lg:grid-cols-2">
           {/* BPM Chart */}
-          <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5">
+          <div className="panel p-5">
             <h3 className="mb-3 text-sm font-bold text-parchment">Clean BPM Progression</h3>
             {bpmData.length === 0 ? (
               <EmptyState message="Complete an exercise session to track your clean BPM trend." />
@@ -306,7 +307,7 @@ export function Progress() {
           </div>
 
           {/* Accuracy Chart */}
-          <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5">
+          <div className="panel p-5">
             <h3 className="mb-3 text-sm font-bold text-parchment">Accuracy Over Time</h3>
             {accuracyData.length === 0 ? (
               <EmptyState message="Complete an exercise session to track your accuracy trend." />
@@ -330,10 +331,10 @@ export function Progress() {
 
 function SummaryCard({ icon, label, value }: { icon?: React.ReactNode; label: string; value: string | number }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-4 text-center">
-      {icon && <div className="mb-1 text-gold-400">{icon}</div>}
-      <p className="font-display text-2xl font-black text-parchment">{value}</p>
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-parchment/50">{label}</p>
+    <div className="panel flex flex-col gap-2 p-4">
+      {icon && <div className="text-gold-400">{icon}</div>}
+      <p className="font-display text-[1.7rem] font-bold leading-none text-parchment">{value}</p>
+      <p className="text-xs text-parchment/50">{label}</p>
     </div>
   );
 }

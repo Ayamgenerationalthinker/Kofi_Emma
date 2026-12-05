@@ -101,30 +101,40 @@ export function Practice() {
 
   if (stage === "intro") {
     return (
-      <div className="space-y-6">
+      <div className="mx-auto max-w-3xl space-y-6 pt-2">
         <div>
-          <p className="text-xs uppercase tracking-widest text-gold-400">{lesson.phaseTitle}</p>
-          <h1 className="text-2xl font-black">Today's Shed</h1>
-          <p className="mt-2 text-parchment/70">{lesson.coachMessage}</p>
+          <p className="text-sm text-gold-300">{lesson.phaseTitle.replace(" — ", ": ")}</p>
+          <h1 className="mt-1 text-[1.75rem] font-bold leading-tight md:text-4xl">Today's Shed</h1>
+          <p className="mt-2 text-parchment/65">{lesson.coachMessage}</p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          {lesson.lessonParts.map((part) => (
-            <div key={part.part} className="rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-4">
-              <p className="text-xs uppercase tracking-widest text-parchment/50">
-                Part {part.part} &middot; {part.duration} min
-              </p>
-              <p className="font-bold">{part.title}</p>
-              <p className="text-sm text-parchment/60">{part.exerciseName}</p>
-            </div>
-          ))}
-        </div>
+        <section className="panel p-5 md:p-6" aria-label="Session plan">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-xl font-bold">Your session</h2>
+            <span className="text-sm text-parchment/50">
+              {lesson.lessonParts.reduce((n, p) => n + p.duration, 0)} min
+            </span>
+          </div>
+          <ol className="relative mt-5 space-y-5">
+            <span className="absolute bottom-3 left-[11px] top-3 w-px bg-gradient-to-b from-gold-500/50 to-charcoal-700" aria-hidden="true" />
+            {lesson.lessonParts.map((part) => (
+              <li key={part.part} className="relative flex gap-4">
+                <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-charcoal-800 text-xs font-bold text-gold-300">
+                  {part.part}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="font-semibold text-parchment">{part.title}</p>
+                    <span className="shrink-0 text-xs text-parchment/45">{part.duration} min</span>
+                  </div>
+                  <p className="text-sm text-parchment/55">{part.exerciseName}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-        <button
-          type="button"
-          onClick={beginSession}
-          className="w-full rounded-full bg-gold-500 py-4 text-lg font-bold text-charcoal-950 hover:bg-gold-400 sm:w-auto sm:px-10"
-        >
+        <button type="button" onClick={beginSession} className="btn-stage w-full py-4 text-lg sm:w-auto sm:px-12">
           START
         </button>
       </div>
@@ -185,7 +195,7 @@ export function Practice() {
 
 function SummaryTile({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-4">
+    <div className="panel p-4">
       <div className="text-2xl font-black tabular-nums">{value}</div>
       <div className="text-xs uppercase tracking-wide text-parchment/50">{label}</div>
     </div>
@@ -227,7 +237,7 @@ export function SessionSummary({
       <p className="text-parchment/70">{totalMinutes} minutes</p>
 
       <div className="mx-auto max-w-md rounded-xl border border-gold-600/40 bg-charcoal-900/60 p-4">
-        <p className="text-xs uppercase tracking-widest text-gold-400">Your Win</p>
+        <p className="text-sm text-gold-300">Your Win</p>
         <p className="mt-1 text-parchment/80">{win}</p>
       </div>
 
@@ -237,12 +247,12 @@ export function SessionSummary({
             const def = getAchievementDefinition(id);
             if (!def) return null;
             return (
-              <div key={id} className="flex items-center gap-3 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-3 text-left">
+              <div key={id} className="flex items-center gap-3 panel p-3 text-left">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-500/50 text-gold-300">
                   <Flame className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs uppercase tracking-widest text-gold-400">Achievement Unlocked</p>
+                  <p className="text-sm text-gold-300">Achievement Unlocked</p>
                   <p className="text-sm font-bold">{def.title}</p>
                 </div>
               </div>

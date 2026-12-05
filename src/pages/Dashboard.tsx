@@ -1,13 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  PlayCircle,
-  Flame,
-  Gauge,
-  Clock,
-  Sparkles,
-  ArrowRight,
-} from "lucide-react";
+import { Play, Flame, Mic, ChevronRight } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
@@ -16,7 +9,7 @@ import { getProgressSummary } from "../services/progressService";
 import { generateTodayLesson, readTodayLesson } from "../services/practicePlannerService";
 import { shouldShowAccountPrompt, dismissAccountPrompt } from "../services/settingsService";
 import { getExercise } from "../data/curriculum";
-import { ProgressBar } from "../components/ProgressBar";
+import { loadTimingStore } from "../lib/timingStore";
 import { AccountSheet } from "../components/account/AccountSheet";
 
 function getGreeting(name?: string): string {
@@ -26,6 +19,13 @@ function getGreeting(name?: string): string {
   else if (hour < 17) timeGreeting = "Good afternoon";
 
   return name ? `${timeGreeting}, ${name}` : `${timeGreeting}, Drummer`;
+}
+
+/** Splits "Stage 0 — Orientation & Kit Fundamentals" into its number label and name. */
+function splitStageTitle(title?: string): { label: string; name: string } {
+  if (!title) return { label: "", name: "" };
+  const [label, ...rest] = title.split(" — ");
+  return { label, name: rest.join(" — ") || title };
 }
 
 export function Dashboard() {
@@ -43,8 +43,11 @@ export function Dashboard() {
   const lesson = readTodayLesson(timezone);
   const next = getNextAvailableExercise();
   const [accountSheetOpen, setAccountSheetOpen] = useState(false);
+  const lastTake = useMemo(() => loadTimingStore().sessions[0] ?? null, []);
 
   const currentPhase = state.phases.find((p) => p.number === state.currentPhaseNumber) ?? state.phases[0];
+  const stage = splitStageTitle(currentPhase?.title);
+  const totalStages = state.phases.length - 1;
 
   const showAccountPrompt =
     cloudAvailable &&
@@ -53,158 +56,161 @@ export function Dashboard() {
     (progress.masteredExercises >= 1 || progress.streak.currentStreak >= 3);
 
   const activeExercise = next ? next.exercise : (lesson?.lessonParts[0] ? getExercise(lesson.lessonParts[0].exerciseId) : undefined);
+  const streak = progress.streak.currentStreak;
+  const mastered = progress.masteredExercises;
+
+  const routine = [
+    { title: "Warm up", detail: "Relaxed rebound & fulcrum", meta: "5 min · 60 BPM", current: false },
+    {
+      title: "Core lesson",
+      detail: activeExercise?.name ?? "Hand technique",
+      meta: `10 min · target ${activeExercise?.targetBpm ?? 80} BPM`,
+      current: true,
+    },
+    { title: "Musical application", detail: "Take it to the kit as a groove", meta: "10 min · full kit", current: false },
+  ];
 
   return (
-    <div className="space-y-8 max-w-4xl mx-auto pb-16 animate-in fade-in">
-      {/* Top Greeting & Status Bar */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+    <div className="mx-auto max-w-5xl space-y-6 pb-8">
+      {/* Greeting */}
+      <header className="flex items-start justify-between gap-4 pt-2">
         <div>
-          <h1 className="text-2xl font-black text-parchment md:text-3xl">
-            {getGreeting(user?.name)}
-          </h1>
-          <p className="text-xs text-parchment/60 md:text-sm">
-            {progress.masteredExercises > 0
-              ? `${progress.masteredExercises} lessons mastered. One journey, one step at a time.`
-              : "Welcome to your drumming journey. Here is exactly what you should learn next."}
+          <h1 className="text-[1.75rem] font-bold leading-tight text-parchment md:text-4xl">{getGreeting(user?.name)}</h1>
+          <p className="mt-1 text-sm text-parchment/55">
+            {mastered > 0
+              ? `${mastered} ${mastered === 1 ? "lesson" : "lessons"} mastered. Keep the groove going.`
+              : "Here's exactly what to play next."}
           </p>
         </div>
-
-        <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="flex items-center gap-1.5 rounded-full border border-gold-600/40 bg-gold-500/10 px-3.5 py-1.5 text-xs font-bold text-gold-300">
-            <Flame className="h-4 w-4 text-amber-400" />
-            <span>{progress.streak.currentStreak} DAY STREAK</span>
-          </div>
-          <div className="rounded-full border border-charcoal-700 bg-charcoal-800 px-3.5 py-1.5 text-xs font-bold text-parchment/80">
-            STAGE {currentPhase?.number ?? 0} OF 10
-          </div>
+        <div
+          className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${
+            streak > 0 ? "bg-ember-500/15 text-ember-400" : "bg-charcoal-800/80 text-parchment/50"
+          }`}
+          title={`${streak}-day practice streak`}
+        >
+          <Flame className="h-4 w-4" aria-hidden="true" />
+          <span>{streak}</span>
+          <span className="sr-only">day streak</span>
         </div>
-      </div>
+      </header>
 
-      {/* TODAY'S PRACTICE PLAN */}
-      <section className="rounded-3xl border border-charcoal-700 bg-charcoal-900/60 p-6 md:p-8 shadow-xl space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-gold-400" />
-            <span className="text-xs font-bold uppercase tracking-wider text-gold-400">
-              Today's Routine (25 min total)
-            </span>
-          </div>
-          <span className="text-xs text-parchment/50">Guided Practice</span>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-3">
-          {/* Step 1: Warm Up */}
-          <div className="rounded-2xl border border-charcoal-800 bg-charcoal-950/60 p-4">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-parchment/50">1. Warm Up</div>
-            <div className="mt-1 text-sm font-bold text-parchment">Relaxed Rebound & Fulcrum</div>
-            <div className="mt-1 text-xs text-gold-400 font-semibold">5 min &middot; 60 BPM</div>
-          </div>
-
-          {/* Step 2: Next Lesson */}
-          <div className="rounded-2xl border border-gold-500/40 bg-gold-500/10 p-4">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-gold-400">2. Core Lesson</div>
-            <div className="mt-1 text-sm font-bold text-parchment truncate">
-              {activeExercise?.name ?? "Hand Technique"}
-            </div>
-            <div className="mt-1 text-xs text-gold-400 font-semibold">
-              10 min &middot; Target {activeExercise?.targetBpm ?? 80} BPM
-            </div>
-          </div>
-
-          {/* Step 3: Application */}
-          <div className="rounded-2xl border border-charcoal-800 bg-charcoal-950/60 p-4">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-parchment/50">3. Musical Application</div>
-            <div className="mt-1 text-sm font-bold text-parchment">Kit / Groove Translation</div>
-            <div className="mt-1 text-xs text-gold-400 font-semibold">10 min &middot; Full Kit</div>
-          </div>
-        </div>
-      </section>
-
-      {/* HERO: NEXT LESSON (The Single Primary Action) */}
-      <section className="relative overflow-hidden rounded-3xl border border-gold-500/50 bg-gradient-to-br from-charcoal-900 via-charcoal-900 to-charcoal-950 p-6 md:p-8 shadow-2xl">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div className="space-y-2.5">
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-gold-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-300">
-                Continue Your Journey
-              </span>
-              <span className="text-xs text-parchment/50">
-                {currentPhase?.title}
-              </span>
-            </div>
-
-            <h2 className="text-2xl font-black text-parchment md:text-3xl">
+      {/* Spotlight: the one thing to do now */}
+      <section className="stage-hero p-6 md:p-10" aria-labelledby="next-lesson-title">
+        <div className="drumhead-rings -right-24 -top-24 h-72 w-72 md:-right-10 md:-top-32 md:h-[26rem] md:w-[26rem]" aria-hidden="true" />
+        <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <p className="text-sm font-semibold text-charcoal-950/70">
+              Up next · {stage.label} of {totalStages}
+            </p>
+            <h2 id="next-lesson-title" className="mt-2 text-[2rem] font-extrabold leading-[1.05] md:text-5xl">
               {activeExercise?.name ?? "Double Stroke Roll — Open/Close/Open"}
             </h2>
-
-            <p className="text-xs text-parchment/70 max-w-lg leading-relaxed">
+            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-charcoal-950/75 md:text-base">
               {activeExercise?.description ?? "Develop clean diddle rebound and smooth tempo modulation."}
             </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-parchment/70">
-              <span className="flex items-center gap-1.5 font-semibold">
-                <Gauge className="h-4 w-4 text-gold-400" />
-                Target: <strong className="text-parchment">{activeExercise?.targetBpm ?? 80} BPM</strong>
-              </span>
-              <span className="flex items-center gap-1.5 font-semibold">
-                <Clock className="h-4 w-4 text-gold-400" />
-                Duration: <strong className="text-parchment">{activeExercise?.durationMinutes ?? 5} min</strong>
-              </span>
+            <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+              <span className="rounded-full bg-charcoal-950/10 px-3 py-1">Target {activeExercise?.targetBpm ?? 80} BPM</span>
+              <span className="rounded-full bg-charcoal-950/10 px-3 py-1">{activeExercise?.durationMinutes ?? 5} min</span>
             </div>
           </div>
 
           <Link
             to={activeExercise?.id ? `/curriculum/${activeExercise.id}` : "/learn"}
-            className="flex min-h-[56px] min-w-[200px] items-center justify-center gap-3 rounded-2xl bg-gold-500 px-8 py-4 text-base font-black text-charcoal-950 hover:bg-gold-400 shadow-xl active:scale-95 transition-transform"
+            className="group inline-flex items-center gap-3 self-start rounded-full bg-charcoal-950 py-2 pl-2 pr-6 font-display text-lg font-bold text-parchment shadow-[0_14px_30px_-12px_rgb(11_9_7/0.8)] transition active:scale-[0.98] md:self-auto"
           >
-            <PlayCircle className="h-6 w-6 fill-current" /> Start Lesson
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 transition group-hover:scale-105">
+              <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
+            </span>
+            Start Lesson
           </Link>
         </div>
       </section>
 
-      {/* STAGE PROGRESS & ROADMAP ACCESS */}
-      <section className="rounded-3xl border border-charcoal-700 bg-charcoal-900/40 p-6 space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-base font-bold text-parchment">{currentPhase?.title}</h3>
-            <p className="text-xs text-parchment/60">{currentPhase?.subtitle}</p>
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        {/* Today's routine */}
+        <section className="panel p-5 md:p-6" aria-labelledby="routine-title">
+          <div className="flex items-baseline justify-between">
+            <h2 id="routine-title" className="text-xl font-bold text-parchment">
+              Today's routine
+            </h2>
+            <span className="text-sm text-parchment/50">25 min</span>
           </div>
-          <Link
-            to="/learn"
-            className="text-xs font-bold text-gold-400 hover:text-gold-300 flex items-center gap-1"
-          >
-            View Full Journey <ArrowRight className="h-3.5 w-3.5" />
+          <ol className="relative mt-5 space-y-5">
+            <span className="absolute bottom-3 left-[11px] top-3 w-px bg-gradient-to-b from-gold-500/50 via-gold-500/20 to-transparent" aria-hidden="true" />
+            {routine.map((step, i) => (
+              <li key={step.title} className="relative flex gap-4">
+                <span
+                  className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                    step.current
+                      ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_16px_rgb(232_169_59/0.5)]"
+                      : "bg-charcoal-800 text-parchment/60"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0">
+                  <p className={`text-sm font-semibold ${step.current ? "text-gold-300" : "text-parchment/60"}`}>{step.title}</p>
+                  <p className="truncate text-base font-semibold text-parchment">{step.detail}</p>
+                  <p className="text-xs text-parchment/45">{step.meta}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link to="/practice" className="btn-quiet mt-6 w-full">
+            Start the full guided session
+          </Link>
+        </section>
+
+        <div className="space-y-6">
+          {/* Stage progress */}
+          <Link to="/learn" className="panel group flex items-center gap-5 p-5 transition hover:bg-charcoal-900">
+            <StageRing value={currentPhase?.progress ?? 0} />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm text-parchment/50">
+                {stage.label} of {totalStages}
+              </p>
+              <p className="font-display text-lg font-bold leading-snug text-parchment">{stage.name}</p>
+              <p className="mt-0.5 text-xs text-gold-400">See your whole journey</p>
+            </div>
+            <ChevronRight className="h-5 w-5 shrink-0 text-parchment/30 transition group-hover:translate-x-0.5 group-hover:text-gold-400" />
+          </Link>
+
+          {/* Timing check */}
+          <Link to="/timing-coach" className="panel group flex items-center gap-5 p-5 transition hover:bg-charcoal-900">
+            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-ember-500/15 text-ember-400">
+              {lastTake ? (
+                <span className="font-display text-2xl font-bold">{lastTake.accuracyPercent}%</span>
+              ) : (
+                <Mic className="h-7 w-7" aria-hidden="true" />
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-lg font-bold leading-snug text-parchment">
+                {lastTake ? "Last timing check" : "How's your timing?"}
+              </p>
+              <p className="text-sm text-parchment/55">
+                {lastTake
+                  ? `${lastTake.bpm} BPM. Play another take and beat it.`
+                  : "Play to the click and the app listens for rushing and dragging."}
+              </p>
+            </div>
+            <ChevronRight className="h-5 w-5 shrink-0 text-parchment/30 transition group-hover:translate-x-0.5 group-hover:text-gold-400" />
           </Link>
         </div>
+      </div>
 
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-xs text-parchment/60 font-semibold">
-            <span>Stage Progress</span>
-            <span>{currentPhase?.progress ?? 0}%</span>
-          </div>
-          <ProgressBar value={currentPhase?.progress ?? 0} />
-        </div>
-      </section>
-
-      {/* Account Backup Prompt if eligible */}
+      {/* Account backup prompt, when eligible */}
       {showAccountPrompt && (
-        <div className="rounded-2xl border border-blue-500/30 bg-blue-950/30 p-4 flex items-center justify-between gap-4">
-          <div className="text-xs text-parchment/80">
-            <strong className="text-blue-300">Protect your practice streak:</strong> Sign in with Google to back up your progress across devices.
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setAccountSheetOpen(true)}
-              className="rounded-xl bg-blue-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-400"
-            >
-              Sign in
+        <div className="panel flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-parchment/75">
+            <strong className="text-parchment">Keep your progress safe.</strong> Create a free account to back up your streak and
+            lessons across devices.
+          </p>
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={() => setAccountSheetOpen(true)} className="btn-stage px-5 py-2 text-sm">
+              Create account
             </button>
-            <button
-              type="button"
-              onClick={dismissAccountPrompt}
-              className="text-xs text-parchment/40 hover:text-parchment"
-            >
+            <button type="button" onClick={dismissAccountPrompt} className="text-sm text-parchment/45 hover:text-parchment">
               Later
             </button>
           </div>
@@ -212,6 +218,39 @@ export function Dashboard() {
       )}
 
       <AccountSheet open={accountSheetOpen} onClose={() => setAccountSheetOpen(false)} />
+    </div>
+  );
+}
+
+function StageRing({ value }: { value: number }) {
+  const clamped = Math.max(0, Math.min(100, value));
+  const r = 30;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative h-[72px] w-[72px] shrink-0" role="img" aria-label={`Stage ${clamped}% complete`}>
+      <svg viewBox="0 0 72 72" className="h-full w-full -rotate-90">
+        <defs>
+          <linearGradient id="stage-ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F2C45C" />
+            <stop offset="100%" stopColor="#E0612B" />
+          </linearGradient>
+        </defs>
+        <circle cx="36" cy="36" r={r} fill="none" stroke="rgb(255 228 196 / 0.08)" strokeWidth="6" />
+        <circle
+          cx="36"
+          cy="36"
+          r={r}
+          fill="none"
+          stroke="url(#stage-ring)"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - clamped / 100)}
+        />
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center font-display text-lg font-bold text-parchment">
+        {clamped}%
+      </span>
     </div>
   );
 }

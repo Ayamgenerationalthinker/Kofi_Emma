@@ -114,7 +114,7 @@ export function PWAInstallBanner() {
       </div>
 
       {showIosInstructions ? (
-        <div className="mt-3 rounded-xl border border-charcoal-700 bg-charcoal-800/80 p-3 text-xs text-parchment/80">
+        <div className="mt-3 panel-raised p-3 text-xs text-parchment/80">
           <p className="font-semibold text-gold-300">To install on iPhone / iPad:</p>
           <ol className="mt-1 list-decimal space-y-1 pl-4 text-parchment/70">
             <li>Tap the <strong className="text-parchment">Share</strong> button at the bottom of Safari.</li>
@@ -135,7 +135,7 @@ export function PWAInstallBanner() {
           <button
             type="button"
             onClick={handleDismiss}
-            className="min-h-[40px] rounded-xl border border-charcoal-700 bg-charcoal-800 px-4 py-2 text-xs font-semibold text-parchment/60 hover:text-parchment"
+            className="min-h-[40px] panel-raised px-4 py-2 text-xs font-semibold text-parchment/60 hover:text-parchment"
           >
             NOT NOW
           </button>
