@@ -105,8 +105,8 @@ export function CalendarPage() {
       </div>
 
       {downloadSuccess && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-600/40 bg-emerald-950/40 p-4 text-sm text-emerald-300 animate-in fade-in">
-          <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-success/40 bg-success/10 p-4 text-sm text-success animate-in fade-in">
+          <CheckCircle2 className="h-5 w-5 text-success shrink-0" />
           <span>{downloadSuccess} — open the downloaded file in your calendar app to import!</span>
         </div>
       )}
@@ -193,7 +193,7 @@ export function CalendarPage() {
             })}
           </div>
           {selectedDays.length === 0 && (
-            <p className="text-xs text-amber-400">Select at least one day to create a recurring schedule.</p>
+            <p className="text-xs text-warning">Select at least one day to create a recurring schedule.</p>
           )}
         </div>
 

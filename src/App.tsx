@@ -13,39 +13,35 @@ import { ExerciseDetail } from "./pages/ExerciseDetail";
 import { Metronome } from "./pages/Metronome";
 import { Progress } from "./pages/Progress";
 import { Settings } from "./pages/Settings";
-import { Shed } from "./pages/Shed";
 import { RudimentsSchool } from "./pages/RudimentsSchool";
 import { RudimentDetail } from "./pages/RudimentDetail";
-import { DoubleBassSchool } from "./pages/DoubleBassSchool";
 import { NotFound } from "./pages/NotFound";
 import { useNotificationScheduler } from "./hooks/useNotificationScheduler";
 import { ensureProgressInitialized } from "./services/curriculumService";
 import type { Settings as SettingsDto } from "./lib/types";
 
 // Code-split heavy interactive subpages to keep initial bundle load instantaneous
-const ShedTracks = lazy(() => import("./pages/ShedTracks").then((m) => ({ default: m.ShedTracks })));
-const ShedTrackDetail = lazy(() => import("./pages/ShedTrackDetail").then((m) => ({ default: m.ShedTrackDetail })));
 const CalendarPage = lazy(() => import("./pages/CalendarPage").then((m) => ({ default: m.CalendarPage })));
 const Achievements = lazy(() => import("./pages/Achievements").then((m) => ({ default: m.Achievements })));
-const TempoBuilder = lazy(() => import("./pages/TempoBuilder").then((m) => ({ default: m.TempoBuilder })));
-const FillTrainer = lazy(() => import("./pages/FillTrainer").then((m) => ({ default: m.FillTrainer })));
-const TransitionTrainer = lazy(() => import("./pages/TransitionTrainer").then((m) => ({ default: m.TransitionTrainer })));
-const LiveChurch = lazy(() => import("./pages/LiveChurch").then((m) => ({ default: m.LiveChurch })));
-const CallAndResponse = lazy(() => import("./pages/CallAndResponse").then((m) => ({ default: m.CallAndResponse })));
+const VideoStudy = lazy(() => import("./pages/VideoStudy").then((m) => ({ default: m.VideoStudy })));
 const Library = lazy(() => import("./pages/Library").then((m) => ({ default: m.Library })));
 const TimingCoach = lazy(() => import("./pages/TimingCoach").then((m) => ({ default: m.TimingCoach })));
 
 function useAppliedTheme(theme: SettingsDto["theme"] | undefined) {
   useEffect(() => {
     const root = document.documentElement;
+    // Light = "Clean light" (default), Dark = "Graphite" — see src/theme.css.
     function apply(isDark: boolean) {
       root.classList.toggle("dark", isDark);
+      root.dataset.theme = isDark ? "graphite" : "light";
+      const bar = getComputedStyle(root).getPropertyValue("--c-charcoal-950").trim();
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", `rgb(${bar})`);
     }
-    if (theme === "light") {
+    if (theme === "light" || theme === undefined) {
       apply(false);
       return;
     }
-    if (theme === "dark" || theme === undefined) {
+    if (theme === "dark") {
       apply(true);
       return;
     }
@@ -102,28 +98,10 @@ export default function App() {
           <Route path="/curriculum/:exerciseId" element={<ExerciseDetail />} />
           <Route path="/rudiments" element={<RudimentsSchool />} />
           <Route path="/rudiments/:rudimentId" element={<RudimentDetail />} />
-          <Route path="/double-bass" element={<DoubleBassSchool />} />
           <Route path="/handbook" element={<Navigate to="/learn" replace />} />
-          <Route path="/shed" element={<Shed />} />
           <Route path="/metronome" element={<Metronome />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/settings" element={<Settings />} />
-          <Route
-            path="/shed-tracks"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <ShedTracks />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/shed-tracks/:trackId"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <ShedTrackDetail />
-              </Suspense>
-            }
-          />
           <Route
             path="/calendar"
             element={
@@ -137,46 +115,6 @@ export default function App() {
             element={
               <Suspense fallback={<PageLoader />}>
                 <Achievements />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/tempo-builder"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <TempoBuilder />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/fills"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <FillTrainer />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/transitions"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <TransitionTrainer />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/live-church"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <LiveChurch />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/call-and-response"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <CallAndResponse />
               </Suspense>
             }
           />
@@ -197,6 +135,19 @@ export default function App() {
             }
           />
           <Route path="/mic-coach" element={<Navigate to="/timing-coach" replace />} />
+          {/* Trimmed 2026-12-05: old trainer pages point at what replaced them. */}
+          {["/shed", "/shed-tracks", "/shed-tracks/:trackId", "/fills", "/transitions", "/live-church", "/call-and-response", "/double-bass"].map((path) => (
+            <Route key={path} path={path} element={<Navigate to="/learn" replace />} />
+          ))}
+          <Route path="/tempo-builder" element={<Navigate to="/rudiments" replace />} />
+          <Route
+            path="/videos"
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <VideoStudy />
+              </Suspense>
+            }
+          />
           <Route path="/onboarding" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>

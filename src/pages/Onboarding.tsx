@@ -70,7 +70,7 @@ export function Onboarding() {
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-10 text-parchment">
       {!storageAvailable && (
-        <p className="mb-6 rounded-md border border-amber-600/50 bg-amber-950/30 px-3 py-2 text-xs text-amber-300">
+        <p className="mb-6 rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
           Your browser is blocking persistent local storage (common in private/incognito mode). The app will still
           work for this session, but your progress won't be saved after you close the tab.
         </p>
@@ -91,7 +91,7 @@ export function Onboarding() {
             />
           </label>
           {error && (
-            <p role="alert" className="mt-2 text-sm text-red-400">
+            <p role="alert" className="mt-2 text-sm text-danger">
               {error}
             </p>
           )}
@@ -180,7 +180,7 @@ export function Onboarding() {
             leaves your browser.
           </p>
           {error && (
-            <p role="alert" className="mt-2 text-sm text-red-400">
+            <p role="alert" className="mt-2 text-sm text-danger">
               {error}
             </p>
           )}

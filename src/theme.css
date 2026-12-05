@@ -1,0 +1,153 @@
+/* Theme tokens. Every colour in tailwind.config.js reads one of these
+   "R G B" variables, and the shared building blocks in index.css read the
+   --hero-*, --btn-*, --panel-* and --page-glow tokens. To change the look of
+   the whole app, change a block here — never colours inside components.
+
+   The active theme is set on <html data-theme="…"> from the Appearance
+   setting (App.tsx); :root holds the default, Clean light. */
+
+/* Default look, chosen 2026-12-05 ("Clean light"). */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --c-charcoal-950: 246 247 249;
+  --c-charcoal-900: 255 255 255;
+  --c-charcoal-800: 238 240 243;
+  --c-charcoal-700: 226 229 234;
+  --c-charcoal-600: 205 209 216;
+  --c-charcoal-500: 160 166 175;
+  --c-parchment: 20 22 26;
+  --c-sand: 95 100 110;
+  --c-gold-300: 140 96 14;
+  --c-gold-400: 140 96 14;
+  --c-gold-500: 154 107 18;
+  --c-gold-600: 124 85 12;
+  --c-gold-950: 250 243 228;
+  --c-ember-400: 140 96 14;
+  --c-ember-500: 120 80 10;
+  --c-ember-600: 100 66 8;
+  --c-success: 30 128 72;
+  --c-warning: 180 83 9;
+  --c-info: 29 78 216;
+  --c-danger: 186 60 50;
+  --c-line: 15 20 30;
+  --c-shadow: 15 20 30;
+
+  --page-glow: none;
+  --panel-shadow: 0 1px 2px rgb(15 20 30 / 0.05), 0 10px 28px -16px rgb(15 20 30 / 0.14);
+  --hero-bg: rgb(22 24 29);
+  --hero-shadow: 0 24px 48px -30px rgb(15 20 30 / 0.5);
+  --hero-ring: rgb(212 169 79 / 0.16);
+  --btn-bg: rgb(154 107 18);
+  --btn-shadow: 0 6px 16px -10px rgb(154 107 18 / 0.8);
+  --accent-fill: rgb(154 107 18);
+}
+
+/* Dark option ("Dark" in Settings). */
+[data-theme="graphite"] {
+  color-scheme: dark;
+  --c-charcoal-950: 15 16 18;
+  --c-charcoal-900: 24 25 28;
+  --c-charcoal-800: 32 33 37;
+  --c-charcoal-700: 44 45 50;
+  --c-charcoal-600: 62 64 70;
+  --c-charcoal-500: 90 92 99;
+  --c-parchment: 240 239 235;
+  --c-sand: 160 160 155;
+  --c-gold-300: 240 206 128;
+  --c-gold-400: 236 196 104;
+  --c-gold-500: 226 179 74;
+  --c-gold-600: 196 150 50;
+  --c-gold-950: 40 32 14;
+  --c-ember-400: 230 186 96;
+  --c-ember-500: 214 166 66;
+  --c-ember-600: 180 136 46;
+  --c-success: 111 175 123;
+  --c-warning: 240 180 80;
+  --c-info: 130 172 240;
+  --c-danger: 214 112 102;
+  --c-line: 255 255 255;
+  --c-shadow: 0 0 0;
+
+  --page-glow: none;
+  --panel-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --hero-bg: rgb(226 179 74);
+  --hero-shadow: none;
+  --hero-ring: rgb(15 16 18 / 0.08);
+  --btn-bg: rgb(226 179 74);
+  --btn-shadow: none;
+  --accent-fill: rgb(226 179 74);
+}
+
+[data-theme="navy"] {
+  color-scheme: dark;
+  --c-charcoal-950: 9 17 32;
+  --c-charcoal-900: 15 26 46;
+  --c-charcoal-800: 22 36 60;
+  --c-charcoal-700: 32 49 78;
+  --c-charcoal-600: 50 70 104;
+  --c-charcoal-500: 80 100 134;
+  --c-parchment: 236 241 247;
+  --c-sand: 150 163 184;
+  --c-gold-300: 232 200 134;
+  --c-gold-400: 224 186 106;
+  --c-gold-500: 212 169 79;
+  --c-gold-600: 180 140 60;
+  --c-gold-950: 42 34 16;
+  --c-ember-400: 214 172 92;
+  --c-ember-500: 196 150 64;
+  --c-ember-600: 160 120 45;
+  --c-success: 104 184 140;
+  --c-warning: 240 180 80;
+  --c-info: 130 172 240;
+  --c-danger: 222 116 106;
+  --c-line: 200 215 240;
+  --c-shadow: 2 6 16;
+
+  --page-glow: radial-gradient(ellipse 90% 50% at 50% -10%, rgb(70 110 190 / 0.18), transparent 70%);
+  --panel-shadow: inset 0 1px 0 rgb(200 215 240 / 0.05), 0 10px 30px -18px rgb(2 6 16 / 0.8);
+  --hero-bg: linear-gradient(135deg, rgb(222 184 100), rgb(196 150 64));
+  --hero-shadow: 0 24px 48px -28px rgb(2 6 16 / 0.9);
+  --hero-ring: rgb(9 17 32 / 0.08);
+  --btn-bg: linear-gradient(135deg, rgb(222 184 100), rgb(200 156 70));
+  --btn-shadow: 0 8px 20px -12px rgb(2 6 16 / 0.9);
+  --accent-fill: rgb(212 169 79);
+}
+
+/* The original 2026-12-05 "Stage night" look, kept for reference. */
+[data-theme="stage"] {
+  color-scheme: dark;
+  --c-charcoal-950: 11 9 7;
+  --c-charcoal-900: 22 17 13;
+  --c-charcoal-800: 33 25 18;
+  --c-charcoal-700: 46 36 27;
+  --c-charcoal-600: 67 54 42;
+  --c-charcoal-500: 100 84 68;
+  --c-parchment: 245 241 232;
+  --c-sand: 169 163 152;
+  --c-gold-300: 246 210 128;
+  --c-gold-400: 242 196 92;
+  --c-gold-500: 232 169 59;
+  --c-gold-600: 184 131 40;
+  --c-gold-950: 46 32 10;
+  --c-ember-400: 240 129 77;
+  --c-ember-500: 224 97 43;
+  --c-ember-600: 185 70 26;
+  --c-success: 111 175 123;
+  --c-warning: 240 180 80;
+  --c-info: 130 172 240;
+  --c-danger: 201 107 99;
+  --c-line: 255 228 196;
+  --c-shadow: 0 0 0;
+
+  --page-glow: radial-gradient(ellipse 90% 55% at 50% -12%, rgb(232 169 59 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 95% 0%, rgb(224 97 43 / 0.08), transparent 70%);
+  --panel-shadow: inset 0 1px 0 rgb(255 236 210 / 0.05), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --hero-bg: radial-gradient(circle at 85% 15%, rgb(255 226 150 / 0.55), transparent 45%),
+    linear-gradient(135deg, #f2c45c 0%, #e8a93b 38%, #e0612b 100%);
+  --hero-shadow: 0 30px 60px -24px rgb(224 97 43 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  --hero-ring: rgb(11 9 7 / 0.09);
+  --btn-bg: linear-gradient(135deg, #f2c45c, #e8a93b 60%, #e0612b);
+  --btn-shadow: 0 10px 28px -10px rgb(232 169 59 / 0.7);
+  --accent-fill: linear-gradient(135deg, #f2c45c, #e8a93b 60%, #e0612b);
+}

@@ -21,7 +21,7 @@ export function VideoCard({ video, study, onOpen }: { video: KofiEmmaVideo; stud
           </span>
         )}
         {study.favorite && (
-          <span className="absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-charcoal-950/80 text-red-400">
+          <span className="absolute left-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-charcoal-950/80 text-danger">
             <Heart className="h-3 w-3 fill-current" />
           </span>
         )}

@@ -5,23 +5,15 @@ import { getCurriculumState } from "../../services/curriculumService";
 import { useLocalDbVersion } from "../../hooks/useLocalDb";
 
 function getBreadcrumb(pathname: string): { section?: string; current: string } {
-  if (pathname === "/") return { current: "Command Center" };
-  if (pathname === "/learn") return { current: "Academy Directory" };
+  if (pathname === "/") return { current: "Home" };
+  if (pathname === "/learn") return { current: "Learn" };
   if (pathname.startsWith("/curriculum/")) return { section: "Learn", current: "Exercise Studio" };
   if (pathname === "/curriculum") return { section: "Learn", current: "11-Stage Curriculum" };
   if (pathname.startsWith("/rudiments/")) return { section: "Learn", current: "Rudiment Studio" };
   if (pathname === "/rudiments") return { section: "Learn", current: "40 PAS Rudiments" };
-  if (pathname === "/double-bass") return { section: "Learn", current: "Double Bass School" };
   if (pathname === "/practice") return { current: "Daily Practice Shed" };
-  if (pathname === "/shed") return { current: "Shed Laboratories" };
-  if (pathname === "/shed-tracks") return { section: "Shed", current: "Drumless Shed Tracks" };
-  if (pathname.startsWith("/shed-tracks/")) return { section: "Shed", current: "Track Detail" };
-  if (pathname === "/tempo-builder") return { section: "Shed", current: "Tempo Builder" };
-  if (pathname === "/fills") return { section: "Shed", current: "Fill Trainer" };
-  if (pathname === "/transitions") return { section: "Shed", current: "Transition Trainer" };
-  if (pathname === "/live-church") return { section: "Shed", current: "Live Church Engine" };
-  if (pathname === "/call-and-response") return { section: "Shed", current: "Call & Response" };
   if (pathname === "/timing-coach") return { current: "Timing Coach" };
+  if (pathname === "/videos") return { section: "Learn", current: "Video Study" };
   if (pathname === "/library") return { section: "Learn", current: "Knowledge Base" };
   if (pathname === "/metronome") return { section: "Tools", current: "Web Audio Metronome" };
   if (pathname === "/calendar") return { section: "Tools", current: "Calendar & Reminders" };
@@ -60,14 +52,14 @@ export function DesktopTopBar({ isOnline }: DesktopTopBarProps) {
         {/* Right: Status Indicators & Quick Actions */}
         <div className="flex items-center gap-3">
           {!isOnline && (
-            <span className="flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-950/40 px-3 py-1 text-xs font-semibold text-blue-300">
+            <span className="flex items-center gap-1.5 rounded-full border border-info/40 bg-info/10 px-3 py-1 text-xs font-semibold text-info">
               <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Offline Ready</span>
             </span>
           )}
 
           {!storageAvailable && (
-            <span className="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-950/40 px-3 py-1 text-xs font-semibold text-amber-300">
+            <span className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
               <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Storage Blocked</span>
             </span>

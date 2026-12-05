@@ -173,7 +173,7 @@ export function RudimentMethod({ rudiment, onPracticeSeconds, onBeforePlay }: Pr
                   learned
                     ? "bg-success text-charcoal-950"
                     : isNext
-                      ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_24px_rgb(232_169_59/0.55)]"
+                      ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_24px_rgb(var(--c-gold-500)/0.55)]"
                       : "bg-charcoal-800 text-parchment/60",
                 ].join(" ")}
               >
@@ -324,7 +324,7 @@ function ExerciseCard({
 }) {
   const reachedGoal = (best ?? 0) >= ex.targetBpm;
   return (
-    <article className={`panel-raised p-4 ${playing ? "shadow-[inset_0_0_0_1px_rgb(232_169_59/0.5)]" : ""}`}>
+    <article className={`panel-raised p-4 ${playing ? "shadow-[inset_0_0_0_1px_rgb(var(--c-gold-500)/0.5)]" : ""}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h4 className="font-semibold text-parchment">{ex.title}</h4>
@@ -412,7 +412,7 @@ function Notation({ slots, notesPerBeat, activeSlot }: { slots: PlaySlot[]; note
                   </span>
                   <span
                     className={`font-display text-sm font-bold leading-tight ${
-                      slot.limb === "K" ? "text-sky-300" : slot.fromRudiment ? (loud ? "text-gold-300" : "text-parchment") : "text-parchment/25"
+                      slot.limb === "K" ? "text-info" : slot.fromRudiment ? (loud ? "text-gold-300" : "text-parchment") : "text-parchment/25"
                     }`}
                   >
                     {slot.limb ?? "·"}

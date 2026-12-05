@@ -3,7 +3,6 @@ import {
   Home,
   BookOpen,
   ListMusic,
-  Flame,
   LineChart,
   Timer,
   CalendarDays,
@@ -28,7 +27,6 @@ const MAIN_NAV: NavLinkItem[] = [
   { to: "/learn", label: "Learn", icon: BookOpen },
   { to: "/practice", label: "Practice", icon: ListMusic },
   { to: "/timing-coach", label: "Timing Coach", icon: Mic },
-  { to: "/shed", label: "Shed", icon: Flame },
   { to: "/progress", label: "Progress", icon: LineChart },
 ];
 
@@ -55,7 +53,7 @@ export function DesktopSidebar() {
         [
           "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
           isActive
-            ? "bg-gold-500/15 text-gold-300 font-semibold shadow-[0_0_24px_-8px_rgb(232_169_59/0.5)]"
+            ? "bg-gold-500/15 text-gold-300 font-semibold shadow-[0_0_24px_-8px_rgb(var(--c-gold-500)/0.5)]"
             : "text-parchment/60 hover:bg-charcoal-800/60 hover:text-parchment",
         ].join(" ")
       }
@@ -77,12 +75,12 @@ export function DesktopSidebar() {
   return (
     <aside
       aria-label="Sidebar Navigation"
-      className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-between bg-charcoal-950/60 shadow-[inset_-1px_0_0_rgb(255_228_196/0.05)] backdrop-blur-xl lg:flex"
+      className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-between bg-charcoal-950/60 shadow-[inset_-1px_0_0_rgb(var(--c-line)/0.05)] backdrop-blur-xl lg:flex"
     >
       <div className="flex flex-col space-y-6 p-5">
         {/* Brand Header */}
         <div className="flex items-center gap-3 px-1 pt-1">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_8px_20px_-8px_rgb(224_97_43/0.7)]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_8px_20px_-8px_rgb(var(--c-ember-500)/0.7)]">
             <Drum className="h-5 w-5" />
           </div>
           <div>
@@ -137,7 +135,7 @@ export function DesktopSidebar() {
               Level {state.currentPhaseNumber}
             </p>
           </div>
-          <div className="h-2 w-2 rounded-full bg-emerald-500" title="Local storage active" />
+          <div className="h-2 w-2 rounded-full bg-success" title="Local storage active" />
         </NavLink>
       </div>
     </aside>

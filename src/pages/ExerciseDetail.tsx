@@ -259,11 +259,11 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       <section className="rounded-3xl border border-gold-500/30 bg-charcoal-900/90 p-6 md:p-8 shadow-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-            <Flame className="h-4 w-4 text-amber-400" /> 3. Interactive Practice Engine
+            <Flame className="h-4 w-4 text-warning" /> 3. Interactive Practice Engine
           </div>
           {isPlaying && (
-            <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 animate-pulse">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="flex items-center gap-1.5 rounded-full bg-success/20 px-3 py-1 text-xs font-bold text-success animate-pulse">
+              <span className="h-2 w-2 rounded-full bg-success" />
               Practicing {Math.floor(practiceSeconds / 60)}:{(practiceSeconds % 60).toString().padStart(2, "0")}
             </span>
           )}
@@ -277,7 +277,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
             className={[
               "flex min-h-[56px] min-w-[180px] items-center justify-center gap-3 rounded-2xl px-6 py-4 text-base font-black shadow-lg transition-all active:scale-95",
               isPlaying
-                ? "bg-red-500 text-white hover:bg-red-600"
+                ? "bg-danger text-white hover:bg-danger"
                 : "bg-gold-500 text-charcoal-950 hover:bg-gold-400 hover:shadow-gold-500/20",
             ].join(" ")}
           >
@@ -325,7 +325,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
         </div>
 
         <div className="panel p-5">
-          <div className="flex items-center gap-2 font-display text-base font-bold text-amber-300">
+          <div className="flex items-center gap-2 font-display text-base font-bold text-warning">
             <HelpCircle className="h-4 w-4" /> Common Mistakes
           </div>
           <ul className="mt-2 space-y-1.5 text-xs text-parchment/70 list-disc list-inside leading-relaxed">

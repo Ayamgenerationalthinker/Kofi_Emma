@@ -81,7 +81,7 @@ export function MetronomeControls({
         onClick={onToggle}
         className={[
           "flex items-center gap-3 rounded-full px-10 py-5 text-xl font-bold shadow-lg transition-colors",
-          isRunning ? "bg-red-600 hover:bg-red-500 text-white" : "bg-gold-500 hover:bg-gold-400 text-charcoal-950",
+          isRunning ? "bg-danger hover:bg-danger text-white" : "bg-gold-500 hover:bg-gold-400 text-charcoal-950",
         ].join(" ")}
       >
         {isRunning ? <Pause className="h-7 w-7" /> : <Play className="h-7 w-7" />}

@@ -22,6 +22,12 @@ anything.
   yesterday.
 - **Guided practice session**: countdown → instructions → metronome + real-time sticking
   visualization → performance log → recommendation, all on one screen.
+- **Rudiments with a teacher's method**: all 40 PAS rudiments, each developed through accents,
+  inversions, new rhythms (6/8 and 12/8), kit orchestration, grooves and fills — every exercise
+  playable on a synthesized kit.
+- **Timing Coach**: the microphone hears each stroke on a pad or snare and shows rushing,
+  dragging, steadiness and drift against the click, after a quick latency calibration.
+- **Study**: musicianship articles and a Kofi Emma video study with notes.
 - **Web Audio metronome**: accurate lookahead scheduling (not `setInterval`), tap tempo, 4/4, 6/8,
   and 12/8 support, quarter/8th/16th/triplet subdivisions.
 - **Progress analytics**: BPM and accuracy over time, streaks, minutes practiced.
@@ -181,8 +187,8 @@ src/
   data/         curriculum.ts, kofiEmmaVideos.ts, handbook/ — static, build-time content
   hooks/        useMetronome, useLocalDb, useWakeLock, useNotificationScheduler
   lib/          localDb (LocalStorage layer), supabase/ (optional client), dates, errors, shared types
-  pages/        Dashboard, Practice, Curriculum, ExerciseDetail, Metronome, Progress, Calendar,
-                Shed, Settings
+  pages/        Dashboard, LearnHub, Practice, ExerciseDetail, RudimentsSchool, RudimentDetail,
+                TimingCoach, Progress, Library, VideoStudy, Metronome, Calendar, Settings
   services/     curriculumService, masteryService, bpmProgressionService,
                 performanceAnalysisService, practicePlannerService, progressService,
                 calendarService, profileService, settingsService, exportImportService, dataService,
