@@ -1,3 +1,5 @@
+import { PhotoHeader } from "../components/media/PhotoHeader";
+import { PHOTOS } from "../data/photos";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Flame, X } from "lucide-react";
@@ -102,11 +104,10 @@ export function Practice() {
   if (stage === "intro") {
     return (
       <div className="mx-auto max-w-3xl space-y-6 pt-2">
-        <div>
-          <p className="text-sm text-gold-300">{lesson.phaseTitle.replace(" — ", ": ")}</p>
-          <h1 className="mt-1 text-[1.75rem] font-bold leading-tight md:text-4xl">Today's Shed</h1>
-          <p className="mt-2 text-parchment/65">{lesson.coachMessage}</p>
-        </div>
+        <PhotoHeader photo={PHOTOS.blueToms} title="Today's Shed">
+          <span className="block text-white/70">{lesson.phaseTitle.replace(" — ", ": ")}</span>
+          {lesson.coachMessage}
+        </PhotoHeader>
 
         <section className="panel p-5 md:p-6" aria-label="Session plan">
           <div className="flex items-baseline justify-between">

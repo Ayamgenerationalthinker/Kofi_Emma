@@ -1,5 +1,5 @@
 import { useLocation, Link } from "react-router-dom";
-import { WifiOff, AlertTriangle, ChevronRight, Sparkles } from "lucide-react";
+import { WifiOff, AlertTriangle, ChevronRight } from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
 import { getCurriculumState } from "../../services/curriculumService";
 import { useLocalDbVersion } from "../../hooks/useLocalDb";
@@ -70,7 +70,6 @@ export function DesktopTopBar({ isOnline }: DesktopTopBarProps) {
             to="/curriculum"
             className="flex items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-xs font-bold text-gold-300 transition-colors hover:border-gold-500/50 hover:bg-gold-500/20"
           >
-            <Sparkles className="h-3.5 w-3.5 text-gold-400" />
             <span>Level {state.currentPhaseNumber}</span>
           </Link>
         </div>

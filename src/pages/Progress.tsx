@@ -1,8 +1,9 @@
+import { PHOTOS } from "../data/photos";
 import { themeColor } from "../lib/themeColor";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { Flame, Gauge, Clock, CheckCircle2, Sparkles, ArrowRight, Trophy } from "lucide-react";
+import { Flame, Gauge, Clock, CheckCircle2, ArrowRight, Trophy } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
 import { getProgressSummary, getBpmHistory, getAccuracyHistory, getRecentSessions } from "../services/progressService";
@@ -94,9 +95,6 @@ export function Progress() {
       {summary.hasAnyData && (
       <section className="panel p-6 shadow-[inset_0_0_0_1px_rgb(var(--c-gold-500)/0.25)]">
         <div className="flex items-start gap-4">
-          <div className="rounded-xl bg-gold-500/10 p-3 text-gold-400 shrink-0">
-            <Sparkles className="h-6 w-6" />
-          </div>
           <div className="flex-1">
             <span className="text-sm font-semibold text-gold-300">Coach says</span>
             {summary.averageAccuracy >= 94 ? (
@@ -149,16 +147,23 @@ export function Progress() {
 
       {/* Empty State Banner if no sessions yet */}
       {summary.totalMinutesPracticed === 0 && summary.masteredExercises === 0 && attempts.length === 0 && (
-        <div className="stage-hero p-6 md:p-8">
-          <div className="drumhead-rings -right-20 -top-20 h-60 w-60" aria-hidden="true" />
+        <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-[#111] p-6 text-white md:p-8">
+          <img
+            src={PHOTOS.stageKit.src}
+            alt=""
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+            style={{ objectPosition: PHOTOS.stageKit.focus }}
+            decoding="async"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/20" />
           <div className="relative max-w-md">
-            <h2 className="text-2xl font-extrabold leading-tight">Your story starts with one session</h2>
-            <p className="mt-2 text-sm text-charcoal-950/75">
+            <h2 className="text-2xl font-bold leading-tight text-white">Your story starts with one session</h2>
+            <p className="mt-2 text-sm text-white/75">
               Complete your first practice session to build your skill history, personal records, and unlocked achievements.
             </p>
             <Link
               to="/practice"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-charcoal-950 px-6 py-3 font-display font-bold text-parchment"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-display font-bold text-[#111]"
             >
               Start First Practice <ArrowRight className="h-4 w-4" />
             </Link>

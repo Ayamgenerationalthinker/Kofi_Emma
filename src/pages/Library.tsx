@@ -91,14 +91,11 @@ export function Library() {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div>
-        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-          <BookOpen className="h-4 w-4" />
-          Musicianship & Heritage
-        </div>
-        <h1 className="mt-1 text-2xl font-black md:text-3xl">Drummer's Library</h1>
-        <p className="mt-1 text-sm text-parchment/60">
-          Master church drumming beyond mechanics: dynamics, rhythm section listening, Ghanaian highlife heritage, and verified masterclasses.
+      <div className="pt-2">
+        <h1 className="text-[1.75rem] font-bold leading-tight md:text-4xl">Drummer's library</h1>
+        <p className="mt-1 max-w-2xl text-sm text-parchment/60">
+          What a teacher tells you beyond the sticking: dynamics, listening to the band, serving the song, and Ghanaian
+          highlife and gospel heritage.
         </p>
       </div>
 

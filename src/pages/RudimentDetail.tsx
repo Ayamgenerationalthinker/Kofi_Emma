@@ -6,7 +6,6 @@ import {
   Square,
   CheckCircle2,
   ExternalLink,
-  Zap,
 } from "lucide-react";
 import { getRudimentById } from "../data/rudiments";
 import { RudimentAudioEngine, type RudimentPlayMode } from "../audio/RudimentAudioEngine";
@@ -357,7 +356,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                 isOcoMode ? "border-gold-500 bg-gold-500/20 text-gold-300" : "border-charcoal-700 bg-charcoal-900/60 text-parchment/60",
               ].join(" ")}
             >
-              <Zap className="h-3.5 w-3.5" />
+              
               OCO Ramp: {isOcoMode ? "ON" : "OFF"}
             </button>
 

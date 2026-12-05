@@ -1,6 +1,8 @@
+import { PhotoHeader } from "../components/media/PhotoHeader";
+import { PHOTOS } from "../data/photos";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, Sparkles, BookOpen, ExternalLink, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Search, ExternalLink, ArrowRight, CheckCircle2 } from "lucide-react";
 import { PAS_RUDIMENTS, type RudimentCategory } from "../data/rudiments";
 import { getMethodProgress } from "../services/rudimentMethodService";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
@@ -28,33 +30,18 @@ export function RudimentsSchool() {
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
-          <BookOpen className="h-4 w-4" />
-          Percussive Arts Society Standard
-        </div>
-        <h1 className="mt-1 text-2xl font-black text-parchment md:text-3xl">40 Drum Rudiments School</h1>
-        <p className="mt-1 text-sm text-parchment/60">
-          The recognized international vocabulary of hand technique, control, evenness, and sticking vocabulary.
-        </p>
-      </div>
+    <div className="mx-auto max-w-6xl space-y-6 pb-8 pt-2">
+      <PhotoHeader photo={PHOTOS.snareStudio} title="The 40 rudiments">
+        The standard vocabulary of the hands, as set by the Percussive Arts Society. Each one comes with a full method: accents,
+        inversions, grooves and fills.
+      </PhotoHeader>
 
-      {/* Open -> Close -> Open Method Card */}
-      <section className="rounded-2xl border border-gold-500/40 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-5 shadow-xl">
-        <div className="flex items-start gap-3.5">
-          <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="font-display text-base font-bold text-gold-300">PAS Practice Method</span>
-            <h3 className="mt-1 text-sm font-bold text-parchment">Open &rarr; Close &rarr; Open Principle</h3>
-            <p className="mt-1 text-xs text-parchment/70 leading-relaxed">
-              Start <strong>Open (Slow & Controlled)</strong> &rarr; Gradually accelerate into <strong>Closed (Fastest Controlled Tempo)</strong> &rarr; Decelerate back to <strong>Open (Slow)</strong>. Never sacrifice even spacing or sound quality for raw speed.
-            </p>
-          </div>
-        </div>
+      <section className="panel p-5">
+        <h2 className="font-display text-lg font-bold text-parchment">How to practise any rudiment</h2>
+        <p className="mt-1 text-sm leading-relaxed text-parchment/70">
+          Start slow and open. Speed up gradually to the fastest tempo you can play cleanly, then come back down to slow.
+          Never trade even spacing or a good sound for speed.
+        </p>
       </section>
 
       {/* Search & Category Filter Chips */}
@@ -104,18 +91,14 @@ export function RudimentsSchool() {
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="rounded bg-charcoal-800 px-2 py-0.5 text-[10px] font-mono font-bold text-gold-400">
-                      PAS #{rudiment.number}
-                    </span>
+                    <span className="text-xs font-semibold text-parchment/50">No. {rudiment.number}</span>
                     {complete && (
                       <span className="flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-[10px] font-bold text-success">
                         <CheckCircle2 className="h-3 w-3" /> Method complete
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-parchment/40">
-                    {rudiment.categoryLabel}
-                  </span>
+                  <span className="text-xs text-parchment/45">{rudiment.categoryLabel}</span>
                 </div>
 
                 <h3 className="mt-3 text-base font-bold text-parchment group-hover:text-gold-300">
