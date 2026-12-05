@@ -33,7 +33,7 @@ export function Achievements() {
         const items = ACHIEVEMENTS.filter((a) => a.category === category);
         return (
           <section key={category} className="space-y-3">
-            <h2 className="text-xs uppercase tracking-widest text-gold-400">{CATEGORY_LABELS[category]}</h2>
+            <h2 className="text-sm text-gold-300">{CATEGORY_LABELS[category]}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {items.map((achievement) => {
                 const unlocked = isAchievementUnlocked(achievement.id);

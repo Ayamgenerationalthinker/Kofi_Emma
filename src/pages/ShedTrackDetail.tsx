@@ -48,7 +48,7 @@ function ShedTrackDetailContent({ track }: { track: NonNullable<ReturnType<typeo
 
       <header>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-widest text-gold-400">{track.genre}</span>
+          <span className="text-sm text-gold-300">{track.genre}</span>
         </div>
         <h1 className="mt-1 text-2xl font-black">{track.title}</h1>
         <p className="mt-2 text-parchment/80">{track.description}</p>

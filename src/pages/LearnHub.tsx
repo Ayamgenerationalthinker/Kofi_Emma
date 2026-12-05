@@ -8,17 +8,14 @@ import {
   ChevronRight,
   Lock,
   CheckCircle2,
-  PlayCircle,
-  Sparkles,
+  Play,
   Flame,
   ArrowRight,
-  Award,
 } from "lucide-react";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
 import { getDb } from "../lib/localDb";
-import { PHASES, exercisesForPhase, type CurriculumPhase } from "../data/curriculum";
+import { PHASES, exercisesForPhase } from "../data/curriculum";
 import { canUnlockPhase, getNextAvailableExercise } from "../services/curriculumService";
-import { ProgressBar } from "../components/ProgressBar";
 import { StatusBadge } from "../components/StatusBadge";
 
 export function LearnHub() {
@@ -53,206 +50,181 @@ export function LearnHub() {
   const totalMastered = Object.values(db.progress).filter((p) => p.status === "MASTERED").length;
   const currentActivePhase = phasesWithStatus.find((p) => p.isCurrent) ?? phasesWithStatus[0];
 
+  const totalExercises = phasesWithStatus.reduce((n, p) => n + p.totalCount, 0);
+  const overallPercent = totalExercises === 0 ? 0 : Math.round((totalMastered / totalExercises) * 100);
+  const lastStage = phasesWithStatus[phasesWithStatus.length - 1]?.number ?? 10;
+
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-16 animate-in fade-in">
+    <div className="mx-auto max-w-4xl space-y-8 pb-8">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold-600/30 bg-gold-950/30 px-3 py-1 text-xs font-bold text-gold-400">
-            <BookOpen className="h-3.5 w-3.5" /> Structured Drum Curriculum
+      <header className="pt-2">
+        <h1 className="text-[1.75rem] font-bold leading-tight text-parchment md:text-4xl">Your journey</h1>
+        <p className="mt-1 max-w-xl text-sm text-parchment/60">
+          From your first grip to leading praise on a live church stage. Master each stage to unlock the next.
+        </p>
+        <div className="mt-5">
+          <div className="flex items-baseline justify-between text-sm">
+            <span className="font-semibold text-parchment">
+              Stage {currentActivePhase.number} of {lastStage}
+            </span>
+            <span className="text-parchment/50">
+              {totalMastered} of {totalExercises} lessons mastered
+            </span>
           </div>
-          <h1 className="mt-2 text-2xl font-black text-parchment md:text-4xl">Your Learning Journey</h1>
-          <p className="mt-1 text-sm text-parchment/70 max-w-xl">
-            One clear step at a time. Master foundational grip, timing, and rudiments before advancing to Ghanaian highlife, 6:8 African praise, and live church performance.
-          </p>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-charcoal-800" role="progressbar" aria-valuenow={overallPercent} aria-valuemin={0} aria-valuemax={100} aria-label="Whole curriculum progress">
+            <div className="h-full rounded-full bg-gradient-to-r from-gold-400 to-ember-500" style={{ width: `${Math.max(overallPercent, 1.5)}%` }} />
+          </div>
         </div>
+      </header>
 
-        <div className="rounded-2xl border border-charcoal-700 bg-charcoal-900/80 p-4 text-right">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-parchment/50">Current Stage</span>
-          <div className="text-base font-black text-gold-400">Stage {currentActivePhase.number} of 10</div>
-          <div className="text-xs text-parchment/60">{totalMastered} Lessons Mastered</div>
-        </div>
-      </div>
-
-      {/* Up Next Banner (If Available) */}
+      {/* Continue */}
       {next && (
-        <section className="relative overflow-hidden rounded-3xl border border-gold-500/50 bg-gradient-to-r from-gold-950/40 via-charcoal-900 to-charcoal-950 p-6 shadow-2xl">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-gold-400 animate-ping" />
-                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Your Next Lesson</span>
-              </div>
-              <h2 className="text-xl font-black text-parchment md:text-2xl">{next.exercise.name}</h2>
-              <p className="text-xs text-parchment/70">
-                {next.exercise.styleLabel} &middot; Target {next.exercise.targetBpm} BPM &middot; {next.exercise.durationMinutes} min
-              </p>
-            </div>
-
-            <Link
-              to={`/curriculum/${next.exercise.id}`}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-gold-500 px-6 py-3 text-sm font-black text-charcoal-950 hover:bg-gold-400 shadow-lg active:scale-95 transition-transform"
-            >
-              <PlayCircle className="h-5 w-5" /> Start Lesson Now
-            </Link>
+        <Link
+          to={`/curriculum/${next.exercise.id}`}
+          className="panel group flex items-center gap-4 p-4 transition hover:bg-charcoal-900 md:p-5"
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_8px_22px_-8px_rgb(224_97_43/0.7)]">
+            <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm text-gold-300">Continue</p>
+            <p className="font-display text-lg font-bold leading-snug text-parchment">{next.exercise.name}</p>
+            <p className="text-xs text-parchment/50">
+              Target {next.exercise.targetBpm} BPM, {next.exercise.durationMinutes} min
+            </p>
           </div>
-        </section>
+          <ChevronRight className="h-5 w-5 shrink-0 text-parchment/30 transition group-hover:translate-x-0.5 group-hover:text-gold-400" />
+        </Link>
       )}
 
-      {/* STAGE ROADMAP (Stages 0 to 10) */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-bold text-parchment flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-gold-400" /> Curriculum Roadmap
+      {/* The path: Stage 0 at the top, Stage 10 at the bottom */}
+      <section aria-labelledby="path-title">
+        <h2 id="path-title" className="text-xl font-bold text-parchment">
+          The path
         </h2>
 
-        <div className="space-y-3">
+        <ol className="relative mt-5">
+          <span
+            aria-hidden="true"
+            className="absolute bottom-6 left-[19px] top-6 w-0.5 rounded-full bg-gradient-to-b from-gold-500/60 via-charcoal-700 to-charcoal-800"
+          />
           {phasesWithStatus.map((phase) => {
-            const isOpen = expandedPhaseId === phase.id;
+            const isOpen = expandedPhaseId === phase.id && phase.isUnlocked;
+            const [, ...nameParts] = phase.title.split(" — ");
+            const name = nameParts.join(" — ") || phase.title;
 
             return (
-              <div
-                key={phase.id}
-                className={[
-                  "overflow-hidden rounded-2xl border transition-all",
-                  phase.isCurrent
-                    ? "border-gold-500/60 bg-charcoal-900/90 shadow-lg"
-                    : phase.isComplete
-                    ? "border-charcoal-700/80 bg-charcoal-900/40"
-                    : "border-charcoal-800 bg-charcoal-950/50 opacity-75",
-                ].join(" ")}
-              >
-                {/* Stage Header Button */}
-                <button
-                  type="button"
-                  onClick={() => phase.isUnlocked && setExpandedPhaseId(isOpen ? null : phase.id)}
-                  aria-expanded={isOpen}
-                  disabled={!phase.isUnlocked}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left disabled:cursor-not-allowed"
+              <li key={phase.id} className="relative flex gap-4 pb-4 last:pb-0">
+                {/* Node */}
+                <span
+                  className={[
+                    "relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-base font-bold",
+                    phase.isComplete
+                      ? "bg-success text-charcoal-950"
+                      : phase.isCurrent
+                        ? "bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_0_24px_rgb(232_169_59/0.55)]"
+                        : phase.isUnlocked
+                          ? "bg-charcoal-800 text-gold-300"
+                          : "bg-charcoal-900 text-parchment/35 shadow-[inset_0_0_0_1px_rgb(255_228_196/0.08)]",
+                  ].join(" ")}
+                  aria-hidden="true"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div
-                      className={[
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-bold text-xs",
-                        phase.isComplete
-                          ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                          : phase.isCurrent
-                          ? "bg-gold-500 text-charcoal-950 shadow-md"
-                          : "bg-charcoal-800 text-parchment/40",
-                      ].join(" ")}
-                    >
-                      {phase.isComplete ? (
-                        <CheckCircle2 className="h-5 w-5" />
-                      ) : phase.isUnlocked ? (
-                        phase.number
-                      ) : (
-                        <Lock className="h-4 w-4" />
-                      )}
-                    </div>
+                  {phase.isComplete ? <CheckCircle2 className="h-5 w-5" /> : phase.number}
+                </span>
 
+                <div className={`min-w-0 flex-1 ${phase.isCurrent ? "panel p-4 md:p-5" : "py-1"}`}>
+                  <button
+                    type="button"
+                    onClick={() => phase.isUnlocked && setExpandedPhaseId(isOpen ? null : phase.id)}
+                    aria-expanded={phase.isUnlocked ? isOpen : undefined}
+                    disabled={!phase.isUnlocked}
+                    className="flex w-full items-start justify-between gap-3 text-left disabled:cursor-default"
+                  >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h3 className="truncate text-base font-bold text-parchment">{phase.title}</h3>
-                        {phase.isCurrent && (
-                          <span className="rounded-full bg-gold-500/20 px-2 py-0.5 text-[10px] font-bold text-gold-300">
-                            Current
-                          </span>
-                        )}
-                      </div>
-                      <p className="truncate text-xs text-parchment/60">{phase.subtitle}</p>
+                      <p className={`text-xs font-semibold ${phase.isCurrent ? "text-gold-300" : "text-parchment/40"}`}>
+                        Stage {phase.number}
+                        {phase.isCurrent && " · you are here"}
+                        {phase.isComplete && " · complete"}
+                      </p>
+                      <h3
+                        className={`mt-0.5 font-display text-lg font-bold leading-snug ${
+                          phase.isUnlocked ? "text-parchment" : "text-parchment/45"
+                        }`}
+                      >
+                        {name}
+                      </h3>
+                      <p className={`mt-0.5 text-sm ${phase.isUnlocked ? "text-parchment/55" : "line-clamp-1 text-parchment/30"}`}>
+                        {phase.subtitle}
+                      </p>
                     </div>
-                  </div>
+                    <span className="mt-1 flex shrink-0 items-center gap-2 text-xs text-parchment/45">
+                      {phase.isUnlocked ? (
+                        <>
+                          <span>
+                            {phase.masteredCount}/{phase.totalCount}
+                          </span>
+                          <ChevronDown className={`h-4 w-4 transition ${isOpen ? "rotate-180 text-gold-400" : ""}`} />
+                        </>
+                      ) : (
+                        <Lock className="h-3.5 w-3.5" aria-label="Locked" />
+                      )}
+                    </span>
+                  </button>
 
-                  <div className="flex items-center gap-4 shrink-0">
-                    {phase.isUnlocked ? (
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs font-bold text-parchment/60 hidden sm:inline">
-                          {phase.masteredCount} / {phase.totalCount}
-                        </span>
-                        <div className="w-20 hidden sm:block">
-                          <ProgressBar value={phase.progressPercent} />
-                        </div>
-                        {isOpen ? (
-                          <ChevronDown className="h-5 w-5 text-gold-400" />
-                        ) : (
-                          <ChevronRight className="h-5 w-5 text-parchment/40" />
-                        )}
-                      </div>
-                    ) : (
-                      <span className="text-xs font-semibold text-parchment/40 flex items-center gap-1">
-                        <Lock className="h-3.5 w-3.5" /> Locked
-                      </span>
-                    )}
-                  </div>
-                </button>
-
-                {/* Expanded Lessons List */}
-                {phase.isUnlocked && isOpen && (
-                  <div className="border-t border-charcoal-800 bg-charcoal-950/40 p-3 sm:p-4">
-                    <ul className="space-y-2">
+                  {isOpen && (
+                    <ul className="mt-4 space-y-1.5">
                       {phase.exercises.map((exercise) => {
                         const status = db.progress[exercise.id]?.status ?? "LOCKED";
                         const isAccessible = status !== "LOCKED";
-
+                        const row = (
+                          <>
+                            <div className="min-w-0">
+                              <p className={`text-sm font-semibold ${isAccessible ? "text-parchment" : "text-parchment/40"}`}>
+                                {exercise.name}
+                              </p>
+                              <p className="text-xs text-parchment/40">
+                                Target {exercise.targetBpm} BPM, {exercise.durationMinutes} min
+                              </p>
+                            </div>
+                            <StatusBadge status={status} />
+                          </>
+                        );
                         return (
                           <li key={exercise.id}>
-                            <Link
-                              to={isAccessible ? `/curriculum/${exercise.id}` : "#"}
-                              className={[
-                                "flex items-center justify-between gap-3 rounded-xl p-3 transition-all",
-                                isAccessible
-                                  ? "bg-charcoal-900/60 hover:bg-charcoal-800/80 hover:border-gold-500/30 border border-transparent"
-                                  : "opacity-50 cursor-not-allowed",
-                              ].join(" ")}
-                            >
-                              <div className="flex items-center gap-3 min-w-0">
-                                <div className="min-w-0">
-                                  <div className="flex items-center gap-2">
-                                    <p className="truncate text-sm font-semibold text-parchment">
-                                      {exercise.name}
-                                    </p>
-                                    {exercise.source && (
-                                      <span className="hidden md:inline rounded bg-charcoal-800 px-1.5 py-0.5 text-[10px] text-parchment/50">
-                                        {exercise.source.name.split(" ")[0]}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <p className="truncate text-xs text-parchment/50">
-                                    {exercise.category.replace(/_/g, " ")} &middot; Target {exercise.targetBpm} BPM &middot; {exercise.durationMinutes} min
-                                  </p>
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-2 shrink-0">
-                                <StatusBadge status={status} />
-                                {isAccessible && <ArrowRight className="h-4 w-4 text-parchment/40" />}
-                              </div>
-                            </Link>
+                            {isAccessible ? (
+                              <Link
+                                to={`/curriculum/${exercise.id}`}
+                                className="flex items-center justify-between gap-3 rounded-2xl bg-charcoal-800/60 px-3.5 py-3 transition hover:bg-charcoal-800"
+                              >
+                                {row}
+                              </Link>
+                            ) : (
+                              <div className="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3">{row}</div>
+                            )}
                           </li>
                         );
                       })}
                     </ul>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
 
       {/* SPECIALIZED SCHOOLS & LIBRARIES (EXPLORATION SPACE) */}
-      <section className="space-y-4 pt-4 border-t border-charcoal-800">
+      <section className="space-y-4 pt-2">
         <div>
-          <h2 className="text-lg font-bold text-parchment">Specialized Practice Libraries</h2>
-          <p className="text-xs text-parchment/60">
-            Optional reference schools for non-linear exploration and focused technique workouts.
-          </p>
+          <h2 className="text-xl font-bold text-parchment">Go deeper</h2>
+          <p className="text-sm text-parchment/55">Reference schools you can dip into any time, alongside the path.</p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {/* 40 PAS Rudiments */}
           <Link
             to="/rudiments"
-            className="flex flex-col justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-5 hover:border-gold-500/50 hover:bg-charcoal-900 transition-all shadow-md"
+            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
           >
             <div>
               <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
@@ -271,7 +243,7 @@ export function LearnHub() {
           {/* Double Bass School */}
           <Link
             to="/double-bass"
-            className="flex flex-col justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-5 hover:border-gold-500/50 hover:bg-charcoal-900 transition-all shadow-md"
+            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
           >
             <div>
               <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
@@ -290,7 +262,7 @@ export function LearnHub() {
           {/* Shed Tracks */}
           <Link
             to="/shed-tracks"
-            className="flex flex-col justify-between rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-5 hover:border-gold-500/50 hover:bg-charcoal-900 transition-all shadow-md"
+            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
           >
             <div>
               <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
@@ -303,6 +275,25 @@ export function LearnHub() {
             </div>
             <div className="mt-4 text-xs font-bold text-gold-400 flex items-center gap-1">
               Play Along <ArrowRight className="h-3.5 w-3.5" />
+            </div>
+          </Link>
+
+          {/* Drummer's Library */}
+          <Link
+            to="/library"
+            className="panel flex flex-col justify-between p-5 transition hover:bg-charcoal-900"
+          >
+            <div>
+              <div className="rounded-xl bg-gold-500/10 p-2.5 text-gold-400 w-fit">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <h3 className="mt-3 text-sm font-bold text-parchment">Drummer's Library</h3>
+              <p className="mt-1 text-xs text-parchment/60">
+                Short reads on musicality, serving the church, Ghanaian heritage and technique.
+              </p>
+            </div>
+            <div className="mt-4 text-xs font-bold text-gold-400 flex items-center gap-1">
+              Read Articles <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>
         </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, Square, Sparkles, Volume2, VolumeX, CheckCircle, ArrowRight, Music, RefreshCw } from "lucide-react";
+import { Play, Square, Sparkles, CheckCircle, ArrowRight } from "lucide-react";
 import { AudioEngine } from "../audio/AudioEngine";
 import { MetronomeEngine, clampBpm } from "../audio/MetronomeEngine";
 import { getMeasureStructure, getMeterDefinition } from "../audio/meter";
@@ -184,7 +184,7 @@ export function FillTrainer() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <Sparkles className="h-4 w-4" />
           The Return to Groove Loop
         </div>
@@ -198,7 +198,7 @@ export function FillTrainer() {
       <div className="rounded-2xl border border-gold-500/30 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-400">Selected Fill Pattern</span>
+            <span className="font-display text-base font-bold text-gold-300">Selected Fill Pattern</span>
             <h2 className="text-xl font-black text-parchment md:text-2xl">{selectedFill.name}</h2>
             <p className="mt-1 text-xs text-parchment/60">{selectedFill.notation}</p>
           </div>
@@ -281,7 +281,7 @@ export function FillTrainer() {
         </div>
 
         {/* Real-Time Status Notification */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-xl border border-charcoal-800 bg-charcoal-950/60 p-4 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 panel-raised p-4 sm:flex-row">
           <div className="flex items-center gap-3 text-sm">
             {isFillBar ? (
               <span className="flex items-center gap-2 font-bold text-amber-400 animate-pulse">
@@ -313,10 +313,10 @@ export function FillTrainer() {
       </div>
 
       {/* Fill Pattern Selector Library */}
-      <div className="space-y-4 rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-6">
+      <div className="space-y-4 panel p-6">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-parchment/70">Fill Library</h3>
+            <h3 className="font-display text-lg font-bold text-parchment">Fill Library</h3>
             <p className="text-xs text-parchment/50">Select a pattern to load into the 4-bar trainer</p>
           </div>
 

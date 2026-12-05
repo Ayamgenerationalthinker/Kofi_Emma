@@ -3,7 +3,7 @@
   "private": true,
   "version": "4.1.0",
   "type": "module",
-  "description": "Abele Drums Coach V4.1. A client-side-first, local-first PWA — a premium Ghanaian gospel drum coaching system. Includes 40 PAS rudiments, Web Audio synthesis engine, double bass pedal school, RFC 5545 calendar integration, and 80 curriculum exercises.",
+  "description": "Abele Drums Coach V4.1. A client-side-first, local-first PWA — a premium Ghanaian gospel drum coaching system. Includes 40 PAS rudiments, Web Audio synthesis engine, double bass pedal school, RFC 5545 calendar integration, and a 58-exercise, 11-stage curriculum.",
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "dev": "vite",
@@ -17,6 +17,8 @@
     "content:validate": "tsx scripts/content-validate.ts"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
     "@supabase/supabase-js": "^2.116.0",
     "lucide-react": "^0.454.0",
     "react": "^18.3.1",

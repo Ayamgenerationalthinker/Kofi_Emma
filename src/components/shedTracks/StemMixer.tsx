@@ -23,8 +23,8 @@ export function StemMixer({ player }: { player: ShedTrackPlayer }) {
   const isSingleVoice = player.voices.length === 1;
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-5">
-      <h2 className="text-xs uppercase tracking-widest text-gold-400">Stem Mixer</h2>
+    <div className="flex flex-col gap-4 panel p-5">
+      <h2 className="text-sm text-gold-300">Stem Mixer</h2>
 
       {isSingleVoice ? (
         <p className="rounded-lg border border-charcoal-700 bg-charcoal-950/50 px-4 py-6 text-center text-sm text-parchment/50">

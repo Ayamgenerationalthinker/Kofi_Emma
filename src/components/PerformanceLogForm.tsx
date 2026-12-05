@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getRecentTimingSession } from "../lib/timingStore";
 
 export interface PerformanceLogValues {
   cleanBpm: number;
@@ -30,6 +31,10 @@ export function PerformanceLogForm({
   const [perceivedDifficulty, setPerceivedDifficulty] = useState(3);
   const [notes, setNotes] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  // A Timing Coach take from the last 30 minutes gives a measured accuracy
+  // instead of a guess. Offered, never applied silently.
+  const [measured] = useState(() => getRecentTimingSession());
+  const [usedMeasured, setUsedMeasured] = useState(false);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -41,12 +46,36 @@ export function PerformanceLogForm({
       return setFormError("Clean BPM cannot exceed maximum BPM.");
     }
     setFormError(null);
-    onSubmit({ cleanBpm, maximumBpm: maxBpmValue, accuracy, durationMinutes, perceivedDifficulty, notes: notes.trim() });
+    const measuredNote =
+      usedMeasured && measured && accuracy === measured.accuracyPercent
+        ? `Accuracy measured by Timing Coach (${measured.bpm} BPM).`
+        : "";
+    const finalNotes = [notes.trim(), measuredNote].filter(Boolean).join(" ");
+    onSubmit({ cleanBpm, maximumBpm: maxBpmValue, accuracy, durationMinutes, perceivedDifficulty, notes: finalNotes });
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-4">
+    <form onSubmit={handleSubmit} className="space-y-4 panel p-4">
       <h3 className="font-bold">Log this attempt</h3>
+
+      {measured && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gold-500/40 bg-gold-500/10 px-3 py-2 text-sm">
+          <span>
+            Timing Coach measured <strong>{measured.accuracyPercent}%</strong> at {measured.bpm} BPM
+          </span>
+          <button
+            type="button"
+            disabled={usedMeasured}
+            onClick={() => {
+              setAccuracy(measured.accuracyPercent);
+              setUsedMeasured(true);
+            }}
+            className="rounded-md bg-gold-500 px-3 py-1 text-xs font-bold text-charcoal-950 hover:bg-gold-400 disabled:opacity-60"
+          >
+            {usedMeasured ? "Applied" : "Use measured accuracy"}
+          </button>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-3">
         <Field label="Clean BPM">

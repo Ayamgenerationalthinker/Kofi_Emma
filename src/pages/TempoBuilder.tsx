@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, Square, FastForward, RotateCcw, Volume2, VolumeX, ShieldCheck, Flame, ArrowUpRight } from "lucide-react";
+import { Play, Square, FastForward, Volume2, VolumeX, ShieldCheck } from "lucide-react";
 import { AudioEngine } from "../audio/AudioEngine";
 import { MetronomeEngine, clampBpm } from "../audio/MetronomeEngine";
 import { getMeasureStructure, getMeterDefinition, type TimeSignature, type Subdivision } from "../audio/meter";
@@ -131,7 +131,7 @@ export function TempoBuilder() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <FastForward className="h-4 w-4" />
           Speed & Stamina Accelerator
         </div>
@@ -145,7 +145,7 @@ export function TempoBuilder() {
       <div className="relative overflow-hidden rounded-2xl border border-gold-500/30 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="text-center md:text-left">
-            <span className="text-xs uppercase tracking-widest text-gold-400/80">Current Tempo</span>
+            <span className="text-sm text-gold-300">Current Tempo</span>
             <div className="flex items-baseline justify-center gap-2 md:justify-start">
               <span className="font-display text-6xl font-black text-parchment md:text-7xl">{currentBpm}</span>
               <span className="text-lg font-bold text-gold-400">BPM</span>
@@ -231,29 +231,29 @@ export function TempoBuilder() {
 
       {/* Live Session Stats */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-charcoal-800 bg-charcoal-900/60 p-4">
+        <div className="panel p-4">
           <span className="text-xs uppercase tracking-wider text-parchment/40">Peak BPM</span>
           <p className="mt-1 font-display text-2xl font-bold text-gold-300">{highestBpm}</p>
         </div>
-        <div className="rounded-xl border border-charcoal-800 bg-charcoal-900/60 p-4">
+        <div className="panel p-4">
           <span className="text-xs uppercase tracking-wider text-parchment/40">Time Elapsed</span>
           <p className="mt-1 font-display text-2xl font-bold text-parchment">
             {Math.floor(totalSecondsElapsed / 60)}m {totalSecondsElapsed % 60}s
           </p>
         </div>
-        <div className="rounded-xl border border-charcoal-800 bg-charcoal-900/60 p-4">
+        <div className="panel p-4">
           <span className="text-xs uppercase tracking-wider text-parchment/40">Meter</span>
           <p className="mt-1 font-display text-2xl font-bold text-parchment">{timeSignature}</p>
         </div>
-        <div className="rounded-xl border border-charcoal-800 bg-charcoal-900/60 p-4">
+        <div className="panel p-4">
           <span className="text-xs uppercase tracking-wider text-parchment/40">Subdivision</span>
           <p className="mt-1 font-display text-2xl font-bold capitalize text-parchment">{subdivision}</p>
         </div>
       </div>
 
       {/* Configuration Controls (Disabled during active session) */}
-      <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/70 p-6">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-parchment/70">Ladder Settings</h2>
+      <div className="panel p-6">
+        <h2 className="font-display text-lg font-bold text-parchment">Ladder Settings</h2>
         <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label className="text-xs font-semibold text-parchment/60">Start BPM ({startBpm})</label>

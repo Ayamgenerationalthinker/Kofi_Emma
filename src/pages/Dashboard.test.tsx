@@ -42,12 +42,12 @@ describe("Dashboard page", () => {
 
   it("reflects today's practice routine", () => {
     renderDashboard();
-    expect(screen.getByText("Today's Routine (25 min total)")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Today's routine" })).toBeInTheDocument();
   });
 
   it("reflects mastery progress when an exercise is mastered", () => {
     masterExercise("S0-E01");
     renderDashboard();
-    expect(screen.getByText(/1 lessons mastered/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 lesson mastered/i)).toBeInTheDocument();
   });
 });

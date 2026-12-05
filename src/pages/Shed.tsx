@@ -1,7 +1,6 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  ExternalLink,
   Guitar,
   Search,
   WifiOff,
@@ -10,19 +9,16 @@ import {
   Square,
   Sparkles,
   Shuffle,
-  Clock,
   Video,
   Sliders,
-  CheckCircle2,
   FastForward,
-  Footprints,
   Drum,
   Layers,
-  Headphones,
   Church,
   ChevronRight,
+  Mic,
 } from "lucide-react";
-import { KOFI_EMMA_VIDEOS, VIDEO_CATEGORIES, KOFI_EMMA_CHANNEL_URL, type KofiEmmaVideo } from "../data/kofiEmmaVideos";
+import { KOFI_EMMA_VIDEOS, VIDEO_CATEGORIES, type KofiEmmaVideo } from "../data/kofiEmmaVideos";
 import { getVideoStudy } from "../services/videoStudyService";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
 import { VideoCard } from "../components/shed/VideoCard";
@@ -108,7 +104,7 @@ export function Shed() {
   // Shed Lab State
   const [selectedStyle, setSelectedStyle] = useState<ShedStyle>("Gospel");
   const [selectedMeter, setSelectedMeter] = useState<TimeSignature>("4/4");
-  const [selectedSubdivision, setSelectedSubdivision] = useState<Subdivision>("quarter");
+  const [selectedSubdivision] = useState<Subdivision>("quarter");
   const [bpm, setBpm] = useState(110);
   const [sessionMinutes, setSessionMinutes] = useState(10);
   const [silentBarsEnabled, setSilentBarsEnabled] = useState(false);
@@ -238,7 +234,7 @@ export function Shed() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
             <Flame className="h-4 w-4" />
             Musician's Suite
           </div>
@@ -247,7 +243,7 @@ export function Shed() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex rounded-xl border border-charcoal-700 bg-charcoal-900/80 p-1">
+        <div className="flex panel p-1">
           <button
             type="button"
             onClick={() => setActiveTab("LAB")}
@@ -278,7 +274,7 @@ export function Shed() {
           <div className="rounded-3xl border border-gold-500/30 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8 shadow-2xl">
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-gold-400">
+                <span className="font-display text-base font-bold text-gold-300">
                   {selectedStyle} &middot; {selectedMeter} Meter
                 </span>
                 <div className="mt-2 flex items-baseline gap-3">
@@ -314,7 +310,7 @@ export function Shed() {
                 <button
                   type="button"
                   onClick={generateRandomChallenge}
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-charcoal-700 bg-charcoal-800/80 px-4 py-3 text-xs font-bold text-parchment hover:border-gold-500/40"
+                  className="flex items-center justify-center gap-2 panel-raised px-4 py-3 text-xs font-bold text-parchment hover:border-gold-500/40"
                 >
                   <Shuffle className="h-4 w-4 text-gold-400" />
                   Random Drill
@@ -357,8 +353,8 @@ export function Shed() {
           {/* Configuration Matrix */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {/* Style Selector */}
-            <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-parchment/50">1. Musical Style</span>
+            <div className="panel p-4">
+              <span className="text-sm font-semibold text-parchment/70">1. Musical Style</span>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {(["Gospel", "Praise", "Worship", "Highlife", "Afro-Gospel"] as ShedStyle[]).map((style) => (
                   <button
@@ -379,8 +375,8 @@ export function Shed() {
             </div>
 
             {/* Meter Selector */}
-            <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-parchment/50">2. Time Signature</span>
+            <div className="panel p-4">
+              <span className="text-sm font-semibold text-parchment/70">2. Time Signature</span>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {(["4/4", "3/4", "6/8", "12/8", "7/8"] as TimeSignature[]).map((ts) => (
                   <button
@@ -401,7 +397,7 @@ export function Shed() {
             </div>
 
             {/* Tempo Slider */}
-            <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-4">
+            <div className="panel p-4">
               <div className="flex justify-between text-xs font-bold uppercase text-parchment/50">
                 <span>3. Tempo</span>
                 <span className="text-gold-400 font-mono text-sm">{bpm} BPM</span>
@@ -419,8 +415,8 @@ export function Shed() {
             </div>
 
             {/* Session Duration */}
-            <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-parchment/50">4. Duration</span>
+            <div className="panel p-4">
+              <span className="text-sm font-semibold text-parchment/70">4. Duration</span>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {[5, 10, 20, 30].map((mins) => (
                   <button
@@ -441,10 +437,28 @@ export function Shed() {
             </div>
           </div>
 
+          {/* ================= HONEST FEEDBACK: TIMING COACH ================= */}
+          <Link
+            to="/timing-coach"
+            className="group flex items-center gap-4 rounded-3xl border border-gold-500/40 bg-gold-500/5 p-5 transition hover:border-gold-500/70 hover:bg-gold-500/10"
+          >
+            <div className="rounded-2xl bg-gold-500/15 p-3 text-gold-400">
+              <Mic className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div className="flex-1">
+              <h2 className="text-base font-black text-parchment group-hover:text-gold-300">Check your timing with the mic</h2>
+              <p className="text-xs text-parchment/60">
+                Play on a pad or snare with the click. The Timing Coach hears every stroke and shows if you rush, drag, or
+                speed up — the feedback a teacher would give you.
+              </p>
+            </div>
+            <ChevronRight className="h-5 w-5 text-parchment/40 transition-transform group-hover:translate-x-1 group-hover:text-gold-400" />
+          </Link>
+
           {/* ================= 4 STRUCTURED PEDAGOGICAL LABS ================= */}
           <div className="space-y-6">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-widest text-gold-400">
+              <h2 className="font-display text-base font-bold text-gold-300">
                 Specialized Training Laboratories
               </h2>
               <p className="mt-0.5 text-xs text-parchment/60">Targeted tools categorized by musical discipline.</p>
@@ -452,7 +466,7 @@ export function Shed() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               {/* PILLAR 1: BUILD SPEED */}
-              <div className="rounded-3xl border border-charcoal-700 bg-charcoal-900/60 p-5 space-y-3">
+              <div className="panel p-5 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
                   <FastForward className="h-4 w-4" /> 1. Build Speed & Stamina
                 </div>
@@ -460,7 +474,7 @@ export function Shed() {
                 <div className="grid gap-2">
                   <Link
                     to="/tempo-builder"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">Tempo Builder</h3>
@@ -471,7 +485,7 @@ export function Shed() {
 
                   <Link
                     to="/double-bass"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">Double Bass School</h3>
@@ -483,7 +497,7 @@ export function Shed() {
               </div>
 
               {/* PILLAR 2: BUILD VOCABULARY */}
-              <div className="rounded-3xl border border-charcoal-700 bg-charcoal-900/60 p-5 space-y-3">
+              <div className="panel p-5 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-gold-400 uppercase tracking-wider">
                   <Drum className="h-4 w-4" /> 2. Build Vocabulary & Chops
                 </div>
@@ -491,7 +505,7 @@ export function Shed() {
                 <div className="grid gap-2">
                   <Link
                     to="/rudiments"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">40 PAS Rudiments</h3>
@@ -502,7 +516,7 @@ export function Shed() {
 
                   <Link
                     to="/fills"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">Fill Trainer</h3>
@@ -514,7 +528,7 @@ export function Shed() {
               </div>
 
               {/* PILLAR 3: BUILD MUSICALITY */}
-              <div className="rounded-3xl border border-charcoal-700 bg-charcoal-900/60 p-5 space-y-3">
+              <div className="panel p-5 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-blue-400 uppercase tracking-wider">
                   <Layers className="h-4 w-4" /> 3. Build Musicality & Flow
                 </div>
@@ -522,7 +536,7 @@ export function Shed() {
                 <div className="grid gap-2">
                   <Link
                     to="/transitions"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">Transition Trainer</h3>
@@ -533,7 +547,7 @@ export function Shed() {
 
                   <Link
                     to="/call-and-response"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">Call & Response</h3>
@@ -545,7 +559,7 @@ export function Shed() {
               </div>
 
               {/* PILLAR 4: BUILD PERFORMANCE */}
-              <div className="rounded-3xl border border-charcoal-700 bg-charcoal-900/60 p-5 space-y-3">
+              <div className="panel p-5 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
                   <Church className="h-4 w-4" /> 4. Build Performance & Church Service
                 </div>
@@ -553,7 +567,7 @@ export function Shed() {
                 <div className="grid gap-2">
                   <Link
                     to="/live-church"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">Live Church Simulator</h3>
@@ -564,7 +578,7 @@ export function Shed() {
 
                   <Link
                     to="/shed-tracks"
-                    className="flex items-center justify-between rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-3.5 hover:border-gold-500/40 transition group"
+                    className="flex items-center justify-between panel-raised p-3.5 hover:border-gold-500/40 transition group"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-parchment group-hover:text-gold-300">Shed Tracks & Stem Mixer</h3>
@@ -589,7 +603,7 @@ export function Shed() {
 
           <Link
             to="/shed-tracks"
-            className="flex items-center gap-3 rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-4 hover:border-gold-500/50 transition"
+            className="flex items-center gap-3 panel p-4 hover:border-gold-500/50 transition"
           >
             <Guitar className="h-6 w-6 shrink-0 text-gold-400" aria-hidden="true" />
             <div>
@@ -599,7 +613,7 @@ export function Shed() {
           </Link>
 
           <section>
-            <h2 className="mb-2 text-xs uppercase tracking-widest text-gold-400">Featured Video Study</h2>
+            <h2 className="mb-2 text-sm text-gold-300">Featured Video Study</h2>
             <div className="sm:max-w-xs">
               <VideoCard video={featured} study={getVideoStudy(featured.youtubeId)} onOpen={() => setOpenVideo(featured)} />
             </div>
@@ -615,7 +629,7 @@ export function Shed() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search by title, style, tag..."
                   aria-label="Search videos"
-                  className="w-full rounded-xl border border-charcoal-700 bg-charcoal-900/70 py-2 pl-9 pr-3 text-sm placeholder:text-parchment/40 focus:border-gold-500 focus:outline-none"
+                  className="w-full panel py-2 pl-9 pr-3 text-sm placeholder:text-parchment/40 focus:border-gold-500 focus:outline-none"
                 />
               </div>
               <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filter videos">

@@ -77,7 +77,7 @@ function CurriculumLevelList() {
         {phases.map((phase) => {
           const isOpen = expanded === phase.id;
           return (
-            <div key={phase.id} className="overflow-hidden rounded-xl border border-charcoal-700 bg-charcoal-900/50">
+            <div key={phase.id} className="overflow-hidden panel">
               <button
                 type="button"
                 onClick={() => phase.unlocked && setExpanded(isOpen ? null : phase.id)}
