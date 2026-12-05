@@ -8,7 +8,7 @@
 │                                                                          │
 │  ┌─────────────┐   ┌────────────────┐   ┌──────────────────────────┐  │
 │  │   Pages      │   │  Audio Engine   │   │  src/data/curriculum.ts  │  │
-│  │  Dashboard   │   │  AudioContext   │   │  4 phases, 40 exercises  │  │
+│  │  Dashboard   │   │  AudioContext   │   │ 11 stages, 58 exercises  │  │
 │  │  Practice    │   │  lookahead      │   │  bundled at build time,  │  │
 │  │  Curriculum  │   │  scheduler      │   │  read-only at runtime    │  │
 │  │  Metronome   │   └────────────────┘   └──────────────────────────┘  │
@@ -41,7 +41,7 @@ daily planner, calendar generation — runs entirely in the browser.
 Two very different kinds of data live in this app, and they're kept
 strictly separate:
 
-1. **Curriculum content** (`src/data/curriculum.ts`) — the 4 phases, 40
+1. **Curriculum content** (`src/data/curriculum.ts`) — the 11 stages, 58
    exercises, sticking patterns, orchestration, and mastery criteria. This
    is static, bundled at build time, identical for every user, and never
    changes at runtime. Think of it as "code," not "data."

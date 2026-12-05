@@ -8,7 +8,7 @@ function getBreadcrumb(pathname: string): { section?: string; current: string } 
   if (pathname === "/") return { current: "Command Center" };
   if (pathname === "/learn") return { current: "Academy Directory" };
   if (pathname.startsWith("/curriculum/")) return { section: "Learn", current: "Exercise Studio" };
-  if (pathname === "/curriculum") return { section: "Learn", current: "8-Level Curriculum" };
+  if (pathname === "/curriculum") return { section: "Learn", current: "11-Stage Curriculum" };
   if (pathname.startsWith("/rudiments/")) return { section: "Learn", current: "Rudiment Studio" };
   if (pathname === "/rudiments") return { section: "Learn", current: "40 PAS Rudiments" };
   if (pathname === "/double-bass") return { section: "Learn", current: "Double Bass School" };
@@ -21,7 +21,7 @@ function getBreadcrumb(pathname: string): { section?: string; current: string } 
   if (pathname === "/transitions") return { section: "Shed", current: "Transition Trainer" };
   if (pathname === "/live-church") return { section: "Shed", current: "Live Church Engine" };
   if (pathname === "/call-and-response") return { section: "Shed", current: "Call & Response" };
-  if (pathname === "/mic-coach") return { section: "Shed", current: "Mic Tempo Coach" };
+  if (pathname === "/timing-coach") return { current: "Timing Coach" };
   if (pathname === "/library") return { section: "Learn", current: "Knowledge Base" };
   if (pathname === "/metronome") return { section: "Tools", current: "Web Audio Metronome" };
   if (pathname === "/calendar") return { section: "Tools", current: "Calendar & Reminders" };
@@ -44,7 +44,7 @@ export function DesktopTopBar({ isOnline }: DesktopTopBarProps) {
   const { section, current } = getBreadcrumb(location.pathname);
 
   return (
-    <header className="sticky top-0 z-20 hidden border-b border-charcoal-800 bg-charcoal-950/80 backdrop-blur-md lg:block">
+    <header className="sticky top-0 z-20 hidden bg-charcoal-950/50 backdrop-blur-xl lg:block">
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-8">
         {/* Left: Breadcrumbs */}
         <div className="flex items-center gap-2 text-sm font-medium">

@@ -205,7 +205,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
           </div>
 
           {/* Mode Selector Tabs */}
-          <div className="flex rounded-2xl border border-charcoal-700 bg-charcoal-950/80 p-1">
+          <div className="flex panel-raised p-1">
             <button
               type="button"
               onClick={() => handleModeChange("LISTEN")}
@@ -365,7 +365,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
               OCO Ramp: {isOcoMode ? "ON" : "OFF"}
             </button>
 
-            <div className="flex items-center gap-1.5 rounded-xl border border-charcoal-700 bg-charcoal-900/60 px-3 py-2 text-xs">
+            <div className="flex items-center gap-1.5 panel px-3 py-2 text-xs">
               <span className="text-parchment/50">Count-In:</span>
               {[0, 1, 2].map((bars) => (
                 <button
@@ -409,14 +409,14 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
       {/* Educational Deep Dive Grid */}
       <div className="grid gap-4 md:grid-cols-2">
         {/* Evenness & Spacing */}
-        <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-gold-400">Evenness & Sound Quality</h3>
+        <div className="panel p-5">
+          <h3 className="font-display text-base font-bold text-gold-300">Evenness & Sound Quality</h3>
           <p className="mt-2 text-sm text-parchment leading-relaxed">{rudiment.evennessTip}</p>
         </div>
 
         {/* Drum Kit Application */}
-        <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-gold-400">Drum Set Application</h3>
+        <div className="panel p-5">
+          <h3 className="font-display text-base font-bold text-gold-300">Drum Set Application</h3>
           <p className="mt-2 text-sm text-parchment leading-relaxed">{rudiment.kitApplication}</p>
         </div>
       </div>
@@ -424,7 +424,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
       {/* Challenge & Practice Logger */}
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-gold-500/30 bg-gold-500/5 p-6 sm:flex-row sm:items-center">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Mastery Challenge</span>
+          <span className="font-display text-base font-bold text-gold-300">Mastery Challenge</span>
           <h4 className="mt-1 text-base font-bold text-parchment">{rudiment.challengeTarget}</h4>
           <p className="mt-0.5 text-xs text-parchment/60">
             Session timer: <strong className="text-parchment">{Math.floor(practiceSeconds / 60)}m {practiceSeconds % 60}s</strong>
@@ -443,7 +443,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
       </section>
 
       {/* Verified External Video Resource */}
-      <div className="rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5">
+      <div className="panel p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <span className="text-xs font-bold uppercase text-parchment/40">Verified External Resource</span>
@@ -456,7 +456,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
             href="https://www.youtube.com/watch?v=wX-y8a6VjFw"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-charcoal-700 bg-charcoal-800 px-4 py-2 text-xs font-bold text-gold-400 hover:border-gold-500/50 hover:bg-charcoal-700 shrink-0"
+            className="inline-flex items-center gap-1.5 panel-raised px-4 py-2 text-xs font-bold text-gold-400 hover:border-gold-500/50 hover:bg-charcoal-700 shrink-0"
           >
             WATCH ON YOUTUBE <ExternalLink className="h-3.5 w-3.5" />
           </a>

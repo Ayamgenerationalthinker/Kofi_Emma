@@ -9,6 +9,7 @@ import {
   CalendarDays,
   Settings,
   Drum,
+  Mic,
   User as UserIcon,
 } from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
@@ -26,6 +27,7 @@ const MAIN_NAV: NavLinkItem[] = [
   { to: "/", label: "Home", icon: Home, end: true },
   { to: "/learn", label: "Learn", icon: BookOpen },
   { to: "/practice", label: "Practice", icon: ListMusic },
+  { to: "/timing-coach", label: "Timing Coach", icon: Mic },
   { to: "/shed", label: "Shed", icon: Flame },
   { to: "/progress", label: "Progress", icon: LineChart },
 ];
@@ -53,7 +55,7 @@ export function DesktopSidebar() {
         [
           "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
           isActive
-            ? "bg-gold-500/10 text-gold-300 font-semibold border-l-2 border-gold-500 shadow-sm"
+            ? "bg-gold-500/15 text-gold-300 font-semibold shadow-[0_0_24px_-8px_rgb(232_169_59/0.5)]"
             : "text-parchment/60 hover:bg-charcoal-800/60 hover:text-parchment",
         ].join(" ")
       }
@@ -75,19 +77,17 @@ export function DesktopSidebar() {
   return (
     <aside
       aria-label="Sidebar Navigation"
-      className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-between border-r border-charcoal-800 bg-charcoal-950/95 backdrop-blur-md lg:flex"
+      className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-between bg-charcoal-950/60 shadow-[inset_-1px_0_0_rgb(255_228_196/0.05)] backdrop-blur-xl lg:flex"
     >
       <div className="flex flex-col space-y-6 p-5">
         {/* Brand Header */}
         <div className="flex items-center gap-3 px-1 pt-1">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-500/30 bg-gold-500/10 text-gold-400 shadow-inner">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400 to-ember-500 text-charcoal-950 shadow-[0_8px_20px_-8px_rgb(224_97_43/0.7)]">
             <Drum className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-base font-black tracking-tight text-parchment">Kofi Emma</h1>
-            <p className="text-[11px] font-medium uppercase tracking-wider text-gold-400/80">
-              Abele Drums Coach
-            </p>
+            <p className="font-display text-lg font-bold leading-none text-parchment">Abele</p>
+            <p className="mt-0.5 text-xs text-parchment/50">Drums Coach</p>
           </div>
         </div>
 
@@ -95,7 +95,7 @@ export function DesktopSidebar() {
         <nav className="space-y-6">
           {/* MAIN */}
           <div>
-            <span className="px-3 text-[10px] font-bold uppercase tracking-widest text-parchment/40">
+            <span className="px-3 text-xs font-medium text-parchment/35">
               Main
             </span>
             <div className="mt-1.5 space-y-0.5">{MAIN_NAV.map(renderNavLink)}</div>
@@ -103,7 +103,7 @@ export function DesktopSidebar() {
 
           {/* TOOLS */}
           <div>
-            <span className="px-3 text-[10px] font-bold uppercase tracking-widest text-parchment/40">
+            <span className="px-3 text-xs font-medium text-parchment/35">
               Tools
             </span>
             <div className="mt-1.5 space-y-0.5">{TOOLS_NAV.map(renderNavLink)}</div>
@@ -111,7 +111,7 @@ export function DesktopSidebar() {
 
           {/* SYSTEM */}
           <div>
-            <span className="px-3 text-[10px] font-bold uppercase tracking-widest text-parchment/40">
+            <span className="px-3 text-xs font-medium text-parchment/35">
               System
             </span>
             <div className="mt-1.5 space-y-0.5">{SYSTEM_NAV.map(renderNavLink)}</div>
@@ -123,7 +123,7 @@ export function DesktopSidebar() {
       <div className="border-t border-charcoal-800/80 p-4">
         <NavLink
           to="/settings"
-          className="flex items-center gap-3 rounded-xl border border-charcoal-800 bg-charcoal-900/50 p-2.5 transition-colors hover:border-gold-500/30 hover:bg-charcoal-800/50"
+          className="flex items-center gap-3 panel p-2.5 transition-colors hover:border-gold-500/30 hover:bg-charcoal-800/50"
         >
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-charcoal-800 text-gold-400">
             <UserIcon className="h-4 w-4" />

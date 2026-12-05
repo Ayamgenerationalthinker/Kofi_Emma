@@ -90,7 +90,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
     return (
       <div className="space-y-4">
         <BackLink />
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-charcoal-700 bg-charcoal-900/50 p-10 text-center shadow-xl">
+        <div className="flex flex-col items-center gap-3 panel p-10 text-center shadow-xl">
           <div className="rounded-full bg-charcoal-800 p-4 text-parchment/40">
             <Lock className="h-10 w-10" />
           </div>
@@ -192,7 +192,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
 
         {/* Source Attribution Tag */}
         {exercise.source && (
-          <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-charcoal-700 bg-charcoal-950/60 px-3 py-1.5 text-xs text-parchment/60">
+          <div className="mt-4 inline-flex items-center gap-2 panel-raised px-3 py-1.5 text-xs text-parchment/60">
             <BookOpen className="h-3.5 w-3.5 text-gold-400" />
             <span>
               Source: <strong className="text-parchment/90">{exercise.source.name}</strong>
@@ -204,8 +204,8 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       </header>
 
       {/* 1. UNDERSTAND & WHY */}
-      <section className="rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-6 shadow-md">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+      <section className="panel p-6 shadow-md">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <Sparkles className="h-4 w-4" /> 1. Understand & Purpose
         </div>
         <h2 className="mt-1 text-base font-bold text-parchment">Why You Are Learning This</h2>
@@ -224,9 +224,9 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       </section>
 
       {/* 2. LISTEN & VISUALIZE */}
-      <section className="rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-6 shadow-md">
+      <section className="panel p-6 shadow-md">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
             <Volume2 className="h-4 w-4" /> 2. Sticking & Visualizer
           </div>
           <span className="text-xs font-bold text-parchment/60">
@@ -234,7 +234,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
           </span>
         </div>
 
-        <div className="mt-4 rounded-xl border border-charcoal-800 bg-charcoal-950 p-4">
+        <div className="mt-4 panel-raised p-4">
           <StickingVisualizer
             events={exercise.patternEvents.events}
             currentStepIndex={currentStepIndex}
@@ -258,7 +258,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       {/* 3. INTERACTIVE PRACTICE ENGINE */}
       <section className="rounded-3xl border border-gold-500/30 bg-charcoal-900/90 p-6 md:p-8 shadow-xl">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
             <Flame className="h-4 w-4 text-amber-400" /> 3. Interactive Practice Engine
           </div>
           {isPlaying && (
@@ -317,15 +317,15 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
 
       {/* 4. TECHNIQUE & COMMON MISTAKES */}
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-400">
+        <div className="panel p-5">
+          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
             <Sparkles className="h-4 w-4" /> Technique Keys
           </div>
           <p className="mt-2 text-xs text-parchment/80 leading-relaxed">{exercise.techniqueNotes}</p>
         </div>
 
-        <div className="rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+        <div className="panel p-5">
+          <div className="flex items-center gap-2 font-display text-base font-bold text-amber-300">
             <HelpCircle className="h-4 w-4" /> Common Mistakes
           </div>
           <ul className="mt-2 space-y-1.5 text-xs text-parchment/70 list-disc list-inside leading-relaxed">
@@ -339,7 +339,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       {/* 5. MUSICAL APPLICATION */}
       {exercise.applications && exercise.applications.length > 0 && (
         <section className="rounded-2xl border border-gold-500/30 bg-charcoal-900/60 p-6">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+          <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
             <Layers className="h-4 w-4" /> 5. Musical Drum Set Application
           </div>
           <h3 className="mt-1 text-sm font-bold text-parchment">Apply It on the Kit</h3>
@@ -354,7 +354,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
                 <Link
                   key={appId}
                   to={`/curriculum/${appId}`}
-                  className="flex items-center gap-2 rounded-xl border border-charcoal-700 bg-charcoal-800/80 px-3 py-2 text-xs font-semibold text-gold-300 hover:border-gold-500/50 hover:bg-charcoal-800"
+                  className="flex items-center gap-2 panel-raised px-3 py-2 text-xs font-semibold text-gold-300 hover:border-gold-500/50 hover:bg-charcoal-800"
                 >
                   <span>{appExercise.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -367,7 +367,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
 
       {/* 6. MASTERY CRITERIA & UNLOCK NEXT */}
       <section className="rounded-3xl border border-gold-500/40 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8 shadow-xl">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <Award className="h-4 w-4" /> 6. Mastery & Progression
         </div>
 

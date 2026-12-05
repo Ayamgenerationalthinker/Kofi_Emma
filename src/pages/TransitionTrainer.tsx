@@ -208,7 +208,7 @@ export function TransitionTrainer() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <Layers className="h-4 w-4" />
           Live Church Flow Mastery
         </div>
@@ -222,7 +222,7 @@ export function TransitionTrainer() {
       <div className="rounded-2xl border border-gold-500/30 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-400">Transition Scenario</span>
+            <span className="font-display text-base font-bold text-gold-300">Transition Scenario</span>
             <h2 className="text-xl font-black text-parchment md:text-2xl">{selectedPreset.name}</h2>
             <p className="mt-1 text-xs text-parchment/60">{selectedPreset.description}</p>
           </div>
@@ -302,7 +302,7 @@ export function TransitionTrainer() {
         </div>
 
         {/* Live Active Meter Banner */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-xl border border-charcoal-800 bg-charcoal-950/80 p-4 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 panel-raised p-4 sm:flex-row">
           <div className="flex items-center gap-3">
             <span className="text-xs uppercase tracking-wider text-parchment/50">Current Meter & Pulse:</span>
             <span className="font-display text-xl font-bold text-gold-400">{activeMeter}</span>
@@ -321,8 +321,8 @@ export function TransitionTrainer() {
       </div>
 
       {/* Preset Selector */}
-      <div className="space-y-4 rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-6">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-parchment/70">Select Transition Challenge</h3>
+      <div className="space-y-4 panel p-6">
+        <h3 className="font-display text-lg font-bold text-parchment">Select Transition Challenge</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {TRANSITION_PRESETS.map((preset) => {
             const isSelected = selectedPreset.id === preset.id;

@@ -290,7 +290,7 @@ export function Settings() {
 
 function SettingsSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-3 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-5">
+    <section className="space-y-3 panel p-5">
       <h2 className="font-bold">{title}</h2>
       {children}
     </section>

@@ -19,7 +19,7 @@ function formatTime(seconds: number): string {
 export function LoopPlayer({ player, track }: { player: ShedTrackPlayer; track: ShedTrack }) {
   if (player.loadState === "loading") {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-10 text-center text-sm text-parchment/50">
+      <div className="flex flex-col items-center gap-2 panel p-10 text-center text-sm text-parchment/50">
         Loading track audio…
       </div>
     );
@@ -27,7 +27,7 @@ export function LoopPlayer({ player, track }: { player: ShedTrackPlayer; track: 
 
   if (player.loadState === "unavailable") {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-10 text-center">
+      <div className="flex flex-col items-center gap-3 panel p-10 text-center">
         <Music2 className="h-8 w-8 text-parchment/30" aria-hidden="true" />
         <p className="text-sm font-semibold text-parchment/70">Production audio not added yet</p>
         <p className="max-w-sm text-xs text-parchment/50">
@@ -49,7 +49,7 @@ export function LoopPlayer({ player, track }: { player: ShedTrackPlayer; track: 
 
   return (
     <div
-      className="flex flex-col items-center gap-6 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-5"
+      className="flex flex-col items-center gap-6 panel p-5"
       onKeyDown={handleKeyDown}
       role="group"
       aria-label="Loop player"

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, Square, Church, ArrowRight, Volume2, VolumeX, ShieldCheck, Flame, FastForward, CheckCircle2, AlertCircle } from "lucide-react";
+import { Play, Square, Church, CheckCircle2, AlertCircle } from "lucide-react";
 import { AudioEngine } from "../audio/AudioEngine";
-import { MetronomeEngine, clampBpm } from "../audio/MetronomeEngine";
+import { MetronomeEngine } from "../audio/MetronomeEngine";
 import { getMeasureStructure, getMeterDefinition, type TimeSignature } from "../audio/meter";
 import { useAppContext } from "../context/AppContext";
 import { recordAttempt } from "../services/performanceAnalysisService";
@@ -214,7 +214,7 @@ export function LiveChurch() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <Church className="h-4 w-4" />
           Signature Real-World Simulator
         </div>
@@ -228,7 +228,7 @@ export function LiveChurch() {
       <div className="rounded-2xl border border-gold-500/30 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-400">
+            <span className="font-display text-base font-bold text-gold-300">
               Stage {currentStageIndex + 1} of {SERVICE_SCENARIO.length}
             </span>
             <h2 className="text-2xl font-black text-parchment md:text-3xl">{activeStage.name}</h2>
@@ -273,7 +273,7 @@ export function LiveChurch() {
           <div className="flex items-start gap-3">
             <AlertCircle className="h-5 w-5 shrink-0 text-amber-400" />
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+              <span className="font-display text-base font-bold text-amber-300">
                 Music Director Cue:
               </span>
               <p className="mt-1 text-base font-bold text-parchment md:text-lg">"{activeStage.mdCue}"</p>
@@ -292,7 +292,7 @@ export function LiveChurch() {
         </div>
 
         {/* Musical Coaching Focus */}
-        <div className="mt-4 rounded-xl border border-charcoal-800 bg-charcoal-950/70 p-4 text-xs text-parchment/80">
+        <div className="mt-4 panel-raised p-4 text-xs text-parchment/80">
           <strong className="text-gold-400">Musicality Guidance:</strong> {activeStage.musicalFocus}
         </div>
 
@@ -322,8 +322,8 @@ export function LiveChurch() {
       </div>
 
       {/* Service Roadmap Steps */}
-      <div className="space-y-3 rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-6">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-parchment/70">Service Scenario Flow</h3>
+      <div className="space-y-3 panel p-6">
+        <h3 className="font-display text-lg font-bold text-parchment">Service Scenario Flow</h3>
         <div className="grid gap-2.5">
           {SERVICE_SCENARIO.map((stage, idx) => {
             const isCurrent = idx === currentStageIndex && isActive;
