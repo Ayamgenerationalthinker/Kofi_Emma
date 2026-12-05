@@ -17,10 +17,11 @@ import type {
   VideoStudyRecord,
   OnboardingProfileRecord,
   AchievementUnlockRecord,
+  RudimentMethodRecord,
 } from "./types";
 import { LEGACY_STORAGE_KEYS } from "./keys";
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export function defaultSettings(): UserSettingsRecord {
   return {
@@ -60,6 +61,7 @@ export function defaultDb(): LocalDbShape {
     videoStudy: {},
     onboardingProfile: defaultOnboardingProfile(),
     achievements: {},
+    rudimentMethod: {},
   };
 }
 
@@ -104,6 +106,8 @@ export function migrate(raw: unknown): LocalDbShape {
     onboardingProfile: { ...defaults.onboardingProfile, ...asObject(data.onboardingProfile) } as OnboardingProfileRecord,
     // Added in schema v4 — same story.
     achievements: asRecord<AchievementUnlockRecord>(data.achievements, defaults.achievements),
+    // Added in schema v5 — same story.
+    rudimentMethod: asRecord<RudimentMethodRecord>(data.rudimentMethod, defaults.rudimentMethod),
   };
 }
 

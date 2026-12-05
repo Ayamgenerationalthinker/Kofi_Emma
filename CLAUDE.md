@@ -119,6 +119,24 @@ Total library size as of this update: **12 unique videos**. To add more, append 
 `titleSource` / provenance discipline above so future readers can tell fetched-but-unconfirmed
 titles apart from spec-provided ones.
 
+## Rudiment method (2026-12-05)
+
+Each of the 40 rudiments has a teacher-style method — Learn it → Accents and dynamics → Inversions
+→ New rhythms → Around the kit → Grooves → Fills — **generated** from the rudiment's own sticking
+by `src/data/rudimentMethod.ts` (standard development techniques, not transcriptions; covered by
+property tests across all 40). Played on the synthesized kit by `src/audio/KitPatternPlayer.ts`;
+progress lives in `LocalDbShape.rudimentMethod` (schema v5, `rudimentMethodService.ts`), local
+only for now (not in the Supabase mirror).
+
+- **Grace notes are ornaments, not notes.** In `src/data/rudiments.ts` a flam/drag grace is its own
+  stroke entry; always run strokes through `toNotes()` before timing anything, or flams play a
+  whole subdivision apart. `RudimentAudioEngine` does this.
+- **Free practice is not a curriculum attempt.** Shed, Rudiments, Tempo Builder, Call & Response and
+  Double Bass log through `freePracticeService.logFreePractice()` (a COMPLETED session with
+  `dailyLessonId: null`): minutes and streak only, never an invented accuracy, never exercise
+  progress. The planner only treats sessions with a `dailyLessonId` as "today's lesson". (They
+  previously called `recordAttempt` with a non-existent exercise id and silently failed.)
+
 ## Persistence discipline
 
 Per-user state (watched/favorite/notes for a video, curriculum progress, practice history,

@@ -3,8 +3,7 @@ import { Play, Headphones, Volume2, CheckCircle2, Sparkles } from "lucide-react"
 import { AudioEngine } from "../audio/AudioEngine";
 import { MetronomeEngine } from "../audio/MetronomeEngine";
 import { useAppContext } from "../context/AppContext";
-import { recordAttempt } from "../services/performanceAnalysisService";
-import { newId } from "../lib/localDb";
+import { logFreePractice } from "../services/freePracticeService";
 
 interface PhraseChallenge {
   id: string;
@@ -116,14 +115,7 @@ export function CallAndResponse() {
     setCompletedCount((c) => c + 1);
 
     if (user) {
-      recordAttempt({
-        clientAttemptId: newId(),
-        exerciseId: "P1-E04",
-        cleanBpm: selectedPhrase.bpm,
-        accuracy: score,
-        durationMinutes: 1,
-        notes: `Call & Response: ${selectedPhrase.title} (Self-rated: ${score}%)`,
-      });
+      logFreePractice({ timezone: user.timezone || "UTC", seconds: 60 });
     }
   };
 

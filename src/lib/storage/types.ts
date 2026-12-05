@@ -138,6 +138,22 @@ export interface AchievementUnlockRecord {
   unlockedAt: string;
 }
 
+/**
+ * Progress through one rudiment's method (Learn → Accents → Inversions →
+ * Rhythms → Around the kit → Grooves → Fills). Keyed by rudiment id
+ * (`pas-01`…) in `LocalDbShape.rudimentMethod`. `completedSteps` maps a
+ * step id to when the player marked it done; the step content itself is
+ * generated from static data in `src/data/rudimentMethod.ts`.
+ */
+export interface RudimentMethodRecord {
+  rudimentId: string;
+  completedSteps: Record<string, string>;
+  /** Highest tempo the player reached per exercise id, from the tempo they practised at. */
+  bestBpm: Record<string, number>;
+  practiceSeconds: number;
+  updatedAt: string;
+}
+
 export interface LocalDbShape {
   schemaVersion: number;
   user: UserRecord | null;
@@ -152,4 +168,5 @@ export interface LocalDbShape {
   videoStudy: Record<string, VideoStudyRecord>;
   onboardingProfile: OnboardingProfileRecord;
   achievements: Record<string, AchievementUnlockRecord>;
+  rudimentMethod: Record<string, RudimentMethodRecord>;
 }

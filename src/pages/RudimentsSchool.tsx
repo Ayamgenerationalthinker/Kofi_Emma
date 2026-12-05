@@ -2,14 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, Sparkles, BookOpen, ExternalLink, ArrowRight, CheckCircle2 } from "lucide-react";
 import { PAS_RUDIMENTS, type RudimentCategory } from "../data/rudiments";
+import { getMethodProgress } from "../services/rudimentMethodService";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
-import { getDb } from "../lib/localDb";
 
 export function RudimentsSchool() {
   const [selectedCategory, setSelectedCategory] = useState<"ALL" | RudimentCategory>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   useLocalDbVersion();
-  const db = getDb();
 
   const filteredRudiments = PAS_RUDIMENTS.filter((r) => {
     const matchesCat = selectedCategory === "ALL" || r.category === selectedCategory;
@@ -93,7 +92,8 @@ export function RudimentsSchool() {
       {/* 40 Rudiments Grid */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {filteredRudiments.map((rudiment) => {
-          const isMastered = db.progress[rudiment.id]?.status === "MASTERED";
+          const method = getMethodProgress(rudiment.id);
+          const complete = method.total > 0 && method.learned === method.total;
 
           return (
             <Link
@@ -107,9 +107,9 @@ export function RudimentsSchool() {
                     <span className="rounded bg-charcoal-800 px-2 py-0.5 text-[10px] font-mono font-bold text-gold-400">
                       PAS #{rudiment.number}
                     </span>
-                    {isMastered && (
-                      <span className="flex items-center gap-1 rounded bg-emerald-950/80 border border-emerald-600/40 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
-                        <CheckCircle2 className="h-2.5 w-2.5" /> MASTERED
+                    {complete && (
+                      <span className="flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-[10px] font-bold text-success">
+                        <CheckCircle2 className="h-3 w-3" /> Method complete
                       </span>
                     )}
                   </div>
@@ -131,11 +131,29 @@ export function RudimentsSchool() {
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-charcoal-800/80 pt-3 text-xs text-parchment/50">
-                <span>Default: <strong className="text-parchment">{rudiment.defaultBpm} BPM</strong></span>
-                <span className="flex items-center gap-1 font-bold text-gold-400 group-hover:translate-x-0.5 transition-transform">
-                  Practice Studio <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+              <div className="mt-4 space-y-2 border-t border-charcoal-800/80 pt-3 text-xs text-parchment/50">
+                <div className="flex items-center justify-between">
+                  <span>
+                    {method.learned > 0 ? (
+                      <>
+                        <strong className="text-parchment">{method.learned}</strong> of {method.total} method steps
+                      </>
+                    ) : (
+                      <>{method.total}-step method: accents, inversions, grooves, fills</>
+                    )}
+                  </span>
+                  <span className="flex items-center gap-1 font-bold text-gold-400 transition-transform group-hover:translate-x-0.5">
+                    {method.learned > 0 && !complete ? "Continue" : "Open"} <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                {method.learned > 0 && (
+                  <div className="h-1.5 overflow-hidden rounded-full bg-charcoal-800">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-gold-400 to-ember-500"
+                      style={{ width: `${(method.learned / method.total) * 100}%` }}
+                    />
+                  </div>
+                )}
               </div>
             </Link>
           );

@@ -1,6 +1,24 @@
 import { AudioEngine } from "./AudioEngine";
-import type { RudimentDefinition, RudimentStroke } from "../data/rudiments";
+import type { RudimentDefinition } from "../data/rudiments";
+import { toNotes, type RudimentNote } from "../data/rudimentMethod";
 import { clampBpm, stepSecondsFor } from "./MetronomeEngine";
+
+/** Notes per quarter-note beat for each rudiment subdivision. */
+export function notesPerBeatFor(subdivision: string): number {
+  switch (subdivision) {
+    case "8th":
+      return 2;
+    case "triplet":
+      return 3;
+    case "sextuplet":
+      return 6;
+    case "32nd":
+      return 8;
+    case "16th":
+    default:
+      return 4;
+  }
+}
 
 export type RudimentPlayMode = "LISTEN" | "METRONOME_AND_RUDIMENT" | "PRACTICE";
 
@@ -25,7 +43,8 @@ export class RudimentAudioEngine {
   private isPlaying = false;
 
   private rudiment: RudimentDefinition | null = null;
-  private strokes: RudimentStroke[] = [];
+  /** Rhythmic notes; flam/drag grace strokes ride on their main note and take no slot. */
+  private strokes: RudimentNote[] = [];
   private bpm = 80;
   private mode: RudimentPlayMode = "LISTEN";
   private countInBars = 1;
@@ -33,6 +52,8 @@ export class RudimentAudioEngine {
   private stepSeconds = 0.25;
   private nextEventTime = 0;
   private currentStrokeIndex = 0;
+  /** Notes since the count-in ended — drives the click, independent of the sticking's length. */
+  private noteCounter = 0;
   private isCountInProgress = false;
   private currentCountInBeat = 0;
   private totalCountInBeats = 4;
@@ -71,7 +92,7 @@ export class RudimentAudioEngine {
     this.bpm = clampBpm(bpm);
     this.mode = mode;
     this.countInBars = countInBars;
-    this.strokes = useAlternateSticking && rudiment.alternateStrokes ? rudiment.alternateStrokes : rudiment.strokes;
+    this.strokes = toNotes(useAlternateSticking && rudiment.alternateStrokes ? rudiment.alternateStrokes : rudiment.strokes);
 
     this.stepSeconds = stepSecondsFor(this.bpm, rudiment.subdivision);
     const beatsPerBar = rudiment.timeSignature === "6/8" ? 6 : rudiment.timeSignature === "3/4" ? 3 : 4;
@@ -131,9 +152,11 @@ export class RudimentAudioEngine {
         if (this.currentCountInBeat >= this.totalCountInBeats) {
           this.isCountInProgress = false;
           this.currentStrokeIndex = 0;
+          this.noteCounter = 0;
         }
       } else {
         this.scheduleRudimentStroke(this.nextEventTime, this.currentStrokeIndex);
+        this.noteCounter += 1;
         this.nextEventTime += this.stepSeconds;
         this.currentStrokeIndex = (this.currentStrokeIndex + 1) % this.strokes.length;
       }
@@ -158,26 +181,33 @@ export class RudimentAudioEngine {
 
   private scheduleRudimentStroke(time: number, index: number): void {
     const stroke = this.strokes[index];
-    if (!stroke || stroke.rest) return;
+    if (!stroke) return;
 
     const playDemo = this.mode === "LISTEN" || this.mode === "METRONOME_AND_RUDIMENT";
     const playMetronome = this.mode === "METRONOME_AND_RUDIMENT" || this.mode === "PRACTICE";
 
-    // Play Metronome click if enabled
-    if (playMetronome && index % 4 === 0) {
-      this.audioEngine.playClick(time, index === 0 ? "PRIMARY" : "SOFT");
+    // One click per beat, whatever the subdivision (2, 3, 4, 6 or 8 notes per
+    // beat) and whatever the sticking's length — counted continuously so the
+    // click stays on the beat even when the sticking crosses the barline.
+    const perBeat = notesPerBeatFor(this.rudiment?.subdivision ?? "16th");
+    if (playMetronome && this.noteCounter % perBeat === 0) {
+      const beatsPerBar = this.rudiment?.timeSignature === "6/8" ? 2 : this.rudiment?.timeSignature === "3/4" ? 3 : 4;
+      const beat = Math.floor(this.noteCounter / perBeat);
+      this.audioEngine.playClick(time, beat % beatsPerBar === 0 ? "PRIMARY" : "SOFT");
     }
+
 
     // Play Rudiment demonstration sound if enabled
     if (playDemo) {
-      if (stroke.grace && stroke.diddle) {
-        // Drag ruff: 2 micro grace notes
-        this.audioEngine.playGraceNote(Math.max(0, time - DRAG_OFFSET_SEC * 2), stroke.hand);
-        this.audioEngine.playGraceNote(Math.max(0, time - DRAG_OFFSET_SEC), stroke.hand);
-      } else if (stroke.grace) {
-        // Flam grace note
-        this.audioEngine.playGraceNote(Math.max(0, time - FLAM_OFFSET_SEC), stroke.hand);
-      } else if (stroke.accent) {
+      // Grace notes come from the OTHER hand, just before the main note.
+      const graceHand = stroke.hand === "R" ? "L" : "R";
+      if (stroke.ornament === "drag") {
+        this.audioEngine.playGraceNote(Math.max(0, time - DRAG_OFFSET_SEC * 2), graceHand);
+        this.audioEngine.playGraceNote(Math.max(0, time - DRAG_OFFSET_SEC), graceHand);
+      } else if (stroke.ornament === "flam") {
+        this.audioEngine.playGraceNote(Math.max(0, time - FLAM_OFFSET_SEC), graceHand);
+      }
+      if (stroke.accent) {
         // Accented stroke
         this.audioEngine.playAccentStroke(time, stroke.hand);
       } else if (stroke.diddle) {
@@ -190,7 +220,8 @@ export class RudimentAudioEngine {
     }
 
     this.scheduledQueue.push({
-      strokeIndex: index,
+      // Highlight the main stroke's box in the sticking display.
+      strokeIndex: stroke.strokeIndex,
       time,
       isCountIn: false,
     });

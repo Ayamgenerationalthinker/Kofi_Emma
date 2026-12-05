@@ -14,6 +14,7 @@ import {
   Target,
   TrendingUp,
 } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import { MicUnavailableError, TimingCoachEngine } from "../audio/TimingCoachEngine";
 import {
   coachTiming,
@@ -64,7 +65,17 @@ function describeOffset(ms: number): string {
 
 export function TimingCoach() {
   const initial = useMemo(() => loadTimingStore(), []);
-  const [settings, setSettings] = useState<TimingSettings>(initial.settings);
+  // Links from a rudiment exercise preset the tempo and subdivision (?bpm=96&notes=4).
+  const [params] = useSearchParams();
+  const [settings, setSettings] = useState<TimingSettings>(() => {
+    const bpm = Number(params.get("bpm"));
+    const notes = Number(params.get("notes"));
+    return {
+      ...initial.settings,
+      ...(bpm >= MIN_BPM && bpm <= MAX_BPM ? { bpm: Math.round(bpm) } : {}),
+      ...(SUBDIVISIONS.some((s) => s.notesPerBeat === notes) ? { notesPerBeat: notes } : {}),
+    };
+  });
   const [calibration, setCalibration] = useState<TimingCalibration | null>(initial.calibration);
   const [sessions, setSessions] = useState<TimingSession[]>(initial.sessions);
 
