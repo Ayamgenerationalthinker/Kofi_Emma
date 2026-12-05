@@ -33,7 +33,7 @@ const TransitionTrainer = lazy(() => import("./pages/TransitionTrainer").then((m
 const LiveChurch = lazy(() => import("./pages/LiveChurch").then((m) => ({ default: m.LiveChurch })));
 const CallAndResponse = lazy(() => import("./pages/CallAndResponse").then((m) => ({ default: m.CallAndResponse })));
 const Library = lazy(() => import("./pages/Library").then((m) => ({ default: m.Library })));
-const MicCoach = lazy(() => import("./pages/MicCoach").then((m) => ({ default: m.MicCoach })));
+const TimingCoach = lazy(() => import("./pages/TimingCoach").then((m) => ({ default: m.TimingCoach })));
 
 function useAppliedTheme(theme: SettingsDto["theme"] | undefined) {
   useEffect(() => {
@@ -189,13 +189,14 @@ export default function App() {
             }
           />
           <Route
-            path="/mic-coach"
+            path="/timing-coach"
             element={
               <Suspense fallback={<PageLoader />}>
-                <MicCoach />
+                <TimingCoach />
               </Suspense>
             }
           />
+          <Route path="/mic-coach" element={<Navigate to="/timing-coach" replace />} />
           <Route path="/onboarding" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>

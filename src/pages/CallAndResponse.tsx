@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, Square, Headphones, Mic, Volume2, RotateCcw, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
+import { Play, Headphones, Volume2, CheckCircle2, Sparkles } from "lucide-react";
 import { AudioEngine } from "../audio/AudioEngine";
 import { MetronomeEngine } from "../audio/MetronomeEngine";
-import { getMeasureStructure, getMeterDefinition } from "../audio/meter";
 import { useAppContext } from "../context/AppContext";
 import { recordAttempt } from "../services/performanceAnalysisService";
 import { newId } from "../lib/localDb";
@@ -139,7 +138,7 @@ export function CallAndResponse() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <Headphones className="h-4 w-4" />
           Ear Training & Instant Memory
         </div>
@@ -153,9 +152,14 @@ export function CallAndResponse() {
       <div className="rounded-2xl border border-gold-500/30 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-400">Current Challenge</span>
+            <span className="font-display text-base font-bold text-gold-300">Current Challenge</span>
             <h2 className="text-2xl font-black text-parchment">{selectedPhrase.title}</h2>
             <p className="mt-1 text-xs text-parchment/60">{selectedPhrase.description}</p>
+            {completedCount > 0 && (
+              <p className="mt-1 text-xs font-semibold text-gold-300">
+                Phrases completed this session: {completedCount}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center gap-4">
@@ -166,7 +170,7 @@ export function CallAndResponse() {
         </div>
 
         {/* Dynamic Stage Banner */}
-        <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-charcoal-800 bg-charcoal-950/80 p-8 text-center">
+        <div className="mt-8 flex flex-col items-center justify-center panel-raised p-8 text-center">
           {stage === "IDLE" && (
             <div className="space-y-4">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold-500/10 text-gold-400">
@@ -193,7 +197,7 @@ export function CallAndResponse() {
                 <Headphones className="h-8 w-8" />
               </div>
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-gold-400">Step 1: Listen Closely</span>
+                <span className="font-display text-base font-bold text-gold-300">Step 1: Listen Closely</span>
                 <h3 className="mt-1 text-2xl font-black text-parchment">THE COACH IS PLAYING...</h3>
                 <p className="mt-2 font-mono text-sm text-gold-300">{selectedPhrase.sticking}</p>
               </div>
@@ -274,8 +278,8 @@ export function CallAndResponse() {
       </div>
 
       {/* Phrase Library Selection */}
-      <div className="space-y-3 rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-6">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-parchment/70">Challenge Library</h3>
+      <div className="space-y-3 panel p-6">
+        <h3 className="font-display text-lg font-bold text-parchment">Challenge Library</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {PHRASE_LIBRARY.map((phrase) => {
             const isSelected = selectedPhrase.id === phrase.id;

@@ -18,7 +18,7 @@ interface LocalDbShape {
 }
 ```
 
-The curriculum itself (4 phases, 40 exercises, sticking patterns,
+The curriculum itself (11 stages, 58 exercises, sticking patterns,
 orchestration, mastery criteria) is **not** stored here — it's static data
 bundled into the app at build time (`src/data/curriculum.ts`). Only
 per-user state (what's been mastered, what was attempted, when) lives in

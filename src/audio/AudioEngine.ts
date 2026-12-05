@@ -60,6 +60,11 @@ export class AudioEngine {
     return this.ensureContext().currentTime;
   }
 
+  /** The shared AudioContext — used by the Timing Coach so mic input and clicks share one clock. */
+  get context(): AudioContext {
+    return this.ensureContext();
+  }
+
   async resume(): Promise<void> {
     const ctx = this.ensureContext();
     if (ctx.state === "suspended") {

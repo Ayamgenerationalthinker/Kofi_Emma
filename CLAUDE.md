@@ -72,6 +72,16 @@ where Kofi Emma content legitimately still belongs).
   `parchment`=Warm Ivory #F5F1E8. `charcoal-700`/`charcoal-600` and `gold-600` are utility shades
   not named in the spec, kept as reasonable intermediate steps. `success`/`danger` are not yet used
   anywhere in the UI — they exist so future skill/progress work doesn't invent ad-hoc greens/reds.
+- **"Stage night" redesign (2026-12-05)** — the user picked this direction over "Afro-modern" and
+  "Clean light". The charcoal scale was warmed (950 `#0B0907` stage black, 900 `#16110D`, 800
+  `#211912`), an `ember` accent (`#E0612B`) was added next to gold, and `src/index.css` gained the
+  shared building blocks: `.panel` (quiet raised surface, no hard outline), `.panel-raised`,
+  `.stage-hero` (the ONE gold→ember spotlight card per screen) with `.drumhead-rings`,
+  `.btn-stage`, `.btn-quiet`, `.chip`, plus a fixed amber stage-light glow on `body`. Old
+  `border-charcoal-*` hairlines are globally softened and `.bg-gold-500` renders the footlight
+  gradient. Fonts are bundled via `@fontsource` (Inter Variable for body, Bricolage Grotesque for
+  `h1`/`h2`/`.font-display`, condensed to 88%) so they work offline — no Google Fonts link. Prefer
+  sentence-case headings over tracked ALL-CAPS labels in new UI.
 - **App icon** — `public/icons/icon.svg` and `public/favicon.svg` (identical file): a 512×512
   square icon, crossed drumsticks over a drumhead, supplied directly by the user (not generated).
   Referenced from `vite.config.ts`'s PWA manifest and `index.html`.
@@ -118,13 +128,11 @@ per-user fields to them.
 
 ## Curriculum naming
 
-The curriculum is internally still modeled as 4 "phases" (`src/data/curriculum.ts`,
-`CurriculumPhase.id` values `phase-1`..`phase-4`) but is displayed throughout the UI as **Level
-0–3** (`CurriculumPhase.number` is 0-indexed). This is a deliberate pragmatic choice — the
-underlying phase content and ids were carried forward from this project's earlier 4-phase
-structure rather than renamed at the code level, to avoid a large mechanical refactor with no
-user-visible benefit. Do not assume `phase.number === 1` means "the first phase" anywhere in
-`curriculumService.ts` — the first level is `number === 0`.
+The curriculum is modeled as 11 stages (`src/data/curriculum.ts`, `CurriculumPhase.id` values
+`phase-0`..`phase-10`, 58 exercises in total) and is displayed throughout the UI as **Level
+0–10** (`CurriculumPhase.number` is 0-indexed). Do not assume `phase.number === 1` means "the
+first phase" anywhere in `curriculumService.ts` — the first level is `number === 0`. If you change
+the number of stages or exercises, update README.md, docs/ and package.json's description too.
 
 ## Deferred from the 2026-09-11 platform-upgrade spec
 

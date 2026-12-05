@@ -26,6 +26,25 @@ body {
 
 body {
   @apply bg-charcoal-950 text-parchment antialiased;
+  /* Stage light: a warm amber spot falling from above, fixed so it stays put
+     while content scrolls under it. */
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgb(232 169 59 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 95% 0%, rgb(224 97 43 / 0.08), transparent 70%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+h1,
+h2 {
+  font-family: theme("fontFamily.display");
+  letter-spacing: -0.02em;
+  font-stretch: 88%;
+}
+
+.font-display {
+  letter-spacing: -0.025em;
+  font-stretch: 88%;
 }
 
 /* Section 92: safe-area support for notches/home-indicators, used by the
@@ -38,4 +57,77 @@ body {
 :focus-visible {
   outline: 2px solid theme("colors.gold.500");
   outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------
+   Stage night building blocks
+   ------------------------------------------------------------------------ */
+@layer components {
+  /* Quiet surface: no hard outline, a faint top highlight like light
+     catching the edge of a case. */
+  .panel {
+    @apply rounded-3xl bg-charcoal-900/70 backdrop-blur-sm;
+    box-shadow:
+      inset 0 1px 0 rgb(255 236 210 / 0.05),
+      0 12px 32px -16px rgb(0 0 0 / 0.7);
+  }
+
+  .panel-raised {
+    @apply rounded-2xl bg-charcoal-800/70;
+    box-shadow: inset 0 1px 0 rgb(255 236 210 / 0.06);
+  }
+
+  /* The spotlight: the one lit card on a screen. */
+  .stage-hero {
+    @apply relative overflow-hidden rounded-[2rem] text-charcoal-950;
+    background:
+      radial-gradient(circle at 85% 15%, rgb(255 226 150 / 0.55), transparent 45%),
+      linear-gradient(135deg, #f2c45c 0%, #e8a93b 38%, #e0612b 100%);
+    box-shadow:
+      0 30px 60px -24px rgb(224 97 43 / 0.55),
+      inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+
+  /* Drumhead rings, drawn behind hero content. */
+  .drumhead-rings {
+    @apply pointer-events-none absolute rounded-full;
+    background: repeating-radial-gradient(circle, transparent 0 22px, rgb(11 9 7 / 0.09) 22px 23px);
+  }
+
+  .btn-stage {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-display text-base font-bold text-charcoal-950 transition active:scale-[0.98] disabled:opacity-50;
+    background: linear-gradient(135deg, #f2c45c, #e8a93b 60%, #e0612b);
+    box-shadow: 0 10px 28px -10px rgb(232 169 59 / 0.7);
+  }
+  .btn-stage:hover {
+    filter: brightness(1.06);
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal-800 px-5 py-2.5 text-sm font-semibold text-parchment transition hover:bg-charcoal-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-charcoal-800/80 px-3 py-1 text-xs font-semibold text-parchment/80;
+  }
+}
+
+/* Soften the hairline outlines used across older screens: same structure,
+   but borders read as a faint warm edge instead of a grey box line.
+   Declared after the utilities so they win at equal specificity; hover and
+   focus border states still override them. */
+.border-charcoal-800 {
+  border-color: rgb(255 228 196 / 0.05);
+}
+.border-charcoal-700 {
+  border-color: rgb(255 228 196 / 0.08);
+}
+.border-charcoal-600 {
+  border-color: rgb(255 228 196 / 0.12);
+}
+
+/* Solid gold buttons and selected chips across the app pick up the same
+   footlight gradient as .btn-stage. */
+.bg-gold-500 {
+  background-image: linear-gradient(135deg, #f2c45c, #e8a93b 60%, #e0612b);
 }

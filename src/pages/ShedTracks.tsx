@@ -59,7 +59,7 @@ function TrackCard({ track }: { track: ShedTrack }) {
   return (
     <Link
       to={`/shed-tracks/${track.id}`}
-      className="flex flex-col gap-3 rounded-xl border border-charcoal-700 bg-charcoal-900/50 p-4 hover:border-gold-500/50"
+      className="flex flex-col gap-3 panel p-4 hover:border-gold-500/50"
     >
       <div className="flex items-start justify-between gap-2">
         <div>

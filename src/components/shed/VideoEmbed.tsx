@@ -19,7 +19,7 @@ export function VideoEmbed({ videoId, title }: { videoId: string; title: string 
   if (!isOnline) {
     return (
       <div
-        className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-charcoal-800 bg-charcoal-950 p-6 text-center"
+        className="flex w-full flex-col items-center justify-center gap-3 panel-raised p-6 text-center"
         style={{ aspectRatio: "16 / 9" }}
       >
         <div className="rounded-full bg-charcoal-900 p-3 text-gold-400">

@@ -112,12 +112,12 @@ export function CalendarPage() {
       )}
 
       {/* Today's Workout Quick-Export */}
-      <div className="rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-5 md:p-6">
+      <div className="panel p-5 md:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-gold-400" />
-              <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Today's Session</span>
+              <span className="font-display text-base font-bold text-gold-300">Today's Session</span>
             </div>
             <h2 className="text-lg font-bold">
               {lesson ? `${lesson.phaseTitle} — ${lesson.totalMinutes} Min Shed` : "Today's Practice Session"}
@@ -139,11 +139,11 @@ export function CalendarPage() {
       </div>
 
       {/* Weekly Practice Scheduler */}
-      <div className="space-y-6 rounded-2xl border border-charcoal-700 bg-charcoal-900/60 p-5 md:p-6">
+      <div className="space-y-6 panel p-5 md:p-6">
         <div>
           <div className="flex items-center gap-2">
             <CalendarDays className="h-4 w-4 text-gold-400" />
-            <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Recurring Schedule</span>
+            <span className="font-display text-base font-bold text-gold-300">Recurring Schedule</span>
           </div>
           <h2 className="mt-1 text-lg font-bold">Build Your Weekly Practice Routine</h2>
           <p className="text-xs text-parchment/60">
@@ -154,7 +154,7 @@ export function CalendarPage() {
         {/* Days of the Week Selector */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold uppercase tracking-wider text-parchment/70">Practice Days</label>
+            <label className="text-sm font-semibold text-parchment/70">Practice Days</label>
             <div className="flex gap-2">
               <button
                 type="button"
@@ -200,21 +200,21 @@ export function CalendarPage() {
         {/* Time and Duration Grid */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-parchment/70">Practice Time</label>
+            <label className="text-sm font-semibold text-parchment/70">Practice Time</label>
             <input
               type="time"
               value={practiceTime}
               onChange={(e) => setPracticeTime(e.target.value)}
-              className="w-full rounded-xl border border-charcoal-700 bg-charcoal-950 px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
+              className="w-full panel-raised px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-parchment/70">Duration</label>
+            <label className="text-sm font-semibold text-parchment/70">Duration</label>
             <select
               value={durationMinutes}
               onChange={(e) => setDurationMinutes(Number(e.target.value))}
-              className="w-full rounded-xl border border-charcoal-700 bg-charcoal-950 px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
+              className="w-full panel-raised px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
             >
               <option value={15}>15 Minutes (Express)</option>
               <option value={30}>30 Minutes (Standard)</option>
@@ -225,7 +225,7 @@ export function CalendarPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-parchment/70">
+            <label className="text-sm font-semibold text-parchment/70">
               <span className="inline-flex items-center gap-1">
                 <Bell className="h-3 w-3 text-gold-400" /> Alert Reminder
               </span>
@@ -233,7 +233,7 @@ export function CalendarPage() {
             <select
               value={reminderMinutes}
               onChange={(e) => setReminderMinutes(Number(e.target.value))}
-              className="w-full rounded-xl border border-charcoal-700 bg-charcoal-950 px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
+              className="w-full panel-raised px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
             >
               <option value={0}>At time of event</option>
               <option value={5}>5 minutes before</option>
@@ -247,13 +247,13 @@ export function CalendarPage() {
 
         {/* Focus Area */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold uppercase tracking-wider text-parchment/70">Routine Focus</label>
+          <label className="text-sm font-semibold text-parchment/70">Routine Focus</label>
           <input
             type="text"
             value={focusArea}
             onChange={(e) => setFocusArea(e.target.value)}
             placeholder="e.g. 40 PAS Rudiments, Double Bass & Gospel Chops"
-            className="w-full rounded-xl border border-charcoal-700 bg-charcoal-950 px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
+            className="w-full panel-raised px-3 py-2 text-sm text-parchment focus:border-gold-500 focus:outline-none"
           />
         </div>
 
@@ -280,7 +280,7 @@ export function CalendarPage() {
       </div>
 
       {/* Educational Truthfulness & Privacy Guarantee */}
-      <div className="rounded-2xl border border-charcoal-800 bg-charcoal-950/60 p-5 text-xs text-parchment/70">
+      <div className="panel-raised p-5 text-xs text-parchment/70">
         <div className="flex items-start gap-3">
           <ShieldCheck className="h-5 w-5 text-gold-400 shrink-0 mt-0.5" />
           <div className="space-y-1">

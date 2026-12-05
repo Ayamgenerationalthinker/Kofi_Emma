@@ -92,7 +92,7 @@ export function Library() {
     <div className="space-y-6 pb-12">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-400">
+        <div className="flex items-center gap-2 font-display text-base font-bold text-gold-300">
           <BookOpen className="h-4 w-4" />
           Musicianship & Heritage
         </div>
@@ -204,7 +204,7 @@ export function Library() {
                 <div
                   key={article.id}
                   onClick={() => setActiveArticle(article)}
-                  className="group cursor-pointer rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-6 transition-all hover:border-gold-500/40 hover:bg-charcoal-900 shadow-md"
+                  className="group cursor-pointer panel p-6 transition-all hover:border-gold-500/40 hover:bg-charcoal-900 shadow-md"
                 >
                   <div className="flex items-center justify-between text-xs text-gold-400">
                     <span className="font-bold uppercase">{article.category}</span>
@@ -244,7 +244,7 @@ export function Library() {
             {VERIFIED_RESOURCES.map((res: VerifiedResource) => (
               <div
                 key={res.id}
-                className="flex flex-col justify-between rounded-2xl border border-charcoal-800 bg-charcoal-900/60 p-5 hover:border-gold-500/40 transition-all shadow-md"
+                className="flex flex-col justify-between panel p-5 hover:border-gold-500/40 transition-all shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs">

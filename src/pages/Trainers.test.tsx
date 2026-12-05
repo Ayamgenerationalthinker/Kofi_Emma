@@ -7,7 +7,7 @@ import { TransitionTrainer } from "./TransitionTrainer";
 import { LiveChurch } from "./LiveChurch";
 import { CallAndResponse } from "./CallAndResponse";
 import { Library } from "./Library";
-import { MicCoach } from "./MicCoach";
+import { TimingCoach } from "./TimingCoach";
 import { AppProvider } from "../context/AppContext";
 
 describe("New Interactive Practice Modes & Trainers", () => {
@@ -94,17 +94,18 @@ describe("New Interactive Practice Modes & Trainers", () => {
     expect(screen.getByText(/Ghanaian Gospel Drumming Tradition/i)).toBeInTheDocument();
   });
 
-  it("renders MicCoach with honest architecture preview", () => {
+  it("renders the Timing Coach setup, calibration prompt and honest scope note", () => {
     render(
       <MemoryRouter>
         <AppProvider>
-          <MicCoach />
+          <TimingCoach />
         </AppProvider>
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Live Microphone Coach/i)).toBeInTheDocument();
-    expect(screen.getByText(/Coming Soon/i)).toBeInTheDocument();
-    expect(screen.getByText(/Test Browser Microphone/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Timing Coach/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Start take/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Calibrate now/i })).toBeInTheDocument();
+    expect(screen.getByText(/doesn't tell kick, snare and hi-hat apart/i)).toBeInTheDocument();
   });
 });
