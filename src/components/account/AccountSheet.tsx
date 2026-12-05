@@ -109,7 +109,7 @@ export function AccountSheet({ open, onClose }: { open: boolean; onClose: () => 
             type="button"
             onClick={handleSignOut}
             disabled={busy}
-            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-charcoal-600 py-2.5 text-sm font-semibold text-parchment/70 hover:border-red-500 disabled:opacity-50"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-charcoal-600 py-2.5 text-sm font-semibold text-parchment/70 hover:border-danger/50 disabled:opacity-50"
           >
             <LogOut className="h-4 w-4" /> Sign Out
           </button>

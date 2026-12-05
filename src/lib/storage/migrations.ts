@@ -17,10 +17,11 @@ import type {
   VideoStudyRecord,
   OnboardingProfileRecord,
   AchievementUnlockRecord,
+  RudimentMethodRecord,
 } from "./types";
 import { LEGACY_STORAGE_KEYS } from "./keys";
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 6;
 
 export function defaultSettings(): UserSettingsRecord {
   return {
@@ -28,7 +29,7 @@ export function defaultSettings(): UserSettingsRecord {
     defaultBpmIncrease: 5,
     accuracyThreshold: 90,
     metronomeVolume: 80,
-    theme: "system",
+    theme: "light",
     accountPromptDismissedAt: null,
   };
 }
@@ -60,6 +61,7 @@ export function defaultDb(): LocalDbShape {
     videoStudy: {},
     onboardingProfile: defaultOnboardingProfile(),
     achievements: {},
+    rudimentMethod: {},
   };
 }
 
@@ -82,6 +84,18 @@ function asObject(value: unknown): Record<string, unknown> {
  * field (e.g. `attempts` saved as a string by some future bug) can never
  * blank unrelated fields like `progress` or `user`.
  */
+/**
+ * Schema v6: the app gained a real light/dark choice and "Clean light" became
+ * the default. Before v6 there was no theme picker at all, so a stored
+ * "system" was never anyone's choice — it moves to the new default.
+ */
+function migrateSettings(data: Record<string, unknown>, defaults: UserSettingsRecord): UserSettingsRecord {
+  const settings = { ...defaults, ...asObject(data.settings) } as UserSettingsRecord;
+  const fromVersion = typeof data.schemaVersion === "number" ? data.schemaVersion : 1;
+  if (fromVersion < 6 && settings.theme === "system") settings.theme = "light";
+  return settings;
+}
+
 export function migrate(raw: unknown): LocalDbShape {
   const data = asObject(raw);
   const defaults = defaultDb();
@@ -94,7 +108,7 @@ export function migrate(raw: unknown): LocalDbShape {
     sessions: asArray<SessionRecord>(data.sessions, defaults.sessions),
     dailyLessons: asRecord<DailyLessonRecord>(data.dailyLessons, defaults.dailyLessons),
     bpmRecords: asArray<BpmRecordEntry>(data.bpmRecords, defaults.bpmRecords),
-    settings: { ...defaults.settings, ...asObject(data.settings) },
+    settings: migrateSettings(data, defaults.settings),
     reminderSettings: { ...defaults.reminderSettings, ...asObject(data.reminderSettings) },
     // Added in schema v2 — a v1 document simply won't have these, so they
     // fall through to defaults with no explicit transform needed.
@@ -104,6 +118,8 @@ export function migrate(raw: unknown): LocalDbShape {
     onboardingProfile: { ...defaults.onboardingProfile, ...asObject(data.onboardingProfile) } as OnboardingProfileRecord,
     // Added in schema v4 — same story.
     achievements: asRecord<AchievementUnlockRecord>(data.achievements, defaults.achievements),
+    // Added in schema v5 — same story.
+    rudimentMethod: asRecord<RudimentMethodRecord>(data.rudimentMethod, defaults.rudimentMethod),
   };
 }
 

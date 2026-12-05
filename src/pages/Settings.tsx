@@ -212,8 +212,31 @@ export function Settings() {
         </FieldRow>
       </SettingsSection>
 
-      <SettingsSection title="Theme">
-        <p className="text-sm text-parchment/60">Abele Drums Coach currently supports a dark theme only.</p>
+      <SettingsSection title="Appearance">
+        <div role="radiogroup" aria-label="Appearance" className="grid grid-cols-3 gap-2">
+          {(
+            [
+              { value: "light", label: "Light" },
+              { value: "dark", label: "Dark" },
+              { value: "system", label: "Match phone" },
+            ] as const
+          ).map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              role="radio"
+              aria-checked={settings.theme === option.value}
+              onClick={() => updateSettings({ theme: option.value })}
+              className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
+                settings.theme === option.value
+                  ? "bg-gold-500 text-charcoal-950"
+                  : "bg-charcoal-800 text-parchment/70 hover:text-parchment"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
       </SettingsSection>
 
       {saveMessage && <p className="text-sm text-parchment/60">{saveMessage}</p>}
@@ -244,7 +267,7 @@ export function Settings() {
           <button
             type="button"
             onClick={() => setResetSheetOpen(true)}
-            className="flex min-h-[44px] items-center gap-2 rounded-md border border-charcoal-600 px-4 py-2 text-sm text-parchment/70 hover:border-red-500"
+            className="flex min-h-[44px] items-center gap-2 rounded-md border border-charcoal-600 px-4 py-2 text-sm text-parchment/70 hover:border-danger/50"
           >
             <Trash2 className="h-4 w-4" /> Reset progress
           </button>
@@ -283,7 +306,7 @@ export function Settings() {
 
       <AccountSheet open={accountSheetOpen} onClose={() => setAccountSheetOpen(false)} />
 
-      <style>{`.input { width: 100%; border-radius: 0.375rem; border: 1px solid #38383E; background: #0B0D0F; padding: 0.5rem 0.75rem; }`}</style>
+      <style>{`.input { width: 100%; border-radius: 0.375rem; border: 1px solid rgb(var(--c-charcoal-600)); background: rgb(var(--c-charcoal-950)); color: rgb(var(--c-parchment)); padding: 0.5rem 0.75rem; }`}</style>
     </div>
   );
 }

@@ -135,7 +135,7 @@ export function LessonPartRunner({
         <PerformanceLogForm defaultDuration={part.duration} defaultBpm={part.targetBpm} onSubmit={handleLogSubmit} submitting={false} />
       )}
       {submitError && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-danger">
           {submitError}
         </p>
       )}

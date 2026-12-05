@@ -230,8 +230,8 @@ export function Library() {
       {tab === "VIDEOS" && (
         <div className="space-y-6">
           {/* Transparency / Internet requirement banner */}
-          <div className="flex items-start gap-3 rounded-2xl border border-blue-600/30 bg-blue-950/20 p-4 text-xs text-blue-200">
-            <Wifi className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 rounded-2xl border border-info/40 bg-info/10 p-4 text-xs text-info">
+            <Wifi className="h-4 w-4 text-info shrink-0 mt-0.5" />
             <div>
               <p className="font-bold text-parchment">External Video Resources</p>
               <p className="mt-0.5 text-parchment/70">
@@ -251,7 +251,7 @@ export function Library() {
                     <span className="rounded bg-charcoal-800 px-2 py-0.5 text-[10px] font-bold uppercase text-gold-400">
                       {res.category}
                     </span>
-                    <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
+                    <span className="flex items-center gap-1 text-[11px] text-success font-semibold">
                       <ShieldCheck className="h-3.5 w-3.5" /> Verified
                     </span>
                   </div>

@@ -40,6 +40,10 @@ export function stepSecondsFor(bpm: number, subdivision: string): number {
       return quarter / 4;
     case "triplet":
       return quarter / 3;
+    case "sextuplet":
+      return quarter / 6;
+    case "32nd":
+      return quarter / 8;
     case "quarter":
     default:
       return quarter;

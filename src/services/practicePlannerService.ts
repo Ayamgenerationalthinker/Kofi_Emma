@@ -23,7 +23,8 @@ function findAccessibleExerciseByCategories(categories: string[], excludeExercis
 /** Was yesterday's planned session left uncompleted? Drives the recovery-session branch. */
 function wasYesterdayMissed(timezone: string): boolean {
   const yKey = yesterdayKey(timezone);
-  const session = getDb().sessions.find((s) => s.date === yKey);
+  // Only the planned lesson counts here, not free practice (dailyLessonId null).
+  const session = getDb().sessions.find((s) => s.date === yKey && s.dailyLessonId !== null);
   if (!session) return false;
   return session.status !== "COMPLETED";
 }
@@ -175,7 +176,7 @@ function buildCoachMessage(isRecovery: boolean): string {
 export function startTodaySession(timezone: string): string {
   generateTodayLesson(timezone); // ensures today's session row exists
   const dateKey = todayKey(timezone);
-  const session = getDb().sessions.find((s) => s.date === dateKey);
+  const session = getDb().sessions.find((s) => s.date === dateKey && s.dailyLessonId !== null);
   if (!session) throw new Error("Today's practice session could not be found.");
 
   mutate((db) => {

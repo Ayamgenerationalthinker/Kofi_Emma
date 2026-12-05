@@ -66,13 +66,13 @@ export function Layout() {
             </Link>
             <div className="flex items-center gap-2">
               {!isOnline && (
-                <span className="flex items-center gap-1.5 rounded-full border border-blue-600/50 bg-blue-950/40 px-2.5 py-1 text-[11px] text-blue-300">
+                <span className="flex items-center gap-1.5 rounded-full border border-info/40 bg-info/10 px-2.5 py-1 text-[11px] text-info">
                   <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Offline Mode</span>
                 </span>
               )}
               {!storageAvailable && (
-                <span className="flex items-center gap-1.5 rounded-full border border-amber-600/50 bg-amber-950/40 px-2.5 py-1 text-[11px] text-amber-300">
+                <span className="flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-[11px] text-warning">
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Storage blocked</span>
                   <span className="sm:hidden">Storage blocked</span>

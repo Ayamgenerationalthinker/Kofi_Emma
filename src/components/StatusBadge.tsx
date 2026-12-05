@@ -5,7 +5,7 @@ const CONFIG: Record<ProgressStatus, { label: string; icon: React.ReactNode; cla
   LOCKED: { label: "Locked", icon: <Lock className="h-3.5 w-3.5" />, className: "bg-charcoal-800/60 text-parchment/40" },
   AVAILABLE: { label: "Available", icon: <Circle className="h-3.5 w-3.5" />, className: "bg-parchment/10 text-parchment/85" },
   IN_PROGRESS: { label: "In Progress", icon: <PlayCircle className="h-3.5 w-3.5" />, className: "bg-ember-500/15 text-ember-400" },
-  REPEAT: { label: "Repeat", icon: <RotateCcw className="h-3.5 w-3.5" />, className: "bg-amber-500/15 text-amber-300" },
+  REPEAT: { label: "Repeat", icon: <RotateCcw className="h-3.5 w-3.5" />, className: "bg-warning/15 text-warning" },
   MASTERED: { label: "Mastered", icon: <CheckCircle2 className="h-3.5 w-3.5" />, className: "bg-gold-500/20 text-gold-300" },
 };
 
