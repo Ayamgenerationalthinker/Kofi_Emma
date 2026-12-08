@@ -236,21 +236,6 @@ export function LearnHub() {
           </Link>
 
 
-
-          {/* Video study */}
-          <Link to="/videos" className="panel group flex flex-col justify-between overflow-hidden transition hover:bg-charcoal-900">
-            <img src={PHOTOS.stageLights.srcSmall} alt="" className="h-36 w-full object-cover transition duration-500 group-hover:scale-[1.03]" style={{ objectPosition: PHOTOS.stageLights.focus }} loading="lazy" decoding="async" />
-            <div className="px-5 pt-4">
-              <h3 className="text-sm font-bold text-parchment">Video study</h3>
-              <p className="mt-1 text-xs text-parchment/60">
-                Watch Kofi Emma play and note what you hear: grooves, fills, and how he serves the song.
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-1 px-5 pb-5 text-xs font-bold text-gold-400">
-              Study Videos <ArrowRight className="h-3.5 w-3.5" />
-            </div>
-          </Link>
-
           {/* Drummer's Library */}
           <Link
             to="/library"

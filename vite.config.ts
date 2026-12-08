@@ -33,7 +33,7 @@ export default defineConfig({
         // is required for full offline use.
         navigateFallback: "/index.html",
         // The drum photos are part of the look, so they are precached for offline use too.
-        globPatterns: ["**/*.{js,css,html,svg,png,webp,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,webp,woff2,mp3}"],
       },
     }),
   ],

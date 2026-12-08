@@ -32,3 +32,10 @@ describe("RUDIMENTS — the 40 PAS International Drum Rudiments (section 28)", (
     expect(flamAndDrag.every((r) => !!r.notationCaveat)).toBe(true);
   });
 });
+
+import { getRudimentByNumber } from "../rudiments";
+describe("handbook rudiments match the playable rudiment data", () => {
+  it("uses the same sticking as src/data/rudiments.ts", () => {
+    for (const r of RUDIMENTS) expect(r.sticking, r.name).toBe(getRudimentByNumber(r.number)?.sticking);
+  });
+});

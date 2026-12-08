@@ -20,6 +20,10 @@ import {
 
 const VOICE_LABEL: Record<KitVoice, string> = {
   snare: "SN",
+  crossStick: "XS",
+  hihatOpen: "HO",
+  hihatPedal: "HP",
+  rideBell: "BL",
   hihat: "HH",
   ride: "RD",
   kick: "BD",
@@ -31,6 +35,10 @@ const VOICE_LABEL: Record<KitVoice, string> = {
 
 const VOICE_NAME: Record<KitVoice, string> = {
   snare: "snare",
+  crossStick: "cross-stick",
+  hihatOpen: "open hi-hat",
+  hihatPedal: "hi-hat pedal",
+  rideBell: "ride bell",
   hihat: "hi-hat",
   ride: "ride",
   kick: "bass drum",

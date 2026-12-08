@@ -217,6 +217,10 @@ export class RudimentAudioEngine {
         // Standard tap stroke
         this.audioEngine.playSnareTap(time, stroke.hand);
       }
+      if (stroke.bounce) {
+        // Second half of a bounced double (single dragadiddle's "RR").
+        this.audioEngine.playSnareDiddle(time + this.stepSeconds / 2, stroke.hand);
+      }
     }
 
     this.scheduledQueue.push({

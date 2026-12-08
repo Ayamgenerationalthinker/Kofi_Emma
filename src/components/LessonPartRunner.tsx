@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { useMetronome } from "../hooks/useMetronome";
-import { buildStepsFromPattern } from "../audio/PatternScheduler";
-import { StickingVisualizer } from "../components/StickingVisualizer";
-import { MetronomeControls } from "../components/MetronomeControls";
+import { DrumScore } from "../components/DrumScore";
 import { PerformanceLogForm, type PerformanceLogValues } from "../components/PerformanceLogForm";
 import { getExercise } from "../data/curriculum";
 import { recordAttempt, type RecordAttemptResult } from "../services/performanceAnalysisService";
@@ -33,12 +30,7 @@ export function LessonPartRunner({
   const [result, setResult] = useState<RecordAttemptResult | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const steps = exercise ? buildStepsFromPattern(exercise.patternEvents.events) : [];
-  const metronome = useMetronome({
-    steps,
-    subdivision: exercise?.subdivision ?? "16th",
-    initialBpm: part.targetBpm,
-  });
+  const [bpm, setBpm] = useState(part.targetBpm);
 
   // No reset-on-part-change effect here: Practice.tsx keys this component
   // by `activePart.exerciseId + stage`, so a new part is a fresh mount —
@@ -60,7 +52,6 @@ export function LessonPartRunner({
   }, [phase, countdown]);
 
   function handleFinish() {
-    metronome.stop();
     setPhase("log");
   }
 
@@ -107,20 +98,15 @@ export function LessonPartRunner({
       {phase === "play" && (
         <div className="space-y-6">
           <p className="rounded-lg border border-charcoal-700 bg-charcoal-900/50 p-3 text-sm text-parchment/70">{part.instructions}</p>
-          <StickingVisualizer events={exercise.patternEvents.events} currentStepIndex={metronome.currentStepIndex} large />
-          <MetronomeControls
-            bpm={metronome.bpm}
-            minBpm={metronome.minBpm}
-            maxBpm={metronome.maxBpm}
-            setBpm={metronome.setBpm}
-            isRunning={metronome.isRunning}
-            onToggle={metronome.toggle}
-            volume={metronome.volume}
-            setVolume={metronome.setVolume}
-            onTap={metronome.tapTempo}
-            tapDetectedBpm={metronome.tapDetectedBpm}
-            onAcceptTap={metronome.acceptTapTempo}
-          />
+          <div className="panel p-4">
+            <DrumScore
+              exercise={exercise}
+              bpm={bpm}
+              minBpm={Math.min(exercise.minimumBpm, part.targetBpm)}
+              maxBpm={Math.max(exercise.maximumBpm, part.targetBpm)}
+              onBpmChange={setBpm}
+            />
+          </div>
           <button
             type="button"
             onClick={handleFinish}
@@ -132,7 +118,7 @@ export function LessonPartRunner({
       )}
 
       {phase === "log" && (
-        <PerformanceLogForm defaultDuration={part.duration} defaultBpm={part.targetBpm} onSubmit={handleLogSubmit} submitting={false} />
+        <PerformanceLogForm defaultDuration={part.duration} defaultBpm={bpm} onSubmit={handleLogSubmit} submitting={false} />
       )}
       {submitError && (
         <p role="alert" className="text-sm text-danger">
