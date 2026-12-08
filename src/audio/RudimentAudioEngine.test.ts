@@ -111,10 +111,10 @@ describe("RudimentAudioEngine", () => {
   }
 
   it("plays a flam as one grace note 28 ms before its main note, not as a separate beat", async () => {
-    const { graceTimes, mainTimes } = await scheduleFor("pas-20", 60, "LISTEN", 1.0); // Flam: (fl)R (fl)L at 16ths
+    const { graceTimes, mainTimes } = await scheduleFor("pas-20", 60, "LISTEN", 2.0); // Flam: (fl)R (fl)L as 8ths
     expect(mainTimes.length).toBeGreaterThanOrEqual(4);
-    // Main notes are evenly spaced 16ths (0.25 s at 60 BPM) — grace strokes take no slot.
-    for (let i = 1; i < mainTimes.length; i++) expect(mainTimes[i] - mainTimes[i - 1]).toBeCloseTo(0.25, 5);
+    // Main notes are evenly spaced 8ths (0.5 s at 60 BPM) — grace strokes take no slot.
+    for (let i = 1; i < mainTimes.length; i++) expect(mainTimes[i] - mainTimes[i - 1]).toBeCloseTo(0.5, 5);
     for (const g of graceTimes) expect(mainTimes.some((m) => Math.abs(m - g - 0.028) < 1e-6)).toBe(true);
   });
 

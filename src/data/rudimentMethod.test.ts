@@ -14,7 +14,7 @@ describe("toNotes", () => {
   });
 
   it("folds a drag's two grace strokes into ONE drag ornament", () => {
-    const notes = toNotes(byName("Single Ratamacue").strokes); // ʳL ʳL R L R L>
+    const notes = toNotes(byName("Single Ratamacue").strokes).filter((n) => !n.rest); // ʳL ʳL R L R L>
     expect(notes.map((n) => n.hand).join("")).toBe("RLRL");
     expect(notes[0].ornament).toBe("drag");
     expect(notes.filter((n) => n.ornament).length).toBe(1);
@@ -71,10 +71,22 @@ describe("buildRudimentMethod", () => {
     expect(titles).toEqual(["As 8th notes", "As triplets", "As sextuplets"]);
   });
 
-  it("keeps an odd sticking looping back to beat 1 (single stroke seven over 16ths = 7 beats)", () => {
-    const rhythm = step(buildRudimentMethod(byName("Single Stroke Seven")), "rhythms")!;
-    const sixteenths = rhythm.exercises.find((e) => e.notesPerBeat === 4)!;
-    expect(sixteenths.slots).toHaveLength(28);
+  it("keeps an uneven sticking looping back to beat 1 (drag paradiddle #2's 10 slots as triplets = 10 beats)", () => {
+    const rhythm = step(buildRudimentMethod(byName("Drag Paradiddle #2")), "rhythms")!;
+    const triplets = rhythm.exercises.find((e) => e.notesPerBeat === 3)!;
+    expect(triplets.slots).toHaveLength(30);
+  });
+
+  it("rests stay silent: the five stroke roll releases on beat 2 then waits", () => {
+    const learn = step(buildRudimentMethod(byName("Five Stroke Roll")), "learn")!.exercises[0];
+    expect(learn.slots.map((s) => (s.hits.length ? (s.accent ? ">" : "x") : "_")).join("")).toBe("xxxx>___");
+  });
+
+  it("every rudiment's basic loop is a whole number of beats", () => {
+    for (const r of PAS_RUDIMENTS) {
+      const learn = step(buildRudimentMethod(r), "learn")!.exercises[0];
+      expect(learn.slots.length % learn.notesPerBeat, r.name).toBe(0);
+    }
   });
 
   it("paradiddle groove: backbeat on 2 and 4, bass drum on 1 and 3, left hand ghosted", () => {

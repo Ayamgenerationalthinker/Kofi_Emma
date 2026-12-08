@@ -20,6 +20,13 @@ export function notesPerBeatFor(subdivision: string): number {
   }
 }
 
+/** Beats per bar, counting a 6/8 bar as two dotted-quarter beats (same as the click). */
+export function beatsPerBarFor(timeSignature: string): number {
+  if (timeSignature === "6/8" || timeSignature === "2/4") return 2;
+  if (timeSignature === "3/4") return 3;
+  return 4;
+}
+
 export type RudimentPlayMode = "LISTEN" | "METRONOME_AND_RUDIMENT" | "PRACTICE";
 
 export interface RudimentAudioStep {
@@ -87,6 +94,8 @@ export class RudimentAudioEngine {
   ): Promise<void> {
     await this.audioEngine.resume();
     this.stop();
+    // Make sure the recorded kit is ready so the first strokes aren't the synth fallback.
+    await Promise.race([this.audioEngine.loadKit(), new Promise((r) => setTimeout(r, 1500))]);
 
     this.rudiment = rudiment;
     this.bpm = clampBpm(bpm);
@@ -95,7 +104,7 @@ export class RudimentAudioEngine {
     this.strokes = toNotes(useAlternateSticking && rudiment.alternateStrokes ? rudiment.alternateStrokes : rudiment.strokes);
 
     this.stepSeconds = stepSecondsFor(this.bpm, rudiment.subdivision);
-    const beatsPerBar = rudiment.timeSignature === "6/8" ? 6 : rudiment.timeSignature === "3/4" ? 3 : 4;
+    const beatsPerBar = beatsPerBarFor(rudiment.timeSignature);
     this.totalCountInBeats = countInBars * beatsPerBar;
     this.isCountInProgress = countInBars > 0;
     this.currentCountInBeat = 0;
@@ -164,7 +173,7 @@ export class RudimentAudioEngine {
   }
 
   private scheduleCountInBeat(time: number): void {
-    const beatsPerBar = this.rudiment?.timeSignature === "6/8" ? 6 : this.rudiment?.timeSignature === "3/4" ? 3 : 4;
+    const beatsPerBar = beatsPerBarFor(this.rudiment?.timeSignature ?? "4/4");
     const beatInBar = (this.currentCountInBeat % beatsPerBar) + 1;
     const isDownbeat = beatInBar === 1;
 
@@ -191,14 +200,14 @@ export class RudimentAudioEngine {
     // click stays on the beat even when the sticking crosses the barline.
     const perBeat = notesPerBeatFor(this.rudiment?.subdivision ?? "16th");
     if (playMetronome && this.noteCounter % perBeat === 0) {
-      const beatsPerBar = this.rudiment?.timeSignature === "6/8" ? 2 : this.rudiment?.timeSignature === "3/4" ? 3 : 4;
+      const beatsPerBar = beatsPerBarFor(this.rudiment?.timeSignature ?? "4/4");
       const beat = Math.floor(this.noteCounter / perBeat);
       this.audioEngine.playClick(time, beat % beatsPerBar === 0 ? "PRIMARY" : "SOFT");
     }
 
 
     // Play Rudiment demonstration sound if enabled
-    if (playDemo) {
+    if (playDemo && !stroke.rest) {
       // Grace notes come from the OTHER hand, just before the main note.
       const graceHand = stroke.hand === "R" ? "L" : "R";
       if (stroke.ornament === "drag") {

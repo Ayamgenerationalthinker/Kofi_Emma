@@ -91,7 +91,7 @@ export class AudioEngine {
   private playSnareSample(time: number, level: number, accent = false): boolean {
     if (accent || level >= 0.88) return this.playSample("snare-accent", time, Math.min(1, level + 0.1));
     if (level < 0.45) return this.playSample("snare-ghost", time, 1.4 * (level / 0.45));
-    return this.playSample("snare", time, 1.5 * level);
+    return this.playSample("snare", time, 1.9 * level);
   }
 
   private initNoiseBuffer(ctx: AudioContext): void {
@@ -380,8 +380,8 @@ export class AudioEngine {
     // tom tuned down (~3 semitones), landing between the two like a real 3-tom setup.
     const played =
       pitch === "low"
-        ? this.playSample("tom-floor", time, gainLevel)
-        : this.playSample("tom-high", time, gainLevel, pitch === "mid" ? 0.84 : 1);
+        ? this.playSample("tom-floor", time, gainLevel * 0.8)
+        : this.playSample("tom-high", time, gainLevel * 0.8, pitch === "mid" ? 0.84 : 1);
     if (played) return;
     if (!this.masterGain) return;
 

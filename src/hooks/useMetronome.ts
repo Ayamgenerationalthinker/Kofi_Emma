@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AudioEngine } from "../audio/AudioEngine";
-import { MetronomeEngine, clampBpm, MIN_BPM, MAX_BPM, type StepDefinition } from "../audio/MetronomeEngine";
+import { MetronomeEngine, clampBpm, MIN_BPM, MAX_BPM, type MetronomeSound, type StepDefinition } from "../audio/MetronomeEngine";
 
 export interface UseMetronomeOptions {
   steps: StepDefinition[];
   subdivision: string;
   initialBpm: number;
   initialVolume?: number;
+  sound?: MetronomeSound;
 }
 
-export function useMetronome({ steps, subdivision, initialBpm, initialVolume = 80 }: UseMetronomeOptions) {
+export function useMetronome({ steps, subdivision, initialBpm, initialVolume = 80, sound = "click" }: UseMetronomeOptions) {
   const tapTimesRef = useRef<number[]>([]);
 
   // Lazy useState initializers (rather than a ref set during render) give a
@@ -43,6 +44,17 @@ export function useMetronome({ steps, subdivision, initialBpm, initialVolume = 8
       metronomeRef.current?.setTempo(bpm, subdivision);
     }
   }, [bpm, subdivision, isRunning]);
+
+  useEffect(() => {
+    metronomeRef.current?.setSound(sound);
+    if (sound !== "click") void audioEngineRef.current?.loadKit();
+  }, [sound]);
+
+  // A new time signature or subdivision while playing takes effect at once
+  // (starting again from beat 1) instead of carrying on with the old bar.
+  useEffect(() => {
+    if (isRunning) metronomeRef.current?.setSteps(steps);
+  }, [steps, isRunning]);
 
   useEffect(() => {
     // Copied to locals: metronomeRef/audioEngineRef are set once (from the
