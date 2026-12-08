@@ -108,6 +108,8 @@ export interface MetronomePreferencesRecord {
   grouping: number[] | null;
   accentOn: boolean;
   volume: number;
+  /** "click" (default), or the recorded kit: "hihat" (kick on 1 + hi-hat) or "rim" (cross-stick). */
+  sound?: "click" | "hihat" | "rim";
 }
 
 /**

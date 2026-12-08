@@ -1,5 +1,7 @@
+import { stepSecondsFor } from "./MetronomeEngine";
 import { describe, it, expect } from "vitest";
 import {
+  engineSubdivisionFor,
   getMeterDefinition,
   getMeasureStructure,
   getBeatDuration,
@@ -68,10 +70,20 @@ describe("getMeasureStructure / getAccentType — beat 1 accent (section 100)", 
     expect(structure[0].accentType).toBe("PRIMARY");
   });
 
-  it("4/4 accents only beat 1 — beats 2-4 are SOFT, never SECONDARY", () => {
+  it("4/4: beat 1 strongest, beats 2-4 medium", () => {
     const meter = getMeterDefinition("4/4");
     const structure = getMeasureStructure(meter, "quarter");
-    expect(structure.map((e) => e.accentType)).toEqual(["PRIMARY", "SOFT", "SOFT", "SOFT"]);
+    expect(structure.map((e) => e.accentType)).toEqual(["PRIMARY", "SECONDARY", "SECONDARY", "SECONDARY"]);
+  });
+
+  it("4/4 in 16ths: beats are audible above the e-&-a subdivisions", () => {
+    const structure = getMeasureStructure(getMeterDefinition("4/4"), "16th");
+    expect(structure.slice(0, 5).map((e) => e.accentType)).toEqual(["PRIMARY", "SOFT", "SOFT", "SOFT", "SECONDARY"]);
+  });
+
+  it("3/4 in 8ths has three beats", () => {
+    const structure = getMeasureStructure(getMeterDefinition("3/4"), "eighth");
+    expect(structure.filter((e) => e.accentType !== "SOFT")).toHaveLength(3);
   });
 
   it("6/8 accents position 0 as PRIMARY and position 3 (second group) as SECONDARY", () => {
@@ -126,9 +138,19 @@ describe("stepsPerBeat / durations", () => {
     expect(getSubdivisionDuration(120, meter, "16th")).toBeCloseTo(0.125);
   });
 
-  it("compound meters use a fixed eighth-note grid regardless of a 'subdivision' argument", () => {
-    const meter = getMeterDefinition("6/8");
-    expect(getSubdivisionDuration(120, meter, "16th")).toBeCloseTo(getBeatDuration(120));
+  it("6/8 and 12/8: BPM counts dotted quarters, so each eighth is a third of a beat", () => {
+    expect(getSubdivisionDuration(60, getMeterDefinition("6/8"), "16th")).toBeCloseTo(1 / 3);
+    expect(getSubdivisionDuration(60, getMeterDefinition("12/8"), "eighth")).toBeCloseTo(1 / 3);
+  });
+
+  it("7/8: BPM counts eighth notes", () => {
+    expect(getSubdivisionDuration(120, getMeterDefinition("7/8"), "eighth")).toBeCloseTo(0.5);
+  });
+
+  it("the engine subdivision matches the meter's BPM unit", () => {
+    expect(stepSecondsFor(60, engineSubdivisionFor("6/8", "eighth"))).toBeCloseTo(1 / 3);
+    expect(stepSecondsFor(120, engineSubdivisionFor("7/8", "eighth"))).toBeCloseTo(0.5);
+    expect(stepSecondsFor(120, engineSubdivisionFor("4/4", "16th"))).toBeCloseTo(0.125);
   });
 });
 
@@ -139,6 +161,11 @@ describe("formatting helpers", () => {
 
   it("formatCountLabel renders 7/8 2+2+3 as '1 2 | 3 4 | 5 6 7'", () => {
     expect(formatCountLabel(getMeterDefinition("7/8", [2, 2, 3]), "eighth")).toBe("1 2 | 3 4 | 5 6 7");
+  });
+
+  it("formatCountLabel counts 4/4 sixteenths as 1 e & a", () => {
+    expect(formatCountLabel(getMeterDefinition("4/4"), "16th")).toBe("1 e & a  2 e & a  3 e & a  4 e & a");
+    expect(formatCountLabel(getMeterDefinition("3/4"), "triplet")).toBe("1 trip let  2 trip let  3 trip let");
   });
 
   it("formatCountLabel renders 6/8 3+3 as '1 2 3 | 4 5 6'", () => {
