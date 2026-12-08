@@ -77,7 +77,7 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "triplet",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R", accent: false }, { hand: "L", accent: false }, { hand: "R", accent: false }, { hand: "L", accent: true },
+      { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "L", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     alternateStrokes: [
       { hand: "L", accent: false }, { hand: "R", accent: false }, { hand: "L", accent: false }, { hand: "R", accent: true },
@@ -101,7 +101,7 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "sextuplet",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "L" }, { hand: "R", accent: true },
+      { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "L" }, { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     alternateStrokes: [
       { hand: "L" }, { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "L", accent: true },
@@ -187,7 +187,7 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R", accent: true },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     alternateStrokes: [
       { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L", accent: true },
@@ -235,7 +235,7 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "sextuplet",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L", accent: true },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     alternateStrokes: [
       { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R", accent: true },
@@ -259,9 +259,8 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R", accent: true },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
+      { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     alternateStrokes: [
       { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" },
@@ -287,9 +286,8 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R", accent: true }, { hand: "L", accent: true },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
+      { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "L", accent: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 70,
     minBpm: 40,
@@ -306,18 +304,18 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     category: "ROLL",
     categoryLabel: "Roll Rudiments",
     sticking: "R R L L R R L L R R L",
-    subdivision: "triplet",
-    timeSignature: "6/8",
+    subdivision: "16th",
+    timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L", accent: true },
+      { hand: "R", rest: true }, { hand: "R", rest: true },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" },
+      { hand: "L", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 70,
     minBpm: 40,
     maxBpm: 130,
-    description: "Five doubles ending on an accented single. Fits naturally into 6/8 and 12/8 compound meters.",
-    evennessTip: "Count the compound pulse (1-la-le 2-la-le) while rolling.",
+    description: "Five doubles ending on an accented single. It starts on the \"&\" of beat 1 so the release lands squarely on beat 4.",
+    evennessTip: "Count the 16ths out loud and feel the roll pulling towards the release on 4.",
     kitApplication: "A powerhouse fill in 6/8 African worship ballads.",
     challengeTarget: "6 clean reps in 6/8 time at 80 BPM.",
   },
@@ -331,10 +329,9 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
       { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R", accent: true },
+      { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 65,
     minBpm: 40,
@@ -354,10 +351,10 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L", accent: true },
+      { hand: "R", rest: true }, { hand: "R", rest: true },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" },
+      { hand: "L", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 60,
     minBpm: 40,
@@ -377,11 +374,9 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
-      { hand: "R", accent: true },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
+      { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" }, { hand: "R" }, { hand: "R" }, { hand: "L" }, { hand: "L" },
+      { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 60,
     minBpm: 40,
@@ -493,7 +488,7 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     category: "FLAM",
     categoryLabel: "Flam Rudiments",
     sticking: "lR rL",
-    subdivision: "16th",
+    subdivision: "8th",
     timeSignature: "4/4",
     strokes: [
       { hand: "L", grace: true }, { hand: "R", accent: true },
@@ -559,10 +554,8 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "L", grace: true }, { hand: "R", accent: false },
-      { hand: "L", accent: true }, // Unorthodox accent on the SECOND note!
-      { hand: "R" }, { hand: "L" },
-      { hand: "L", grace: true }, { hand: "R", accent: false },
+      { hand: "L", grace: true }, { hand: "R" }, { hand: "L", accent: true }, { hand: "R" }, { hand: "L" },
+      { hand: "L", grace: true }, { hand: "R" }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 60,
     minBpm: 40,
@@ -740,7 +733,7 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     category: "DRAG",
     categoryLabel: "Drag Rudiments",
     sticking: "ll R rr L",
-    subdivision: "16th",
+    subdivision: "8th",
     timeSignature: "4/4",
     strokes: [
       { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R", accent: true },
@@ -808,8 +801,8 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "L" }, { hand: "R", accent: true },
-      { hand: "R", grace: true, diddle: true }, { hand: "R", grace: true, diddle: true }, { hand: "L" }, { hand: "R" }, { hand: "L", accent: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "L" }, { hand: "R", accent: true }, { hand: "R", rest: true },
+      { hand: "R", grace: true, diddle: true }, { hand: "R", grace: true, diddle: true }, { hand: "L" }, { hand: "R" }, { hand: "L", accent: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 65,
     minBpm: 40,
@@ -851,9 +844,8 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R", accent: true },
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" },
-      { hand: "L" }, { hand: "R" }, { hand: "R" },
+      { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "R" }
     ],
     defaultBpm: 60,
     minBpm: 40,
@@ -873,10 +865,9 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "16th",
     timeSignature: "4/4",
     strokes: [
-      { hand: "R", accent: true },
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" },
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" },
-      { hand: "L" }, { hand: "R" }, { hand: "R" },
+      { hand: "R", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }, { hand: "R", rest: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "R", rest: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "L" }, { hand: "R" }, { hand: "R" }
     ],
     defaultBpm: 55,
     minBpm: 40,
@@ -896,9 +887,8 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "triplet",
     timeSignature: "4/4",
     strokes: [
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true },
-      { hand: "R" }, { hand: "L" }, { hand: "R" },
-      { hand: "L", accent: true }, // The fourth single carries the accent!
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "L" }, { hand: "R" },
+      { hand: "L", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 65,
     minBpm: 40,
@@ -918,10 +908,9 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "triplet",
     timeSignature: "4/4",
     strokes: [
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" },
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true },
-      { hand: "R" }, { hand: "L" }, { hand: "R" },
-      { hand: "L", accent: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "R", rest: true }, { hand: "R", rest: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "L" }, { hand: "R" },
+      { hand: "L", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 60,
     minBpm: 40,
@@ -942,11 +931,10 @@ export const PAS_RUDIMENTS: RudimentDefinition[] = [
     subdivision: "triplet",
     timeSignature: "4/4",
     strokes: [
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" },
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" },
-      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true },
-      { hand: "R" }, { hand: "L" }, { hand: "R" },
-      { hand: "L", accent: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "R", rest: true }, { hand: "R", rest: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "R", rest: true }, { hand: "R", rest: true },
+      { hand: "L", grace: true, diddle: true }, { hand: "L", grace: true, diddle: true }, { hand: "R" }, { hand: "L" }, { hand: "R" },
+      { hand: "L", accent: true }, { hand: "R", rest: true }, { hand: "R", rest: true }
     ],
     defaultBpm: 55,
     minBpm: 40,

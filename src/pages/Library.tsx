@@ -1,84 +1,7 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 
-interface Article {
-  id: string;
-  category: "Musicality" | "Live Church" | "Ghanaian Heritage" | "Beginners" | "Technique";
-  title: string;
-  readTime: string;
-  summary: string;
-  content: string[];
-}
-
-const ARTICLES: Article[] = [
-  {
-    id: "art-1",
-    category: "Musicality",
-    title: "Less is More: Why Mature Drummers Leave Space",
-    readTime: "4 min read",
-    summary: "The distinction between beginner shedding and professional musicianship is knowing when NOT to play a fill.",
-    content: [
-      "When drummers first develop speed and chops, there is an overwhelming temptation to fill every measure. Every two bars gets a snare roll; every four bars gets a 32nd-note tom cascade.",
-      "In a church service or professional recording, overplaying destroys the song. The drummer's primary responsibility is not to showcase dexterity—it is to establish time, support the vocal lyrics, and anchor the band's low end.",
-      "The Golden Rule of Church Drumming: Bad: constant fills. Better: fill at phrase endings. Best: a fill that directly serves the next vocal melody.",
-      "Leaving space gives the bass guitar room to breathe, allows keyboard pads to create an emotional atmosphere, and lets the congregation understand every word the worship leader is singing.",
-    ],
-  },
-  {
-    id: "art-2",
-    category: "Live Church",
-    title: "Listening to the Rhythm Section: Bass, Keys & MD",
-    readTime: "5 min read",
-    summary: "How to lock your kick drum with the bass player and respond instantly to Music Director cues.",
-    content: [
-      "A great drummer does not play in isolation. In African gospel and church music, the rhythm section functions as a single living organism.",
-      "1. Locking with the Bass Player: Your right foot (kick drum) and the bass guitar should sound like one unified instrument. Watch their fingers or neck—anticipate their root notes and syncopated pushes.",
-      "2. Supporting Keyboard Chords: Keys provide harmony and rhythm. When keys play staccato praise riffs, your snare backbeat must line up with pinpoint precision. When keys hold lush worship pads, feather your kick and lay back.",
-      "3. Watching the MD (Music Director): The MD directs section changes using hand signals or talkback mics. Keep your head up. Never stare solely at your snare head.",
-    ],
-  },
-  {
-    id: "art-3",
-    category: "Live Church",
-    title: "How to Recover from Mistakes in Real Time",
-    readTime: "3 min read",
-    summary: "Dropped a stick? Missed a fill? How professional drummers recover without stopping the church groove.",
-    content: [
-      "Every drummer drops a stick or misses a turnaround fill eventually. The difference between an amateur and a professional is what happens in the next 2 seconds.",
-      "1. NEVER stop the groove: If you lose your right stick, keep the kick on 1 & 3 and left hand on 2 & 4. The congregation will not even realize a stick fell.",
-      "2. Never make a face: If you grimace, wince, or apologize on stage, you draw the audience's attention directly to the mistake. Keep your expression confident and serene.",
-      "3. Land cleanly on Beat 1: Whatever happened in bar 4, let it go. Land on beat 1 with a solid kick and crash, and lock right back into the pocket.",
-    ],
-  },
-  {
-    id: "art-4",
-    category: "Ghanaian Heritage",
-    title: "The Ghanaian Gospel Drumming Tradition & Kofi Emma Inspiration",
-    readTime: "5 min read",
-    summary: "The rhythmic heritage of Ghanaian church music: Highlife swing, 6/8 compound worship, and modern gospel pocket.",
-    content: [
-      "Ghanaian drumming heritage is rooted in rich polyrhythmic traditions—from traditional Gankogui bell timelines and Kpanlogo grooves to the evolution of Highlife and contemporary African church praise.",
-      "Drummers such as Kofi Emma (Abele) are widely admired in Ghanaian church music for linear phrasing, deep pocket, and dynamic control in live services. Study how great church drummers serve the song, not just their chops.",
-      "This application is built to honor that authentic musical tradition: teaching foundational timekeeping, African compound meters (6/8 and 12/8), syncopated highlife pocket, and disciplined church musicianship.",
-      "Authenticity Note: Exercises in this coach are inspired by the Ghanaian gospel drumming tradition. Always listen to verified live recordings and study with church mentors to deepen your craft.",
-    ],
-  },
-  {
-    id: "art-5",
-    category: "Beginners",
-    title: "Essential Drumming Terms: The Complete Glossary",
-    readTime: "4 min read",
-    summary: "Clear, simple explanations of BPM, backbeat, ghost notes, subdivisions, and time signatures.",
-    content: [
-      "• BPM (Beats Per Minute): The speed or tempo of the music. 60 BPM = 1 beat per second. 120 BPM = 2 beats per second.",
-      "• Backbeat: Snare drum hits on beats 2 and 4 in 4/4 time. This provides the punchy pulse people clap along with.",
-      "• Ghost Notes: Extremely quiet snare strokes (1-2 inches stick height) played between the loud backbeats to add bounce and texture.",
-      "• Subdivision: Dividing the main beat into smaller equal units (e.g., Quarter notes = 1 note per beat, 8th notes = 2 notes per beat, 16th notes = 4 notes per beat, Triplets = 3 notes per beat).",
-      "• Time Signature: The top number indicates beats per measure; bottom indicates note value (e.g. 4/4 = 4 quarter notes per bar; 6/8 = 6 eighth notes per bar grouped into 2 main pulses).",
-      "• Choke: Hitting a cymbal and instantly grabbing it with your hand to stop all sound abruptly.",
-    ],
-  },
-];
+import { ARTICLES, LIBRARY_CATEGORIES, type Article } from "../data/libraryArticles";
 
 export function Library() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
@@ -100,7 +23,7 @@ export function Library() {
         <div className="space-y-6">
           {/* Category Filter Chips */}
           <div className="flex flex-wrap gap-2">
-            {["ALL", "Musicality", "Live Church", "Ghanaian Heritage", "Beginners"].map((cat) => (
+            {["ALL", ...LIBRARY_CATEGORIES].map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -114,7 +37,7 @@ export function Library() {
                     : "border border-charcoal-700 bg-charcoal-800/60 text-parchment/60 hover:text-parchment"
                 }`}
               >
-                {cat}
+                {cat === "ALL" ? "All" : cat}
               </button>
             ))}
           </div>
@@ -162,10 +85,14 @@ export function Library() {
             /* Articles Grid */
             <div className="grid gap-4 sm:grid-cols-2">
               {filteredArticles.map((article) => (
-                <div
+                <button
+                  type="button"
                   key={article.id}
-                  onClick={() => setActiveArticle(article)}
-                  className="group cursor-pointer panel p-6 transition-all hover:border-gold-500/40 hover:bg-charcoal-900 shadow-md"
+                  onClick={() => {
+                    setActiveArticle(article);
+                    window.scrollTo({ top: 0 });
+                  }}
+                  className="group panel w-full p-6 text-left shadow-md transition-all hover:border-gold-500/40 hover:bg-charcoal-900"
                 >
                   <div className="flex items-center justify-between text-xs text-gold-400">
                     <span className="font-semibold">{article.category}</span>
@@ -181,7 +108,7 @@ export function Library() {
                     <span>Read</span>
                     <ChevronRight className="h-4 w-4" />
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           )}

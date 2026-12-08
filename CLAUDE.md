@@ -121,6 +121,10 @@ drums it names, on real drum sounds, not clicks.
   (github.com/sfzinstruments/virtuosity_drums), **CC0 public domain**; credited in Settings → Drum
   sounds. `src/audio/drumSamples.ts` loads them; `AudioEngine` plays a sample when loaded and falls
   back to the old synthesis if not. The metronome click stays synthetic on purpose.
+  The kick is the hardest hit (`snoff_vl4`) with light high-passed saturation and a short beater
+  click added in `mix` — the raw kick had almost nothing above 150 Hz and vanished on phone speakers
+  (measured −19 dB vs the snare there; now about −6 dB). Toms are `vl14`. Tom and snare-tap gains in
+  `AudioEngine` were set from measured loudness so kick, backbeat and toms sit together.
 - **What each lesson plays** — `src/data/lessonScores.ts` → `buildLessonPlayback(exercise)`:
   1. `LESSON_SCORES` — hand-written multi-instrument scores (one string per instrument, `x X g o f F
      d D`) for the groove / fill / style lessons (levels 6–10). Grooves are several limbs at once,
@@ -147,6 +151,23 @@ played as two 32nds by both players) — not a drag from the other hand; Flam Dr
 Handbook's rudiment list now takes its sticking from `src/data/rudiments.ts` (single source of
 truth, enforced by a test). The daily session (`practicePlannerService`) is now Warm-up → Today's
 lesson → Review → Tempo ladder, and Home shows that same plan instead of a separate hard-coded one.
+
+## Metronome, rudiment rhythm and Library (2026-12-08, later)
+
+- **Metronome BPM units** (`src/audio/meter.ts`): 4/4 and 3/4 count quarter notes; 6/8 and 12/8 count
+  dotted quarters (one per group of three eighths, same as the 6/8 lessons); 7/8 counts eighth notes.
+  `engineSubdivisionFor()` turns that into the engine's step length — always use it. Beat 1 = PRIMARY,
+  other beats = SECONDARY, subdivisions = SOFT (beats must stay audible in 16ths). Switching meter
+  keeps the eighth-note pulse speed. Sounds: Click, Kick + hi-hat, or Rim click — the last two use
+  the same recorded kit (`MetronomeSound`, saved in metronome preferences). Changing meter while
+  running swaps the bar via `MetronomeEngine.setSteps()`.
+- **Rudiments have real rhythms**: strokes may include `{ rest: true }`, which `toNotes()` keeps as a
+  silent note so rolls release on a beat and wait (five stroke `RRLL R> _ _ _`, ratamacues end with
+  an accented quarter, Lesson 25 is 16-16-8, drag paradiddle #1 is quarter + 16ths, flam and drag
+  are 8ths). The method skips rests via `restAware()`; a test checks every rudiment's loop is a
+  whole number of beats.
+- **Library** articles live in `src/data/libraryArticles.ts` (16 articles, categories in
+  `LIBRARY_CATEGORIES`). Keep every fact checkable.
 
 ## Rudiment method (2026-12-05)
 

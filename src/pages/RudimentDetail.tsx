@@ -260,6 +260,18 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {activeStrokes.map((stroke, idx) => {
               const isActive = activeStrokeIndex === idx;
+              if (stroke.rest) {
+                return (
+                  <div
+                    key={idx}
+                    className="flex h-16 w-8 flex-col items-center justify-center text-parchment/35 sm:h-20 sm:w-10"
+                    title="Rest — keep counting"
+                  >
+                    <span className="font-display text-xl">–</span>
+                    <span className="text-[9px] text-parchment/40">rest</span>
+                  </div>
+                );
+              }
               const isAccent = stroke.accent;
               const isGrace = stroke.grace;
               const isDiddle = stroke.diddle;
