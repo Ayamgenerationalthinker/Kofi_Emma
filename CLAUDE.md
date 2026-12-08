@@ -60,8 +60,7 @@ Full setup instructions: `docs/SUPABASE_SETUP.md`. Schema: `supabase/schema.sql`
 ## Visual identity & assets
 
 The product identity is **Abele Drums Coach**, standalone — "Abele" is a nickname tied to the real
-drummer Kofi Emma, but the app is not named after him (see the video-provenance section below for
-where Kofi Emma content legitimately still belongs).
+drummer Kofi Emma, but the app is not named after him.
 
 - **Palette** — the exact named colors from the 2026-09-11 visual-direction spec live in
   `tailwind.config.js` under the existing `charcoal`/`gold`/`parchment` scale (kept as-is rather
@@ -111,34 +110,43 @@ where Kofi Emma content legitimately still belongs).
   it's available for a future header/splash/marketing surface, not forced in everywhere per the
   spec's "do not blindly use both everywhere" instruction.
 
-## Data provenance — Kofi Emma video library
+## Drum sounds and lesson scores (2026-12-08)
 
-`src/data/kofiEmmaVideos.ts` contains the Shed Session video library. Its content has two
-distinct provenance batches; read the file's own header comment before adding more videos.
+The user asked that "if it says a kick is playing, it sounds like a kick" — every lesson must play the
+drums it names, on real drum sounds, not clicks.
 
-- **`Cd25CPj4Ii4`** — supplied directly in this project's original build spec, title given
-  verbatim in that spec text.
-- **The 11 IDs below** — supplied by the user on 2026-09-11 as `youtu.be` URLs (one URL,
-  `KjCoXS_jSEc`, was supplied twice in the user's list and was added only once). Their YouTube
-  ids were extracted directly from the user-supplied URLs — not invented or guessed. Their
-  titles were retrieved by fetching each video's live YouTube page during that session (a real
-  network fetch via WebFetch, not a guess), and every one of the 11 titles independently
-  contains "Kofi Emma" or "KofiEmmaDrummer" in its own text, corroborating the user's claim that
-  these are from the same channel. YouTube's fetched page did not expose a separately-labeled
-  channel/uploader field, so this is **not** a claim of official API-level channel verification
-  — see each entry's `titleSource: "fetched"` field for that honesty trail.
+- **Samples** — `public/sounds/*.mp3` (13 files, ~190 KB, precached): kick, snare (accent / normal /
+  ghost layers), cross-stick, high and floor tom, closed / open / pedal hi-hat, ride, ride bell,
+  crash. Mixed (close mics + overheads + room) from **Virtuosity Drums** by Versilian Studios
+  (github.com/sfzinstruments/virtuosity_drums), **CC0 public domain**; credited in Settings → Drum
+  sounds. `src/audio/drumSamples.ts` loads them; `AudioEngine` plays a sample when loaded and falls
+  back to the old synthesis if not. The metronome click stays synthetic on purpose.
+- **What each lesson plays** — `src/data/lessonScores.ts` → `buildLessonPlayback(exercise)`:
+  1. `LESSON_SCORES` — hand-written multi-instrument scores (one string per instrument, `x X g o f F
+     d D`) for the groove / fill / style lessons (levels 6–10). Grooves are several limbs at once,
+     which the curriculum's one-line `stickingPattern` can't express.
+  2. Lessons named after a rudiment ("(PAS #21)") play that rudiment from `src/data/rudiments.ts`
+     via the rudiment method's "Learn it" exercise — so flams and drags really have grace notes.
+  3. Everything else plays its `stickingPattern`, each token on the drum its own `orchestration`
+     text names (`voiceFromDescription`: "Bass Drum Left Foot" → kick, "Ride Bell" → bell, …).
+  Tests in `lessonScores.test.ts` check every lesson produces hits, every score fills whole bars, and
+  `K` is always the bass drum. If you add or change a groove lesson, add/adjust its score too.
+- **UI** — `components/DrumScore.tsx` is used by both the lesson page and Practice sessions: one row
+  per instrument (cymbals top, kick bottom), counts on top, sticking row, tap a row to mute it,
+  Drums / Click toggles for play-along. `KitPatternPlayer` does the scheduling.
+- **Videos removed (2026-12-08)** — the Kofi Emma video study, the Library "video masterclasses" tab
+  and the Drumeo link were removed at the user's request (`/videos` redirects to `/learn`). The
+  `videoStudy` storage field and `video_progress` Supabase table are left in place so existing
+  synced data isn't broken; nothing in the UI reads them. Don't re-add video features unless asked.
 
-  ```
-  Rt_wN-mKM_0   _spxwVq1AJ0   oC1GF0NH0mo   sE7YY710hHg   DnyHzTzXLX8
-  RmT5TXTnuEA   EFCX6hNj7UQ   peiA9nYmCYg   TwGpS2dc3Is   JRF-CasFL8Y
-  KjCoXS_jSEc
-  ```
+## Content accuracy pass (2026-12-08)
 
-Total library size as of this update: **12 unique videos**. To add more, append a new
-`KofiEmmaVideo` object to `KOFI_EMMA_VIDEOS` in that file — no other UI changes are required
-(`VideoCard`/`VideoEmbed`/the Shed page all read from that array), and add the new id(s) to the
-`titleSource` / provenance discipline above so future readers can tell fetched-but-unconfirmed
-titles apart from spec-provided ones.
+Checked against PAS sources: Single Drag Tap and Double Drag Tap accent the final *tap* (not the
+drag); Single Dragadiddle is `RR L R R` with a bounced same-hand double (new `bounce` stroke flag,
+played as two 32nds by both players) — not a drag from the other hand; Flam Drag is `lR L L R`. The
+Handbook's rudiment list now takes its sticking from `src/data/rudiments.ts` (single source of
+truth, enforced by a test). The daily session (`practicePlannerService`) is now Warm-up → Today's
+lesson → Review → Tempo ladder, and Home shows that same plan instead of a separate hard-coded one.
 
 ## Rudiment method (2026-12-05)
 
@@ -161,7 +169,7 @@ only for now (not in the Supabase mirror).
 
 The user asked for only what a professional teacher would use to take them from beginner to pro.
 Kept: Lessons (11-stage path), daily Practice, Rudiments + method, Timing Coach, Progress,
-Metronome, Study (Library articles + Kofi Emma video study at `/videos`), Settings (Calendar and
+Metronome, Study (Library articles), Settings (Calendar and
 Achievements reachable from there). **Removed** (old URLs redirect): Shed Labs, Tempo Builder, Fill
 Trainer, Transition Trainer, Live Church Simulator, Call & Response, Double Bass School (covered by
 curriculum stage 10) and Shed Tracks / stem mixer (placeholders only). Don't re-add standalone
@@ -216,7 +224,7 @@ accidentally:**
   Any future AI-assisted generation must follow the spec's validation discipline (structured
   concept → prerequisite → exercise chain, reject anything unverified) rather than freeform output.
 - **Performance/accessibility audit passes** (spec sections 36-39) — not done this pass beyond what
-  already existed (lazy YouTube embeds already implemented for the Shed video library).
+  already existed .
 
 If asked to continue this platform-upgrade work, start with whichever of the above the user names
 next rather than assuming priority order from the original spec.

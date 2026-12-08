@@ -1,7 +1,7 @@
 import { PHOTO_CREDITS, pexelsUrl } from "../data/photos";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Download, Upload, Trash2, BellRing, ExternalLink, Cloud, CloudOff, Timer, CalendarDays, Award } from "lucide-react";
+import { Download, Upload, Trash2, BellRing, Cloud, CloudOff, Timer, CalendarDays, Award } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
@@ -13,7 +13,6 @@ import { isNotificationSupported, requestNotificationPermission } from "../lib/n
 import { AppError } from "../lib/errors";
 import { ConfirmSheet } from "../components/ui/ConfirmSheet";
 import { AccountSheet } from "../components/account/AccountSheet";
-import { KOFI_EMMA_CHANNEL_URL } from "../data/kofiEmmaVideos";
 import type { User } from "../lib/types";
 
 // Profile, practice defaults, notifications, theme, account, and data
@@ -242,6 +241,21 @@ export function Settings() {
 
       {saveMessage && <p className="text-sm text-parchment/60">{saveMessage}</p>}
 
+      <SettingsSection title="Drum sounds">
+        <p className="text-sm text-parchment/60">
+          Every drum you hear is a recording of a real acoustic kit:{" "}
+          <a
+            href="https://github.com/sfzinstruments/virtuosity_drums"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-parchment/80 underline-offset-2 hover:underline"
+          >
+            Virtuosity Drums
+          </a>{" "}
+          by Versilian Studios, released into the public domain (CC0).
+        </p>
+      </SettingsSection>
+
       <SettingsSection title="Photo credits">
         <p className="mb-3 text-sm text-parchment/60">Drum photography from Pexels, used under the Pexels License.</p>
         <ul className="space-y-1.5 text-sm">
@@ -297,17 +311,8 @@ export function Settings() {
           performances. Built as a personal Ghanaian gospel drum practice system.
         </p>
         <p className="text-xs text-parchment/50">
-          Videos are embedded from YouTube and remain the property of their respective creators. This app is not
-          officially affiliated with Kofi Emma unless such affiliation is separately established.
+          Not affiliated with or endorsed by Kofi Emma or any drum maker.
         </p>
-        <a
-          href={KOFI_EMMA_CHANNEL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-400 hover:underline"
-        >
-          View Kofi Emma Channel <ExternalLink className="h-3.5 w-3.5" />
-        </a>
       </SettingsSection>
 
       <ConfirmSheet

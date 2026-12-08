@@ -59,6 +59,5 @@ describe("Progress page", () => {
     expect(screen.getAllByText(/Keep practicing to build this skill/i).length).toBeGreaterThan(0);
 
     expect(screen.getByText(/Achievements unlocked/i)).toBeInTheDocument();
-    expect(screen.getByText(/Shed videos studied/i)).toBeInTheDocument();
   });
 });

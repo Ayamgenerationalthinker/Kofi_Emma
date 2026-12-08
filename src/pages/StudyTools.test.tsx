@@ -3,7 +3,6 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { Library } from "./Library";
 import { TimingCoach } from "./TimingCoach";
-import { VideoStudy } from "./VideoStudy";
 import { AppProvider } from "../context/AppContext";
 
 describe("Study and feedback tools", () => {
@@ -36,15 +35,4 @@ describe("Study and feedback tools", () => {
     expect(screen.getByText(/doesn't tell kick, snare and hi-hat apart/i)).toBeInTheDocument();
   });
 
-  it("renders the Kofi Emma video study with progress", () => {
-    render(
-      <MemoryRouter>
-        <AppProvider>
-          <VideoStudy />
-        </AppProvider>
-      </MemoryRouter>
-    );
-    expect(screen.getByRole("heading", { name: "Video study" })).toBeInTheDocument();
-    expect(screen.getByText(/0 of 12 studied/)).toBeInTheDocument();
-  });
 });

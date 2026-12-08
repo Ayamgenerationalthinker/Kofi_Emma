@@ -5,7 +5,6 @@ import {
   Play,
   Square,
   CheckCircle2,
-  ExternalLink,
 } from "lucide-react";
 import { getRudimentById } from "../data/rudiments";
 import { RudimentAudioEngine, type RudimentPlayMode } from "../audio/RudimentAudioEngine";
@@ -283,10 +282,10 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                     "font-display font-black",
                     isGrace ? "text-sm sm:text-base" : "text-xl sm:text-2xl",
                   ].join(" ")}>
-                    {stroke.hand}
+                    {stroke.bounce ? stroke.hand + stroke.hand : stroke.hand}
                   </span>
                   <span className="text-[9px] uppercase tracking-wider text-parchment/40">
-                    {isGrace ? "grace" : isDiddle ? "diddle" : isAccent ? "accent" : "tap"}
+                    {isGrace ? "grace" : stroke.bounce ? "double" : isDiddle ? "diddle" : isAccent ? "accent" : "tap"}
                   </span>
                 </div>
               );
@@ -452,26 +451,6 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
         </button>
       </section>
 
-      {/* Verified External Video Resource */}
-      <div className="panel p-5">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div>
-            <span className="text-xs font-bold uppercase text-parchment/40">Verified External Resource</span>
-            <h4 className="text-sm font-bold text-parchment">Drumeo 40 Rudiments Video Guide & Demonstration</h4>
-            <p className="mt-0.5 text-xs text-parchment/60">
-              Source: Drumeo &middot; External video hosted by YouTube (Internet connection required).
-            </p>
-          </div>
-          <a
-            href="https://www.youtube.com/watch?v=wX-y8a6VjFw"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 panel-raised px-4 py-2 text-xs font-bold text-gold-400 hover:border-gold-500/50 hover:bg-charcoal-700 shrink-0"
-          >
-            WATCH ON YOUTUBE <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </div>
     </div>
   );
 }
