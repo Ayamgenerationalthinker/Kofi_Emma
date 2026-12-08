@@ -23,7 +23,6 @@ import type { Settings as SettingsDto } from "./lib/types";
 // Code-split heavy interactive subpages to keep initial bundle load instantaneous
 const CalendarPage = lazy(() => import("./pages/CalendarPage").then((m) => ({ default: m.CalendarPage })));
 const Achievements = lazy(() => import("./pages/Achievements").then((m) => ({ default: m.Achievements })));
-const VideoStudy = lazy(() => import("./pages/VideoStudy").then((m) => ({ default: m.VideoStudy })));
 const Library = lazy(() => import("./pages/Library").then((m) => ({ default: m.Library })));
 const TimingCoach = lazy(() => import("./pages/TimingCoach").then((m) => ({ default: m.TimingCoach })));
 
@@ -140,14 +139,7 @@ export default function App() {
             <Route key={path} path={path} element={<Navigate to="/learn" replace />} />
           ))}
           <Route path="/tempo-builder" element={<Navigate to="/rudiments" replace />} />
-          <Route
-            path="/videos"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <VideoStudy />
-              </Suspense>
-            }
-          />
+          <Route path="/videos" element={<Navigate to="/learn" replace />} />
           <Route path="/onboarding" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>

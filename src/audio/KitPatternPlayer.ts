@@ -5,7 +5,7 @@
 // metronome, so timing stays tight regardless of UI work.
 
 import { AudioEngine } from "./AudioEngine";
-import type { KitHit, PlaySlot } from "../data/rudimentMethod";
+import type { KitHit, KitVoice, PlaySlot } from "../data/rudimentMethod";
 
 const LOOKAHEAD_MS = 25;
 const SCHEDULE_AHEAD_SEC = 0.12;
@@ -38,6 +38,7 @@ export class KitPatternPlayer {
   private countInLeft = 0;
   private queue: { time: number; slot: number }[] = [];
   private listeners = new Set<KitStepListener>();
+  private muted = new Set<KitVoice>();
   private _playing = false;
 
   constructor(audio?: AudioEngine) {
@@ -58,6 +59,9 @@ export class KitPatternPlayer {
     this.stop();
     if (slots.length === 0) return;
     await this.audio.resume();
+    // Wait for the recorded kit (fast; cached after the first load) so the
+    // very first hits aren't the synthesized fallback.
+    await Promise.race([this.audio.loadKit(), new Promise((r) => setTimeout(r, 1500))]);
     this.slots = slots;
     this.opts = { beatsPerBar: 4, click: true, demo: true, countInBeats: 4, ...options };
     this.slotCounter = 0;
@@ -79,6 +83,11 @@ export class KitPatternPlayer {
 
   setDemo(on: boolean): void {
     this.opts.demo = on;
+  }
+
+  /** Silences instruments (e.g. to build a groove one layer at a time). */
+  setMuted(voices: Iterable<KitVoice>): void {
+    this.muted = new Set(voices);
   }
 
   stop(): void {
@@ -123,7 +132,7 @@ export class KitPatternPlayer {
 
   private playSlot(slot: PlaySlot, time: number): void {
     const graceHand = slot.limb === "R" ? "L" : "R";
-    const ornamentOn = slot.hits.find((h) => h.voice !== "kick" && h.voice !== "hihat" && h.voice !== "ride" && h.voice !== "crash");
+    const ornamentOn = slot.hits.find((h) => (h.voice === "snare" || h.voice.startsWith("tom")) && !this.muted.has(h.voice));
     if (slot.ornament && ornamentOn) {
       if (slot.ornament === "flam") {
         this.audio.playGraceNote(Math.max(0, time - FLAM_GRACE_SEC), graceHand);
@@ -132,7 +141,11 @@ export class KitPatternPlayer {
         this.audio.playGraceNote(Math.max(0, time - DRAG_GRACE_SEC), graceHand);
       }
     }
-    for (const hit of slot.hits) this.playHit(hit, time);
+    for (const hit of slot.hits) if (!this.muted.has(hit.voice)) this.playHit(hit, time);
+    if (slot.bounce) {
+      const half = 60 / this.opts.bpm / this.opts.notesPerBeat / 2;
+      for (const hit of slot.hits) if (!this.muted.has(hit.voice)) this.playHit({ ...hit, level: hit.level * 0.7 }, time + half);
+    }
   }
 
   private playHit({ voice, level }: KitHit, time: number): void {
@@ -140,11 +153,23 @@ export class KitPatternPlayer {
       case "snare":
         this.audio.playSnare(time, 0.15 + 0.8 * level, level >= 0.9);
         break;
+      case "crossStick":
+        this.audio.playRim(time, 0.45 + 0.5 * level);
+        break;
       case "hihat":
         this.audio.playClosedHiHat(time, 0.2 + 0.45 * level);
         break;
+      case "hihatOpen":
+        this.audio.playOpenHiHat(time, 0.3 + 0.45 * level);
+        break;
+      case "hihatPedal":
+        this.audio.playHiHatPedal(time, 0.4 + 0.4 * level);
+        break;
       case "ride":
         this.audio.playRide(time, 0.25 + 0.4 * level);
+        break;
+      case "rideBell":
+        this.audio.playRideBell(time, 0.3 + 0.45 * level);
         break;
       case "kick":
         this.audio.playKick(time, 0.5 + 0.45 * level);

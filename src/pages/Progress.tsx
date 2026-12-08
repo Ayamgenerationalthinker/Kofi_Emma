@@ -10,8 +10,6 @@ import { getProgressSummary, getBpmHistory, getAccuracyHistory, getRecentSession
 import { getSkillProgress, getWeakestSkill } from "../services/skillService";
 import { getUnlockedAchievements } from "../services/achievementService";
 import { ACHIEVEMENTS } from "../data/achievements";
-import { getAllVideoStudy } from "../services/videoStudyService";
-import { KOFI_EMMA_VIDEOS } from "../data/kofiEmmaVideos";
 import { EmptyState } from "../components/StatusStates";
 import { getDb } from "../lib/localDb";
 
@@ -43,8 +41,6 @@ export function Progress() {
   const skills = getSkillProgress();
   const weakestSkill = getWeakestSkill(skills);
   const unlockedAchievements = getUnlockedAchievements();
-  const videoStudy = getAllVideoStudy();
-  const videosWatched = Object.values(videoStudy).filter((v) => v.watched).length;
   const recentSessions = getRecentSessions(10);
 
   // Group practice history by Today, Yesterday, Earlier
@@ -86,7 +82,7 @@ export function Progress() {
         />
         <SummaryCard
           icon={<CheckCircle2 className="h-5 w-5 text-success" />}
-          label="Grooves Mastered"
+          label="Lessons mastered"
           value={`${summary.masteredExercises} / ${summary.totalExercises}`}
         />
       </div>
@@ -222,12 +218,6 @@ export function Progress() {
             <span className="text-xs text-parchment/50">Achievements unlocked</span>
             <p className="mt-1 font-display text-2xl font-bold text-parchment">
               {unlockedAchievements.length} / {ACHIEVEMENTS.length}
-            </p>
-          </div>
-          <div className="panel-raised p-4">
-            <span className="text-xs text-parchment/50">Shed videos studied</span>
-            <p className="mt-1 font-display text-2xl font-bold text-parchment">
-              {videosWatched} / {KOFI_EMMA_VIDEOS.length}
             </p>
           </div>
         </div>

@@ -13,7 +13,6 @@ function getBreadcrumb(pathname: string): { section?: string; current: string } 
   if (pathname === "/rudiments") return { section: "Learn", current: "40 PAS Rudiments" };
   if (pathname === "/practice") return { current: "Daily Practice Shed" };
   if (pathname === "/timing-coach") return { current: "Timing Coach" };
-  if (pathname === "/videos") return { section: "Learn", current: "Video Study" };
   if (pathname === "/library") return { section: "Learn", current: "Knowledge Base" };
   if (pathname === "/metronome") return { section: "Tools", current: "Web Audio Metronome" };
   if (pathname === "/calendar") return { section: "Tools", current: "Calendar & Reminders" };

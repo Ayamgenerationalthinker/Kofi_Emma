@@ -60,16 +60,13 @@ export function Dashboard() {
   const streak = progress.streak.currentStreak;
   const mastered = progress.masteredExercises;
 
-  const routine = [
-    { title: "Warm up", detail: "Relaxed rebound & fulcrum", meta: "5 min · 60 BPM", current: false },
-    {
-      title: "Core lesson",
-      detail: activeExercise?.name ?? "Hand technique",
-      meta: `10 min · target ${activeExercise?.targetBpm ?? 80} BPM`,
-      current: true,
-    },
-    { title: "Musical application", detail: "Take it to the kit as a groove", meta: "10 min · full kit", current: false },
-  ];
+  // The real plan for today (same as the Practice tab), not a separate summary.
+  const routine = (lesson?.lessonParts ?? []).map((part) => ({
+    title: part.title,
+    detail: part.exerciseName,
+    meta: `${part.duration} min · ${part.targetBpm} BPM`,
+    current: part.part === 2,
+  }));
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-8">
@@ -146,12 +143,12 @@ export function Dashboard() {
             <h2 id="routine-title" className="text-xl font-bold text-parchment">
               Today's routine
             </h2>
-            <span className="text-sm text-parchment/50">25 min</span>
+            {lesson && <span className="text-sm text-parchment/50">{lesson.totalMinutes} min</span>}
           </div>
           <ol className="relative mt-5 space-y-5">
             <span className="absolute bottom-3 left-[11px] top-3 w-px bg-gradient-to-b from-gold-500/50 via-gold-500/20 to-transparent" aria-hidden="true" />
             {routine.map((step, i) => (
-              <li key={step.title} className="relative flex gap-4">
+              <li key={i} className="relative flex gap-4">
                 <span
                   className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                     step.current

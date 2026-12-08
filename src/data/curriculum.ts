@@ -6,7 +6,7 @@
 // - Dr. John Wooton (Rudimental Remedies)
 // - Vic Firth (40 Essential Rudiments)
 // - Drumeo (Rudiments & Rudiment Applications)
-// - Kofi Emma Coach (Original Ghanaian Gospel & African Church Drumming Pedagogy)
+// - Abele Drums Coach originals (Ghanaian gospel & African church drumming exercises)
 //
 // Bundled at build time, read-only at runtime. Per-user state lives in LocalStorage.
 
@@ -188,7 +188,7 @@ const stage0: ExerciseDef[] = [
     phaseNumber: 0,
     name: "Matched Grip & Fulcrum Mechanics",
     slug: "stage0-matched-grip",
-    description: "Establish the matched grip fulcrum at the 1/3 balance point between the thumb and index finger, curling remaining fingers loosely in an 'A' shape.",
+    description: "Establish the matched grip fulcrum at the 1/3 balance point between the thumb and index finger, with the other fingers wrapped loosely around the stick. The two sticks form an 'A' shape over the snare.",
     purpose: "Allow the drumstick to pivot freely and produce clean natural rebound without muscular tension.",
     category: "TECHNIQUE",
     timeSignature: "4/4",
@@ -230,7 +230,7 @@ const stage0: ExerciseDef[] = [
     stickingPattern: "K R H RD",
     orchestration: [
       { limb: "K", voice: "Bass Drum (Bottom space)" },
-      { limb: "R", voice: "Snare (Middle space)" },
+      { limb: "R", voice: "Snare (third space)" },
       { limb: "H", voice: "Hi-Hat (Top cross)" },
       { limb: "RD", voice: "Ride (Top line cross)" },
     ],
@@ -296,7 +296,7 @@ const stage0: ExerciseDef[] = [
     phaseNumber: 0,
     name: "Note Values & Rest Recognition",
     slug: "stage0-note-values-rests",
-    description: "Compare note durations: Whole note (semibreve), Half note (minum), Quarter note (crotchet), and 8th note (quaver) with their corresponding rests.",
+    description: "Compare note durations: Whole note (semibreve), Half note (minim), Quarter note (crotchet), and 8th note (quaver) with their corresponding rests.",
     purpose: "Recognize that musical silence (rests) requires active counting and precise spatial awareness.",
     category: "READING",
     timeSignature: "4/4",
@@ -365,7 +365,7 @@ const stage1: ExerciseDef[] = [
     skills: ["Full Stroke", "Down Stroke", "Tap Stroke", "Up Stroke"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -439,7 +439,7 @@ const stage1: ExerciseDef[] = [
   {
     id: "S1-E04",
     phaseNumber: 1,
-    name: "Relaxed Rebound Flow at 60–90 BPM",
+    name: "Relaxed Rebound Flow",
     slug: "stage1-relaxed-rebound",
     description: "Maintain a continuous, relaxed alternating single stroke stream focusing on tension-free wrists and effortless bounce.",
     purpose: "Prevent arm stiffness and cultivate free rebound energy from the drum head.",
@@ -498,7 +498,7 @@ const stage1: ExerciseDef[] = [
     skills: ["Left Hand Lead", "Ambidexterity", "Lead Hand Flexibility"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -620,8 +620,8 @@ const stage2: ExerciseDef[] = [
     category: "READING",
     timeSignature: "4/4",
     subdivision: "16th",
-    stickingPattern: "R R L R R L R R L R R L",
-    techniqueNotes: "Maintain strict alternate sticking RLRL through changing rhythmic note values.",
+    stickingPattern: "R REST L R L REST R L R L R REST L R L REST",
+    techniqueNotes: "Beats 1 and 2: an 8th and two 16ths (1 & a). Beats 3 and 4: two 16ths and an 8th (1 e &). Strict alternate sticking on the notes you play; keep counting the silent 16ths.",
     commonMistakes: [
       "Stumbling on the transition between 8th and 16th notes.",
       "Accenting the wrong syllable in the group.",
@@ -649,7 +649,7 @@ const stage2: ExerciseDef[] = [
     phaseNumber: 2,
     name: "Eighth-Note Triplets Foundation (1-la-li 2-la-li)",
     slug: "stage2-8th-triplets",
-    description: "Play 3 notes per quarter beat counted as '1-and-a 2-and-a 3-and-a 4-and-a' with alternating sticking RLRLRL.",
+    description: "Play 3 notes per quarter beat counted '1-trip-let 2-trip-let' (or 1-la-li) with alternating sticking RLRLRL.",
     purpose: "Introduce compound subdivision and triplet feel essential for slow gospel worship, blues, and African rhythms.",
     category: "TIMING",
     timeSignature: "4/4",
@@ -825,7 +825,7 @@ const stage3: ExerciseDef[] = [
     name: "Multiple Bounce / Buzz Roll Control",
     slug: "stage3-multiple-bounce-buzz",
     description: "Produce a smooth, sustained buzz sound by applying gentle fulcrum pressure on overlapping multiple-bounce strokes.",
-    purpose: "Essential for orchestral snare pieces, gospel worship cymbal swells, and sustained texture.",
+    purpose: "Essential for orchestral snare pieces, snare swells under worship, and sustained texture.",
     category: "RUDIMENT",
     timeSignature: "4/4",
     subdivision: "8th",
@@ -907,7 +907,7 @@ const stage4: ExerciseDef[] = [
     accentEvery: 6,
     techniqueNotes: "Count 6 notes per group with accents on stroke 1 and stroke 7. Keep the diddle snappy at the end of each phrase.",
     commonMistakes: [
-      "Rushing the diddle on beats 6 and 12.",
+      "Rushing the diddle at the end of each group (notes 5–6 and 11–12).",
       "Accenting the middle single strokes.",
     ],
     targetBpm: 75,
@@ -1007,7 +1007,7 @@ const stage4: ExerciseDef[] = [
     subdivision: "8th",
     stickingPattern: "R R L L R R L L",
     accentEvery: 2,
-    techniqueNotes: "Down stroke on the flam primary, followed immediately by an up stroke on the tap to reset for the next grace note.",
+    techniqueNotes: "Down stroke on the flam's main note, then a low tap with the same hand — that stick stays low and becomes the next grace note. Meanwhile the grace-note hand plays an up stroke, rising to play the next flam.",
     commonMistakes: [
       "Letting the tap become as loud as the flam.",
       "Tensing the wrist during the same-hand double.",
@@ -1067,7 +1067,7 @@ const stage4: ExerciseDef[] = [
     phaseNumber: 4,
     name: "Single Drag Tap (PAS #32)",
     slug: "stage4-single-drag-tap",
-    description: "Drag followed by an alternating accented single stroke: llR L rrL R.",
+    description: "Two eighth notes: a drag on the first, then an accented tap with the other hand: llR >L, rrL >R.",
     purpose: "Essential for march rhythms, gospel turnaround fills, and dynamic snare vocabulary.",
     category: "RUDIMENT",
     timeSignature: "4/4",
@@ -1311,7 +1311,7 @@ const stage5: ExerciseDef[] = [
     phaseNumber: 5,
     name: "Drag Paradiddle #1 (PAS #36)",
     slug: "stage5-drag-paradiddle-1",
-    description: "Single paradiddle with an accented first note and a drag on the second note: >R llL R R >L rrR L L.",
+    description: "An accented single stroke, then a paradiddle-style figure with a drag on the second note: >R llR L R R, >L rrL R L L.",
     purpose: "Develops inner-diddle agility and syncopated snare accents.",
     category: "RUDIMENT",
     timeSignature: "4/4",
@@ -1498,7 +1498,7 @@ const stage6: ExerciseDef[] = [
     skills: ["Ghost Notes", "Snare Articulation", "Groove Pocket"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -1536,7 +1536,7 @@ const stage6: ExerciseDef[] = [
     skills: ["Linear Fills", "Hand-Foot Independence", "Gospel Chop Foundation"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -1720,7 +1720,7 @@ const stage7: ExerciseDef[] = [
       { limb: "K", voice: "Kick Drum" },
       { limb: "R", voice: "Snare" },
     ],
-    techniqueNotes: "Lift your left foot heel slightly just before striking the open cymbal, then snap down sharply on beat 1.",
+    techniqueNotes: "Ease pressure off the pedal (let the front of your foot rise a little) just before you strike the open note, then press down firmly to close it exactly on beat 1.",
     commonMistakes: [
       "Opening the cymbals too wide causing them to separate completely.",
       "Closing the hi-hat late after beat 1.",
@@ -1889,7 +1889,7 @@ const stage8: ExerciseDef[] = [
     skills: ["Seamless Transitions", "Loop Continuity", "Time Stability"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -1926,7 +1926,7 @@ const stage8: ExerciseDef[] = [
     skills: ["16th Syncopation", "Gospel Funk", "Pocket Discipline"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -1970,7 +1970,7 @@ const stage9: ExerciseDef[] = [
     skills: ["Highlife Groove", "Cross-Stick Rim Click", "Bell Ostinato"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2007,7 +2007,7 @@ const stage9: ExerciseDef[] = [
     skills: ["6:8 Meter", "Polyrhythm", "Compound Praise"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2045,7 +2045,7 @@ const stage9: ExerciseDef[] = [
     skills: ["Worship Ballad", "Dynamic Crescendo", "Vocal Support"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2083,7 +2083,7 @@ const stage9: ExerciseDef[] = [
     skills: ["Call and Response", "Musical Conversation", "Church Sensitivity"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2120,7 +2120,7 @@ const stage9: ExerciseDef[] = [
     skills: ["Shout Beat", "High Energy Praise", "Clean Cutoffs"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2143,7 +2143,7 @@ const stage10: ExerciseDef[] = [
     stickingPattern: "K K K K K K K K",
     orchestration: [
       { limb: "K", voice: "Bass Drum Right Foot" },
-      { limb: "HH", voice: "Bass Drum Left Foot" },
+      { limb: "HH", voice: "Bass Drum (Left Foot, double pedal)" },
       { limb: "R", voice: "Snare (Backbeats)" },
     ],
     techniqueNotes: "Use ankle motion for rapid doubles. Keep heels slightly elevated and maintain core balance on the throne.",
@@ -2163,7 +2163,7 @@ const stage10: ExerciseDef[] = [
     skills: ["Double Bass Pedals", "Ankle Mechanics", "Foot Speed Bursts"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2201,7 +2201,7 @@ const stage10: ExerciseDef[] = [
     skills: ["Linear Chops", "Sextuplet Speed", "Kit Fluency"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2233,7 +2233,7 @@ const stage10: ExerciseDef[] = [
     skills: ["Stamina", "Continuous Performance", "Mental Focus"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
@@ -2243,7 +2243,7 @@ const stage10: ExerciseDef[] = [
     name: "Live Church Service Master Simulation Etude",
     slug: "stage10-live-church-master-etude",
     description: "Complete a continuous multi-section service simulation: Call to Worship -> Slow Worship Ballad -> Highlife Praise -> Praise Shout Beat -> Final Band Cutoff.",
-    purpose: "The ultimate synthesis of Kofi Emma drumming: technical mastery serving authentic musical and spiritual worship.",
+    purpose: "The synthesis of Ghanaian gospel drumming: technical mastery serving the music and the worship.",
     category: "PERFORMANCE",
     timeSignature: "4/4",
     subdivision: "16th",
@@ -2275,7 +2275,7 @@ const stage10: ExerciseDef[] = [
     skills: ["Master Musicianship", "Live Church Leadership", "Complete Synthesis"],
     source: {
       type: "original",
-      name: "Kofi Emma Coach Original Exercise",
+      name: "Abele Drums Coach original exercise",
       attributionRequired: false,
     },
   },
