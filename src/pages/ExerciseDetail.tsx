@@ -3,8 +3,6 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   Lock,
   ArrowLeft,
-  Play,
-  Square,
   CheckCircle2,
   ArrowRight,
   BookOpen,
@@ -15,11 +13,8 @@ import { getExercise, getPhase, type CurriculumExercise } from "../data/curricul
 import { canAccessExercise, getNextAvailableExercise } from "../services/curriculumService";
 import { recordAttempt } from "../services/performanceAnalysisService";
 import { StatusBadge } from "../components/StatusBadge";
-import { StickingVisualizer } from "../components/StickingVisualizer";
 import { EmptyState } from "../components/StatusStates";
-import { AudioEngine } from "../audio/AudioEngine";
-import { MetronomeEngine, clampBpm } from "../audio/MetronomeEngine";
-import { getMeasureStructure, getMeterDefinition } from "../audio/meter";
+import { DrumScore } from "../components/DrumScore";
 
 export function ExerciseDetail() {
   const { exerciseId } = useParams<{ exerciseId: string }>();
@@ -43,26 +38,10 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
   // Metronome & Audio preview
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentBpm, setCurrentBpm] = useState(exercise.targetBpm);
-  const [currentStepIndex, setCurrentStepIndex] = useState(-1);
   const [practiceSeconds, setPracticeSeconds] = useState(0);
   const [completing, setCompleting] = useState(false);
 
-  const audioEngineRef = useRef<AudioEngine | null>(null);
-  const metronomeRef = useRef<MetronomeEngine | null>(null);
   const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const audio = new AudioEngine();
-    const metro = new MetronomeEngine(audio);
-    audioEngineRef.current = audio;
-    metronomeRef.current = metro;
-
-    return () => {
-      metro.stop();
-      audio.dispose();
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, []);
 
   useEffect(() => {
     if (isPlaying) {
@@ -108,36 +87,8 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
     );
   }
 
-  const stickingTokens = exercise.stickingPattern.split(" ").filter(Boolean);
-
-  const togglePlayback = async () => {
-    if (!metronomeRef.current || !audioEngineRef.current) return;
-
-    if (isPlaying) {
-      metronomeRef.current.stop();
-      setIsPlaying(false);
-      setCurrentStepIndex(-1);
-    } else {
-      await audioEngineRef.current.resume();
-      const meter = getMeterDefinition(exercise.timeSignature as any);
-      const measure = getMeasureStructure(meter, exercise.subdivision as any);
-      const steps = measure.map((m) => ({ index: m.position, clickType: m.accentType }));
-
-      metronomeRef.current.onStep((step) => {
-        setCurrentStepIndex(step.index % stickingTokens.length);
-      });
-
-      metronomeRef.current.start(steps, currentBpm, exercise.subdivision);
-      setIsPlaying(true);
-    }
-  };
-
   const handleBpmChange = (newBpm: number) => {
-    const clamped = clampBpm(newBpm);
-    setCurrentBpm(clamped);
-    if (isPlaying && metronomeRef.current) {
-      metronomeRef.current.setBpm(clamped);
-    }
+    setCurrentBpm(Math.max(exercise.minimumBpm, Math.min(exercise.maximumBpm, newBpm)));
   };
 
   const handleCompleteLesson = () => {
@@ -213,92 +164,31 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
         </div>
       </section>
 
-      {/* 2. LISTEN & VISUALIZE */}
+      {/* 2. HEAR IT AND PLAY IT */}
       <section className="panel p-6 shadow-md">
-        <div className="flex items-center justify-between">
-<h2 className="font-display text-lg font-bold text-parchment">Sticking</h2>
-          <span className="text-xs font-bold text-parchment/60">
-            {exercise.timeSignature} &middot; {exercise.subdivision}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-bold text-parchment">Hear it, then play it</h2>
+          <span className="text-xs text-parchment/60">
+            {exercise.timeSignature} &middot;{" "}
+            {exercise.timeSignature === "6/8" && exercise.subdivision === "triplet" ? "8th" : exercise.subdivision} notes
+            {isPlaying && (
+              <> &middot; practising {Math.floor(practiceSeconds / 60)}:{(practiceSeconds % 60).toString().padStart(2, "0")}</>
+            )}
           </span>
         </div>
-
-        <div className="mt-4 panel-raised p-4">
-          <StickingVisualizer
-            events={exercise.patternEvents.events}
-            currentStepIndex={currentStepIndex}
+        <div className="mt-4">
+          <DrumScore
+            exercise={exercise}
+            bpm={currentBpm}
+            minBpm={exercise.minimumBpm}
+            maxBpm={exercise.maximumBpm}
+            onBpmChange={handleBpmChange}
+            onPlayingChange={setIsPlaying}
           />
         </div>
-
-        {/* Voice Orchestration */}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {exercise.orchestration.map((step, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-1.5 rounded-lg border border-charcoal-800 bg-charcoal-950/80 px-2.5 py-1 text-xs"
-            >
-              <span className="font-mono font-bold text-gold-400">{step.limb}</span>
-              <span className="text-parchment/60">&rarr; {step.voice}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. INTERACTIVE PRACTICE ENGINE */}
-      <section className="rounded-3xl border border-gold-500/30 bg-charcoal-900/90 p-6 md:p-8 shadow-xl">
-        <div className="flex items-center justify-between">
-<h2 className="font-display text-lg font-bold text-parchment">Play it</h2>
-          {isPlaying && (
-            <span className="flex items-center gap-1.5 rounded-full bg-success/20 px-3 py-1 text-xs font-bold text-success animate-pulse">
-              <span className="h-2 w-2 rounded-full bg-success" />
-              Practicing {Math.floor(practiceSeconds / 60)}:{(practiceSeconds % 60).toString().padStart(2, "0")}
-            </span>
-          )}
-        </div>
-
-        <div className="mt-6 flex flex-col items-center justify-between gap-6 sm:flex-row">
-          {/* Play/Stop Large CTA */}
-          <button
-            type="button"
-            onClick={togglePlayback}
-            className={[
-              "flex min-h-[56px] min-w-[180px] items-center justify-center gap-3 rounded-2xl px-6 py-4 text-base font-black shadow-lg transition-all active:scale-95",
-              isPlaying
-                ? "bg-danger text-white hover:bg-danger"
-                : "bg-gold-500 text-charcoal-950 hover:bg-gold-400 hover:shadow-gold-500/20",
-            ].join(" ")}
-          >
-            {isPlaying ? (
-              <>
-                <Square className="h-5 w-5 fill-current" /> Stop Metronome
-              </>
-            ) : (
-              <>
-                <Play className="h-5 w-5 fill-current" /> Start Practice
-              </>
-            )}
-          </button>
-
-          {/* Tempo Controls */}
-          <div className="w-full max-w-xs space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-parchment/60">Tempo:</span>
-              <span className="text-base font-black text-gold-400">{currentBpm} BPM</span>
-            </div>
-            <input
-              type="range"
-              min={exercise.minimumBpm}
-              max={exercise.maximumBpm}
-              value={currentBpm}
-              onChange={(e) => handleBpmChange(Number(e.target.value))}
-              className="w-full accent-gold-500"
-            />
-            <div className="flex justify-between text-[11px] text-parchment/40">
-              <span>Min: {exercise.minimumBpm}</span>
-              <span>Target: {exercise.targetBpm}</span>
-              <span>Max: {exercise.maximumBpm}</span>
-            </div>
-          </div>
-        </div>
+        <p className="mt-3 text-xs text-parchment/45">
+          Start at {exercise.minimumBpm} BPM. Target: {exercise.targetBpm} BPM, clean, before moving on.
+        </p>
       </section>
 
       {/* 4. TECHNIQUE & COMMON MISTAKES */}

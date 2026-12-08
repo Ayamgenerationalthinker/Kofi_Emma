@@ -5,21 +5,6 @@ import { buildBpmLadder } from "./bpmProgressionService";
 import { todayKey, yesterdayKey } from "../lib/dates";
 import type { DailyLesson, LessonPart } from "../lib/types";
 
-const APPLICATION_CATEGORIES = ["HIGH_LIFE", "PRAISE", "WORSHIP", "SIX_EIGHT", "TWELVE_EIGHT", "TRANSITION"];
-
-function findAccessibleExerciseByCategories(categories: string[], excludeExerciseId: string): CurriculumExercise | null {
-  const db = getDb();
-  const candidates = EXERCISES.filter((e) => {
-    const status = db.progress[e.id]?.status;
-    return (
-      (status === "AVAILABLE" || status === "IN_PROGRESS" || status === "REPEAT") &&
-      categories.includes(e.category) &&
-      e.id !== excludeExerciseId
-    );
-  }).sort((a, b) => (a.phaseNumber !== b.phaseNumber ? a.phaseNumber - b.phaseNumber : a.sortOrder - b.sortOrder));
-  return candidates[0] ?? null;
-}
-
 /** Was yesterday's planned session left uncompleted? Drives the recovery-session branch. */
 function wasYesterdayMissed(timezone: string): boolean {
   const yKey = yesterdayKey(timezone);
@@ -70,44 +55,64 @@ export function generateTodayLesson(timezone: string): DailyLesson {
   const currentExercise = current.exercise;
   const isRecovery = wasYesterdayMissed(timezone);
 
-  const part1Bpm = Math.max(currentExercise.minimumBpm, Math.round(currentExercise.targetBpm * 0.75));
+  // A teacher's session: warm up on something you already know, learn today's
+  // lesson (listen, then play along, then on your own), review older material,
+  // then push the tempo on today's lesson. Every part says exactly what it is.
+  const db = getDb();
+  const mastered = EXERCISES.filter((e) => db.progress[e.id]?.status === "MASTERED" && e.id !== currentExercise.id).sort(
+    (a, b) => (b.phaseNumber !== a.phaseNumber ? b.phaseNumber - a.phaseNumber : b.sortOrder - a.sortOrder)
+  );
+  const slowBpm = (e: CurriculumExercise, share: number) => Math.max(e.minimumBpm, Math.round(e.targetBpm * share));
+
+  const warmUp = mastered[0] ?? currentExercise;
   const part1: LessonPart = {
     part: 1,
-    title: "Rudiment Isolation & Technique",
-    duration: 10,
-    exerciseId: currentExercise.id,
-    exerciseName: currentExercise.name,
-    instructions: `${isRecovery ? "Recovery review: " : ""}Play the sticking slowly and cleanly with a relaxed grip. Let the fingers control the rebound; keep the forearm loose. Every stroke should be the same height. ${currentExercise.techniqueNotes}`,
-    sticking: currentExercise.stickingPattern,
-    targetBpm: part1Bpm,
+    title: mastered[0] ? "Warm-up: your last lesson" : "Warm-up: slow and relaxed",
+    duration: 8,
+    exerciseId: warmUp.id,
+    exerciseName: warmUp.name,
+    instructions: `${isRecovery ? "Recovery day — take it easy. " : ""}Play slowly with a relaxed grip and loose shoulders. Every stroke the same height unless it's written as an accent. Don't push the tempo yet.`,
+    sticking: warmUp.stickingPattern,
+    targetBpm: slowBpm(warmUp, 0.7),
     category: "TECHNIQUE",
   };
 
-  const independenceExercise = findAccessibleExerciseByCategories(["INDEPENDENCE"], currentExercise.id) ?? currentExercise;
   const part2: LessonPart = {
     part: 2,
-    title: "Gospel Independence Matrix (Kofi Emma-inspired)",
+    title: "Today's lesson",
     duration: 15,
-    exerciseId: independenceExercise.id,
-    exerciseName: independenceExercise.name,
-    instructions: `Build the pattern one limb at a time: hands alone, then add the kick, then add the hi-hat foot. Only combine limbs once each layer is steady on its own. ${independenceExercise.techniqueNotes}`,
-    sticking: independenceExercise.stickingPattern,
-    targetBpm: Math.max(independenceExercise.minimumBpm, Math.round(independenceExercise.targetBpm * 0.85)),
-    category: "INDEPENDENCE",
+    exerciseId: currentExercise.id,
+    exerciseName: currentExercise.name,
+    instructions: `Listen to it first with the drums on. Then play along with the drums. Then switch the drums off and play it with just the click. ${currentExercise.techniqueNotes}`,
+    sticking: currentExercise.stickingPattern,
+    targetBpm: slowBpm(currentExercise, 0.8),
+    category: currentExercise.category,
   };
 
-  const applicationExercise = findAccessibleExerciseByCategories(APPLICATION_CATEGORIES, currentExercise.id) ?? currentExercise;
-  const part3: LessonPart = {
-    part: 3,
-    title: "Gospel Song Application",
-    duration: 20,
-    exerciseId: applicationExercise.id,
-    exerciseName: applicationExercise.name,
-    instructions: `Apply this vocabulary in a musical context: groove for 4 bars, insert the fill for 1 bar, return to the groove for 1 bar. Focus on making the transition seamless. ${applicationExercise.description}`,
-    sticking: applicationExercise.stickingPattern,
-    targetBpm: applicationExercise.targetBpm,
-    category: applicationExercise.category,
-  };
+  const review = mastered[1] ?? mastered[0];
+  const part3: LessonPart = review
+    ? {
+        part: 3,
+        title: "Review",
+        duration: 10,
+        exerciseId: review.id,
+        exerciseName: review.name,
+        instructions: `Keep older material clean. Play it at its target tempo with the drums off — if it isn't clean, slow down until it is. ${review.techniqueNotes}`,
+        sticking: review.stickingPattern,
+        targetBpm: review.targetBpm,
+        category: review.category,
+      }
+    : {
+        part: 3,
+        title: "Play it on your own",
+        duration: 10,
+        exerciseId: currentExercise.id,
+        exerciseName: currentExercise.name,
+        instructions: "Drums off, click on. Play today's lesson without any help for a full minute at a time. Count out loud.",
+        sticking: currentExercise.stickingPattern,
+        targetBpm: slowBpm(currentExercise, 0.8),
+        category: currentExercise.category,
+      };
 
   const recentAttempts = getDb()
     .attempts.filter((a) => a.exerciseId === currentExercise.id)
@@ -118,17 +123,18 @@ export function generateTodayLesson(timezone: string): DailyLesson {
   const ladder = buildBpmLadder({ cleanBpm: baseCleanBpm, recentAccuracyDropped, maximumBpm: currentExercise.maximumBpm });
   const part4: LessonPart = {
     part: 4,
-    title: "Speed & Endurance Challenge",
+    title: "Tempo ladder",
     duration: 10,
     exerciseId: currentExercise.id,
     exerciseName: currentExercise.name,
-    instructions: `Climb the tempo ladder: ${ladder.join(" -> ")} BPM. Spend 30-60 seconds per step. Drop back one step immediately if accuracy breaks down.`,
+    instructions: `Climb the tempo ladder: ${ladder.join(" -> ")} BPM. Spend 30-60 seconds per step. Drop back one step immediately if it stops being clean.`,
     sticking: currentExercise.stickingPattern,
     targetBpm: ladder[ladder.length - 1],
     category: "SPEED",
   };
 
   const lessonParts = [part1, part2, part3, part4];
+  const totalMinutes = lessonParts.reduce((sum, p) => sum + p.duration, 0);
   const dailyLessonId = newId();
   const nowIso = new Date().toISOString();
 
@@ -136,7 +142,7 @@ export function generateTodayLesson(timezone: string): DailyLesson {
     db.dailyLessons[dateKey] = {
       id: dailyLessonId,
       date: dateKey,
-      totalMinutes: 55,
+      totalMinutes,
       phaseId: currentExercise.phaseId,
       wasRecoverySession: isRecovery,
       lessonParts,
@@ -146,7 +152,7 @@ export function generateTodayLesson(timezone: string): DailyLesson {
       id: newId(),
       date: dateKey,
       status: "PLANNED",
-      totalMinutes: 55,
+      totalMinutes,
       startedAt: null,
       completedAt: null,
       dailyLessonId,
@@ -157,7 +163,7 @@ export function generateTodayLesson(timezone: string): DailyLesson {
 
   return {
     date: dateKey,
-    totalMinutes: 55,
+    totalMinutes,
     phaseTitle: phase?.title ?? "",
     wasRecoverySession: isRecovery,
     lessonParts,

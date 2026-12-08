@@ -25,6 +25,8 @@ export interface RudimentNote {
   /** Double-stroke / buzz note (rebound). */
   diddle: boolean;
   ornament?: Ornament;
+  /** Played as two strokes (32nds) of the same hand in the time of one note. */
+  bounce?: boolean;
   /** Index of this note's main stroke in the source `strokes` array (for highlighting). */
   strokeIndex: number;
 }
@@ -43,7 +45,14 @@ export function toNotes(strokes: RudimentStroke[]): RudimentNote[] {
       pending = s.diddle || pending === "drag" ? "drag" : "flam";
       return;
     }
-    notes.push({ hand: s.hand, accent: !!s.accent, diddle: !!s.diddle, ornament: pending, strokeIndex: i });
+    notes.push({
+      hand: s.hand,
+      accent: !!s.accent,
+      diddle: !!s.diddle,
+      ornament: pending,
+      ...(s.bounce ? { bounce: true } : {}),
+      strokeIndex: i,
+    });
     pending = undefined;
   });
   return notes;
@@ -68,7 +77,19 @@ export function notesPerBeatOf(subdivision: RudimentDefinition["subdivision"]): 
 // Method model
 // ---------------------------------------------------------------------------
 
-export type KitVoice = "snare" | "hihat" | "ride" | "kick" | "crash" | "tomHigh" | "tomMid" | "tomLow";
+export type KitVoice =
+  | "snare"
+  | "crossStick"
+  | "hihat"
+  | "hihatOpen"
+  | "hihatPedal"
+  | "ride"
+  | "rideBell"
+  | "kick"
+  | "crash"
+  | "tomHigh"
+  | "tomMid"
+  | "tomLow";
 
 export interface KitHit {
   voice: KitVoice;
@@ -83,6 +104,8 @@ export interface PlaySlot {
   limb?: Hand | "K";
   accent?: boolean;
   ornament?: Ornament;
+  /** Play this slot's hit twice (a bounced 32nd-note double). */
+  bounce?: boolean;
   /** True for notes that come from the rudiment (vs. groove/time-keeping notes). */
   fromRudiment: boolean;
 }
@@ -146,6 +169,7 @@ function snareSlot(n: RudimentNote, accent = n.accent): PlaySlot {
     limb: n.hand,
     accent,
     ornament: n.ornament,
+    bounce: n.bounce,
     fromRudiment: true,
   };
 }
@@ -371,6 +395,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
             limb: n.hand,
             accent,
             ornament: n.ornament,
+            bounce: n.bounce,
             fromRudiment: true,
           };
           return i % npb === 0 ? addHit(slot, { voice: "kick", level: 0.85 }) : slot;
@@ -388,7 +413,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
             ? [{ voice: n.hand === "R" ? "tomLow" : "tomHigh", level: LEVEL.accent }]
             : [{ voice: "snare", level: LEVEL.ghost }];
           if (i === 0) hits.push({ voice: "crash", level: 0.7 }, { voice: "kick", level: 0.9 });
-          return { hits, limb: n.hand, accent, ornament: n.ornament, fromRudiment: true };
+          return { hits, limb: n.hand, accent, ornament: n.ornament, bounce: n.bounce, fromRudiment: true };
         })
       ),
       exercise(
@@ -400,6 +425,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
           limb: n.hand,
           accent: n.accent,
           ornament: n.ornament,
+          bounce: n.bounce,
           fromRudiment: true,
         }))
       ),
@@ -415,6 +441,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
                 limb: "R" as const,
                 accent: kitAccent(n, i),
                 ornament: n.ornament,
+                bounce: n.bounce,
                 fromRudiment: true,
               }
         )
@@ -505,6 +532,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
           limb: n.hand,
           accent: n.accent,
           ornament: n.ornament,
+          bounce: n.bounce,
           fromRudiment: true,
         };
       });
