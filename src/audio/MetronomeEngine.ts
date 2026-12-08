@@ -21,6 +21,14 @@ export interface ScheduledStep {
 
 export type StepListener = (step: ScheduledStep) => void;
 
+/**
+ * What the metronome sounds like. "click" is the classic electronic click; the
+ * others use the same recorded drum kit as the lessons: "hihat" plays the bass
+ * drum on beat 1 and the closed hi-hat on every pulse, "rim" plays cross-stick
+ * (rim click) on every pulse — loud on beat 1, softer on the subdivisions.
+ */
+export type MetronomeSound = "click" | "hihat" | "rim";
+
 // Section 42: 40-180 BPM, wide enough for professional-tempo fast praise
 // practice (140-150 BPM) with headroom above it.
 export const MIN_BPM = 40;
@@ -65,6 +73,7 @@ export class MetronomeEngine {
   private scheduledQueue: ScheduledStep[] = [];
   private listeners = new Set<StepListener>();
   private _status: MetronomeStatus = "STOPPED";
+  private sound: MetronomeSound = "click";
 
   constructor(audioEngine: AudioEngine) {
     this.audioEngine = audioEngine;
@@ -84,9 +93,23 @@ export class MetronomeEngine {
     return () => this.listeners.delete(listener);
   }
 
+  setSound(sound: MetronomeSound): void {
+    this.sound = sound;
+  }
+
+  /** Swap the bar (e.g. a new time signature or subdivision) while running; restarts on beat 1. */
+  setSteps(steps: StepDefinition[]): void {
+    if (steps.length === 0) return;
+    this.steps = steps;
+    this.currentStepIndex = 0;
+  }
+
   async start(steps: StepDefinition[], bpm: number, subdivision: string): Promise<void> {
     if (steps.length === 0) return;
     await this.audioEngine.resume();
+    if (this.sound !== "click") {
+      await Promise.race([this.audioEngine.loadKit(), new Promise((r) => setTimeout(r, 1500))]);
+    }
     this.stopScheduling();
 
     this.steps = steps;
@@ -142,11 +165,23 @@ export class MetronomeEngine {
     const ctx = this.audioEngine;
     while (this.nextStepTime < ctx.currentTime + SCHEDULE_AHEAD_SECONDS) {
       const step = this.steps[this.currentStepIndex % this.steps.length];
-      this.audioEngine.playClick(this.nextStepTime, step.clickType);
+      this.playStep(this.nextStepTime, step.clickType);
       this.scheduledQueue.push({ index: step.index, time: this.nextStepTime });
 
       this.nextStepTime += this.stepSeconds;
       this.currentStepIndex += 1;
+    }
+  }
+
+  private playStep(time: number, type: AccentType): void {
+    const level = type === "PRIMARY" ? 1 : type === "SECONDARY" ? 0.75 : 0.4;
+    if (this.sound === "hihat") {
+      if (type === "PRIMARY") this.audioEngine.playKick(time, 0.9);
+      this.audioEngine.playClosedHiHat(time, 0.25 + 0.45 * level);
+    } else if (this.sound === "rim") {
+      this.audioEngine.playRim(time, 0.3 + 0.6 * level);
+    } else {
+      this.audioEngine.playClick(time, type);
     }
   }
 

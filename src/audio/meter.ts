@@ -74,18 +74,14 @@ export function groupStartPositions(grouping: number[]): number[] {
  * The full measure as a sequence of accent-typed positions.
  */
 export function getMeasureStructure(meter: MeterDefinition, subdivision: Subdivision): MeterEvent[] {
-  if (meter.timeSignature === "4/4") {
-    const totalSteps = 4 * stepsPerBeat(subdivision);
-    return Array.from({ length: totalSteps }, (_, i) => ({
+  if (isSimpleMeter(meter.timeSignature)) {
+    // Beat 1 is the strongest click, every other beat a medium click, and the
+    // subdivisions in between are soft — so you always hear where the beats are.
+    const spb = stepsPerBeat(subdivision);
+    const beats = meter.timeSignature === "4/4" ? 4 : 3;
+    return Array.from({ length: beats * spb }, (_, i) => ({
       position: i,
-      accentType: i === 0 ? "PRIMARY" : "SOFT",
-    }));
-  }
-  if (meter.timeSignature === "3/4") {
-    const totalSteps = 3 * stepsPerBeat(subdivision);
-    return Array.from({ length: totalSteps }, (_, i) => ({
-      position: i,
-      accentType: i === 0 ? "PRIMARY" : "SOFT",
+      accentType: i === 0 ? "PRIMARY" : i % spb === 0 ? "SECONDARY" : "SOFT",
     }));
   }
   const groupStarts = new Set(groupStartPositions(meter.grouping));
@@ -95,6 +91,26 @@ export function getMeasureStructure(meter: MeterDefinition, subdivision: Subdivi
   }));
 }
 
+export function isSimpleMeter(ts: TimeSignature): boolean {
+  return ts === "4/4" || ts === "3/4";
+}
+
+/**
+ * What one BPM "beat" is in each meter, the way drummers count it:
+ * 4/4 and 3/4 — the quarter note; 6/8 and 12/8 — the dotted quarter (one per
+ * group of three eighths); 7/8 — the eighth note (its groups are uneven).
+ */
+export function beatUnitLabel(ts: TimeSignature): string {
+  if (isSimpleMeter(ts)) return "quarter note";
+  return ts === "7/8" ? "eighth note" : "dotted quarter";
+}
+
+/** The subdivision name to hand the audio engine so one BPM beat matches `beatUnitLabel`. */
+export function engineSubdivisionFor(ts: TimeSignature, subdivision: Subdivision): string {
+  if (isSimpleMeter(ts)) return subdivision;
+  return ts === "7/8" ? "quarter" : "triplet";
+}
+
 /** Seconds per meter "unit" at a given BPM. */
 export function getBeatDuration(bpm: number): number {
   return 60 / bpm;
@@ -102,7 +118,8 @@ export function getBeatDuration(bpm: number): number {
 
 /** Seconds per scheduled audio step at a given BPM. */
 export function getSubdivisionDuration(bpm: number, meter: MeterDefinition, subdivision: Subdivision): number {
-  if (meter.timeSignature !== "4/4" && meter.timeSignature !== "3/4") return getBeatDuration(bpm);
+  if (meter.timeSignature === "7/8") return getBeatDuration(bpm);
+  if (!isSimpleMeter(meter.timeSignature)) return getBeatDuration(bpm) / 3;
   return getBeatDuration(bpm) / stepsPerBeat(subdivision);
 }
 
@@ -121,7 +138,18 @@ export function formatGroupingLabel(meter: MeterDefinition): string {
   return meter.timeSignature === "4/4" ? "4" : meter.timeSignature === "3/4" ? "3" : meter.grouping.join("+");
 }
 
+const SYLLABLES: Record<Subdivision, string[]> = {
+  quarter: [""],
+  eighth: ["", "&"],
+  "16th": ["", "e", "&", "a"],
+  triplet: ["", "trip", "let"],
+};
+
 export function formatCountLabel(meter: MeterDefinition, subdivision: Subdivision): string {
+  if (isSimpleMeter(meter.timeSignature)) {
+    const beats = meter.timeSignature === "4/4" ? 4 : 3;
+    return Array.from({ length: beats }, (_, b) => SYLLABLES[subdivision].map((syl, i) => (i === 0 ? String(b + 1) : syl)).join(" ")).join("  ");
+  }
   const structure = getMeasureStructure(meter, subdivision);
   const groupStarts = new Set(
     meter.timeSignature === "4/4" || meter.timeSignature === "3/4" ? [] : groupStartPositions(meter.grouping)

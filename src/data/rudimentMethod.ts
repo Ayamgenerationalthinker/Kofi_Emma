@@ -27,6 +27,8 @@ export interface RudimentNote {
   ornament?: Ornament;
   /** Played as two strokes (32nds) of the same hand in the time of one note. */
   bounce?: boolean;
+  /** Silence that holds the rhythm (e.g. after a roll's release note). */
+  rest?: boolean;
   /** Index of this note's main stroke in the source `strokes` array (for highlighting). */
   strokeIndex: number;
 }
@@ -40,7 +42,11 @@ export function toNotes(strokes: RudimentStroke[]): RudimentNote[] {
   const notes: RudimentNote[] = [];
   let pending: Ornament | undefined;
   strokes.forEach((s, i) => {
-    if (s.rest) return;
+    if (s.rest) {
+      notes.push({ hand: s.hand, accent: false, diddle: false, rest: true, strokeIndex: i });
+      pending = undefined;
+      return;
+    }
     if (s.grace) {
       pending = s.diddle || pending === "drag" ? "drag" : "flam";
       return;
@@ -164,6 +170,7 @@ const handKey = (notes: RudimentNote[]) => notes.map((n) => n.hand).join("");
 const mirrorKey = (notes: RudimentNote[]) => notes.map((n) => mirror(n.hand)).join("");
 
 function snareSlot(n: RudimentNote, accent = n.accent): PlaySlot {
+  if (n.rest) return { hits: [], fromRudiment: false };
   return {
     hits: [{ voice: "snare", level: accent ? LEVEL.accent : n.diddle ? LEVEL.tap * 0.85 : LEVEL.tap }],
     limb: n.hand,
@@ -172,6 +179,12 @@ function snareSlot(n: RudimentNote, accent = n.accent): PlaySlot {
     bounce: n.bounce,
     fromRudiment: true,
   };
+}
+
+/** A rest in the rudiment silences its own notes but keeps time-keeping hits (kick, crash). */
+function restAware(n: RudimentNote, slot: PlaySlot): PlaySlot {
+  if (!n.rest) return slot;
+  return { hits: slot.hits.filter((h) => h.voice === "kick" || h.voice === "crash"), fromRudiment: false };
 }
 
 function addHit(slot: PlaySlot, hit: KitHit): PlaySlot {
@@ -290,7 +303,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
       cycle(plain, swellLen * 2).map((n, i, all) => {
         const half = all.length / 2;
         const shape = i < half ? i / half : (all.length - i) / half;
-        return { ...snareSlot(n, false), hits: [{ voice: "snare" as const, level: 0.12 + 0.88 * shape }] };
+        return n.rest ? snareSlot(n) : { ...snareSlot(n, false), hits: [{ voice: "snare" as const, level: 0.12 + 0.88 * shape }] };
       }),
       { timingCheck: true }
     )
@@ -310,6 +323,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     const seen = new Set([handKey(base), mirrorKey(base)]);
     const inversions: MethodExercise[] = [];
     for (let k = 1; k < base.length && inversions.length < 3; k++) {
+      if (base[k].rest) continue;
       const turned = [...base.slice(k), ...base.slice(0, k)];
       // Written right-hand lead, as inversions are usually taught.
       const rotated = turned[0].hand === "L" ? turned.map((n) => ({ ...n, hand: mirror(n.hand) })) : turned;
@@ -398,7 +412,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
             bounce: n.bounce,
             fromRudiment: true,
           };
-          return i % npb === 0 ? addHit(slot, { voice: "kick", level: 0.85 }) : slot;
+          return i % npb === 0 ? addHit(restAware(n, slot), { voice: "kick", level: 0.85 }) : restAware(n, slot);
         })
       ),
       exercise(
@@ -413,28 +427,32 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
             ? [{ voice: n.hand === "R" ? "tomLow" : "tomHigh", level: LEVEL.accent }]
             : [{ voice: "snare", level: LEVEL.ghost }];
           if (i === 0) hits.push({ voice: "crash", level: 0.7 }, { voice: "kick", level: 0.9 });
-          return { hits, limb: n.hand, accent, ornament: n.ornament, bounce: n.bounce, fromRudiment: true };
+          return restAware(n, { hits, limb: n.hand, accent, ornament: n.ornament, bounce: n.bounce, fromRudiment: true });
         })
       ),
       exercise(
         "kit-toms",
         "Down the toms",
         "Each beat moves one drum lower: snare, high tom, middle tom, floor tom.",
-        cycle(base, npb * 4).map((n, i) => ({
-          hits: [{ voice: toms[Math.floor(i / npb) % 4], level: n.accent ? LEVEL.accent : 0.7 }],
-          limb: n.hand,
-          accent: n.accent,
-          ornament: n.ornament,
-          bounce: n.bounce,
-          fromRudiment: true,
-        }))
+        cycle(base, npb * 4).map((n, i) =>
+          restAware(n, {
+            hits: [{ voice: toms[Math.floor(i / npb) % 4], level: n.accent ? LEVEL.accent : 0.7 }],
+            limb: n.hand,
+            accent: n.accent,
+            ornament: n.ornament,
+            bounce: n.bounce,
+            fromRudiment: true,
+          })
+        )
       ),
       exercise(
         "kit-linear",
         "Hands and feet (linear)",
         "Right hand stays on the snare and toms, every left-hand note moves to the bass drum. No two limbs ever hit together — the linear sound heard in so many gospel fills.",
         kitNotes.map((n, i) =>
-          n.hand === "L"
+          n.rest
+            ? { hits: [], fromRudiment: false }
+            : n.hand === "L"
             ? { hits: [{ voice: "kick", level: 0.9 }], limb: "K" as const, fromRudiment: true }
             : {
                 hits: [{ voice: (kitAccent(n, i) ? "tomHigh" : "snare") as KitVoice, level: kitAccent(n, i) ? LEVEL.accent : 0.6 }],
@@ -476,7 +494,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
               accent: n.accent,
               fromRudiment: true,
             };
-            return onBeat && (beat === 0 || beat === 2) ? addHit(slot, { voice: "kick", level: 0.9 }) : slot;
+            return onBeat && (beat === 0 || beat === 2) ? addHit(restAware(n, slot), { voice: "kick", level: 0.9 }) : restAware(n, slot);
           }),
           { start: rateMatched(t.beginner, npb, npb), target: t.intermediate }
         ),
@@ -496,7 +514,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
               accent: n.accent,
               fromRudiment: true,
             };
-            return (onBeat && beat === 0) || i === npb * 2 - 1 ? addHit(slot, { voice: "kick", level: 0.9 }) : slot;
+            return (onBeat && beat === 0) || i === npb * 2 - 1 ? addHit(restAware(n, slot), { voice: "kick", level: 0.9 }) : restAware(n, slot);
           }),
           { start: clampBpm(t.beginner * 0.9), target: clampBpm(t.intermediate * 0.8) }
         ),
@@ -527,14 +545,14 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
       const fillSlots = beats * npb;
       const fill = cycle(base, fillSlots).map((n, i): PlaySlot => {
         const drum = toms[Math.min(3, Math.floor((i / fillSlots) * 4))];
-        return {
+        return restAware(n, {
           hits: [{ voice: drum, level: n.accent ? LEVEL.accent : 0.7 }],
           limb: n.hand,
           accent: n.accent,
           ornament: n.ornament,
           bounce: n.bounce,
           fromRudiment: true,
-        };
+        });
       });
       const secondBar = [...timeBar(false).slice(0, npb * (4 - beats)), ...fill];
       return exercise(
