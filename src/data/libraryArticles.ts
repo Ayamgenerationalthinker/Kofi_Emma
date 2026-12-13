@@ -16,7 +16,7 @@ export const ARTICLES: Article[] = [
     category: "Musicality",
     title: "Less is More: Why Mature Drummers Leave Space",
     readTime: "4 min read",
-    summary: "The distinction between beginner shedding and professional musicianship is knowing when NOT to play a fill.",
+    summary: "Good drummers know when NOT to play a fill.",
     content: [
       "When drummers first develop speed and chops, there is an overwhelming temptation to fill every measure. Every two bars gets a snare roll; every four bars gets a 32nd-note tom cascade.",
       "In a church service or professional recording, overplaying destroys the song. The drummer's primary responsibility is not to showcase dexterity—it is to establish time, support the vocal lyrics, and anchor the band's low end.",
@@ -86,7 +86,7 @@ export const ARTICLES: Article[] = [
     summary: "Clean first, fast later: the routine teachers use to build real, usable speed.",
     content: [
       "Start where it is easy. Find the tempo where you can play the exercise perfectly four times in a row — even sound, even spacing, relaxed shoulders. That is your starting tempo, even if it feels slow.",
-      "Go up in small steps. Add 4–5 BPM only after a clean minute at the current tempo. If it falls apart, drop back two steps, play it clean again, then climb. This is exactly how the Tempo ladder in Practice works.",
+      "Go up in small steps. Add 4–5 BPM only after a clean minute at the current tempo. If it falls apart, drop back two steps, play it clean again, then climb. This is exactly how 'Speed up slowly' in Practice works.",
       "Count out loud. Saying '1 e & a' while you play locks your hands to the grid. When counting out loud gets easy, you understand the pattern; when it's hard, you've found what to practise.",
       "Move the click. Once a groove is solid, set the metronome to half the tempo and hear the click as beats 2 and 4 — the backbeat. Later, let it click only on beat 1 of every bar. The less the click helps you, the more your own time has to carry the music.",
       "Record yourself. Your ears hear differently when you're not playing. A one-minute phone recording against the click shows you whether you rush fills or drag after them — use the Timing Coach for this too.",

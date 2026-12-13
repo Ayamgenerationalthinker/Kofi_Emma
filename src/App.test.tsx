@@ -23,18 +23,18 @@ function renderApp() {
 
 async function completeOnboarding(user: ReturnType<typeof userEvent.setup>, name: string) {
   await user.type(screen.getByPlaceholderText("e.g. Kwame"), name);
-  await user.click(screen.getByRole("button", { name: "START" }));
+  await user.click(screen.getByRole("button", { name: "Start" }));
 
   await user.click(screen.getByRole("button", { name: "I've never played" }));
-  await user.click(screen.getByRole("button", { name: "CONTINUE" }));
+  await user.click(screen.getByRole("button", { name: "Continue" }));
 
   await user.click(screen.getByRole("button", { name: "Gospel" }));
-  await user.click(screen.getByRole("button", { name: "CONTINUE" }));
+  await user.click(screen.getByRole("button", { name: "Continue" }));
 
   await user.click(screen.getByRole("button", { name: "15 min" }));
-  await user.click(screen.getByRole("button", { name: "CONTINUE" }));
+  await user.click(screen.getByRole("button", { name: "Continue" }));
 
-  await user.click(screen.getByRole("button", { name: "START MY FIRST SHED" }));
+  await user.click(screen.getByRole("button", { name: "Start my first lesson" }));
 }
 
 describe("App first-run flow", () => {

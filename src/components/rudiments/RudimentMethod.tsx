@@ -151,15 +151,14 @@ export function RudimentMethod({ rudiment, onPracticeSeconds, onBeforePlay }: Pr
             The method
           </h2>
           <p className="mt-1 max-w-xl text-sm text-parchment/60">
-            How a teacher takes {rudiment.name.toLowerCase()} from a sticking to something you play in church. Work through
-            the steps in order; mark each one learned when you can play it cleanly at the goal tempo.
+            Do these steps in order. Tick a step when you can play it without mistakes at the goal speed.
           </p>
         </div>
         <div className="text-right">
           <p className="font-display text-2xl font-bold text-parchment">
             {progress.learned}/{progress.total}
           </p>
-          <p className="text-xs text-parchment/50">steps learned</p>
+          <p className="text-xs text-parchment/50">steps done</p>
         </div>
       </div>
 
@@ -301,7 +300,7 @@ function StepBody({
         className={learned ? "btn-quiet w-full" : "btn-stage w-full"}
       >
         <Check className="h-4 w-4" aria-hidden="true" />
-        {learned ? "Learned — mark as not yet" : "I can play this step cleanly"}
+        {learned ? "Done — undo" : "I can play this step"}
       </button>
     </div>
   );

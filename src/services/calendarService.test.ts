@@ -40,7 +40,7 @@ describe("calendarService", () => {
     expect(ics).toContain("END:VALARM");
     expect(ics.trim().endsWith("END:VCALENDAR")).toBe(true);
     expect(ics).toMatch(/DTSTART:\d{8}T\d{6}Z/);
-    expect(ics).toContain("SUMMARY:Abele Drums Coach — Today's Shed");
+    expect(ics).toContain("SUMMARY:Abele Drums Coach — Today's practice");
   });
 
   it("builds recurring daily morning and evening reminder events with RRULE", () => {
@@ -55,8 +55,8 @@ describe("calendarService", () => {
 
     expect((ics.match(/BEGIN:VEVENT/g) ?? []).length).toBe(2);
     expect(ics).toContain("RRULE:FREQ=DAILY");
-    expect(ics).toContain("Morning Shed");
-    expect(ics).toContain("Evening Shed");
+    expect(ics).toContain("Morning practice");
+    expect(ics).toContain("Evening practice");
   });
 
   it("omits the evening event when the evening reminder is disabled", () => {
@@ -69,7 +69,7 @@ describe("calendarService", () => {
       startDateKey: "2026-01-15",
     });
     expect((ics.match(/BEGIN:VEVENT/g) ?? []).length).toBe(1);
-    expect(ics).not.toContain("Evening Shed");
+    expect(ics).not.toContain("Evening practice");
   });
 
   it("respects Africa/Accra having no DST offset (07:00 local stays 07:00Z)", () => {

@@ -193,6 +193,17 @@ accuracy on groove/fill/church categories and every lesson with a kit score. The
 points at the weakest (or empty) skill with a lesson or the Timing Coach. The old mastered-count
 bars (`skillService.ts`) are no longer shown.
 
+## Plain language for beginners (2026-12-13)
+
+The user's learners are often complete beginners, so every screen uses plain words. Rules for new UI:
+say **Level** (never "Stage"), **practice** (never "shed"), **speed/BPM** with "goal speed" for target
+tempo, "no mistakes" instead of "clean", "loud/soft" instead of accent/dynamics, "Hands" for
+sticking (R = right, L = left, K = bass drum foot). Explain a term the first time it appears, keep
+helper text to one short sentence, and drop technical detail (file formats, RFC numbers, storage
+internals, source citations) from the UI. Level titles/subtitles in `curriculum.ts` are plain
+("Level 7 — Your first beats"); lesson names were simplified too. `DrumScore`'s key only explains
+the marks a lesson uses. The Metronome shows speed + Start first, options below.
+
 ## Rudiment method (2026-12-05)
 
 Each of the 40 rudiments has a teacher-style method — Learn it → Accents and dynamics → Inversions

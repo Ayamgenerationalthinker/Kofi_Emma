@@ -41,8 +41,8 @@ describe("Practice page — exiting a shed early", () => {
     const user = userEvent.setup();
     renderPractice();
 
-    await user.click(await screen.findByRole("button", { name: /^START$/ }));
-    await user.click(await screen.findByRole("button", { name: /Exit Shed/i }));
+    await user.click(await screen.findByRole("button", { name: /^Start$/ }));
+    await user.click(await screen.findByRole("button", { name: /^Exit$/i }));
     await user.click(await screen.findByRole("button", { name: /Save & Exit/i }));
 
     const session = getDb().sessions.find((s) => s.date === todayKey("Africa/Accra"));
@@ -59,11 +59,11 @@ describe("Practice page — exiting a shed early", () => {
     const user = userEvent.setup();
     renderPractice();
 
-    await user.click(await screen.findByRole("button", { name: /^START$/ }));
-    await user.click(await screen.findByRole("button", { name: /Exit Shed/i }));
+    await user.click(await screen.findByRole("button", { name: /^Start$/ }));
+    await user.click(await screen.findByRole("button", { name: /^Exit$/i }));
     await user.click(await screen.findByRole("button", { name: /Save & Exit/i }));
 
-    await waitFor(() => expect(screen.getByRole("button", { name: /^START$/ })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Start$/ })).toBeInTheDocument());
   });
 });
 
@@ -92,7 +92,7 @@ describe("SessionSummary — achievement discoverability", () => {
 
   it("links to the full Achievements page right next to a newly unlocked achievement", () => {
     renderSessionSummary(["first_practice"]);
-    expect(screen.getByText(/achievement unlocked/i)).toBeInTheDocument();
+    expect(screen.getByText(/new achievement/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /see all achievements/i })).toHaveAttribute("href", "/achievements");
   });
 

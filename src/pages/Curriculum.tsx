@@ -31,7 +31,7 @@ export function Curriculum() {
             tab === "curriculum" ? "border-gold-500 bg-gold-500/10 text-gold-300" : "border-charcoal-600 text-parchment/60",
           ].join(" ")}
         >
-          <ListTree className="h-4 w-4" /> Curriculum
+          <ListTree className="h-4 w-4" /> Lessons
         </button>
         <button
           type="button"
@@ -42,7 +42,7 @@ export function Curriculum() {
             tab === "handbook" ? "border-gold-500 bg-gold-500/10 text-gold-300" : "border-charcoal-600 text-parchment/60",
           ].join(" ")}
         >
-          <BookOpen className="h-4 w-4" /> Handbook
+          <BookOpen className="h-4 w-4" /> Theory
         </button>
       </div>
 
@@ -64,14 +64,14 @@ function CurriculumLevelList() {
       ...phase,
       unlocked,
       progress: exercises.length === 0 ? 0 : Math.round((mastered / exercises.length) * 100),
-      lockedMessage: unlocked ? null : `Master all Level ${phase.number - 1} prerequisites to unlock ${phase.title}.`,
+      lockedMessage: unlocked ? null : `Finish Level ${phase.number - 1} to open this level.`,
       exercises: unlocked ? exercises : [],
     };
   });
 
   return (
     <div>
-      <p className="mb-3 text-parchment/60">Master the foundation before earning the next level.</p>
+      <p className="mb-3 text-parchment/60">Finish each level to open the next one.</p>
 
       <div className="space-y-3">
         {phases.map((phase) => {

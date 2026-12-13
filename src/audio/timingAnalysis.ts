@@ -393,19 +393,19 @@ export function coachTiming(report: TimingReport): CoachVerdict {
     feedback.push({
       tone: "good",
       title: "Centred on the click",
-      detail: `On average you land ${Math.abs(mean).toFixed(0)} ms from the beat — that's right in the pocket.`,
+      detail: `On average you land ${Math.abs(mean).toFixed(0)} ms from the beat — that's right on time.`,
     });
   } else if (mean < 0) {
     feedback.push({
       tone: "warn",
-      title: `Rushing by ${Math.abs(mean).toFixed(0)} ms`,
+      title: `A little too early (rushing) by ${Math.abs(mean).toFixed(0)} ms`,
       detail:
         "You're playing ahead of the click. Relax your grip, breathe out, and let the click come to you — think of sitting slightly 'behind' the beat until the habit is gone.",
     });
   } else {
     feedback.push({
       tone: "warn",
-      title: `Dragging by ${mean.toFixed(0)} ms`,
+      title: `A little too late (dragging) by ${mean.toFixed(0)} ms`,
       detail:
         "You're landing behind the click. Start each stroke from a higher, ready position so the stick is already moving down when the beat arrives.",
     });
@@ -470,7 +470,7 @@ export function coachTiming(report: TimingReport): CoachVerdict {
   if (report.doubleHits > Math.max(2, report.expectedNotes * 0.05)) {
     feedback.push({
       tone: "info",
-      title: "Flammed or bounced notes",
+      title: "Double hits",
       detail: `${report.doubleHits} notes had two hits close together. Check both sticks start from the same height.`,
     });
   }

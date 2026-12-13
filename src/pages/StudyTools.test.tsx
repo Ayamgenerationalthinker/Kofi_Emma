@@ -30,9 +30,9 @@ describe("Study and feedback tools", () => {
     );
 
     expect(screen.getByRole("heading", { name: /Timing Coach/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Start take/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Calibrate now/i })).toBeInTheDocument();
-    expect(screen.getByText(/doesn't tell kick, snare and hi-hat apart/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Start$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Set up the mic/i })).toBeInTheDocument();
+    expect(screen.getByText(/can't tell different drums apart/i)).toBeInTheDocument();
   });
 
 });

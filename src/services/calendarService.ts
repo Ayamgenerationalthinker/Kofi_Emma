@@ -109,7 +109,7 @@ export function buildTodayIcs(params: { dateKey: string; timeZone: string; lesso
     uidSeed: `today-${dateKey}-${randomSeed()}`,
     start,
     durationMinutes: lesson.totalMinutes,
-    summary: "Abele Drums Coach — Today's Shed",
+    summary: "Abele Drums Coach — Today's practice",
     description,
     reminderMinutes: 10,
   });
@@ -145,7 +145,7 @@ export function buildCustomScheduleIcs(options: PracticeScheduleOptions): string
     uidSeed: `schedule-${randomSeed()}`,
     start,
     durationMinutes: options.durationMinutes,
-    summary: options.title ?? "Abele Drums Coach — Practice Shed",
+    summary: options.title ?? "Abele Drums Coach — Practice",
     description: workoutPlan,
     rrule: byDayRule,
     reminderMinutes: options.reminderMinutesBefore,
@@ -164,7 +164,7 @@ export function buildGoogleCalendarUrl(options: PracticeScheduleOptions): string
   const startStr = formatCompactUtc(start);
   const endStr = formatCompactUtc(end);
 
-  const title = encodeURIComponent(options.title ?? "Abele Drums Coach — Practice Shed");
+  const title = encodeURIComponent(options.title ?? "Abele Drums Coach — Practice");
   const details = encodeURIComponent(
     `Abele Drums Coach Practice Workout\nDuration: ${options.durationMinutes} minutes\nFocus: ${options.focusArea ?? "Gospel & Rudiments"}\nOpen Abele Drums Coach to begin.`
   );
@@ -190,7 +190,7 @@ export function buildRecurringPracticeIcs(params: {
         uidSeed: "recurring-morning",
         start: zonedTimeToUtc(startDateKey, morningTime, timeZone),
         durationMinutes: 45,
-        summary: "Abele Drums Coach — Morning Shed",
+        summary: "Abele Drums Coach — Morning practice",
         description: "Your 45-minute drum session is ready. Clean first. Fast later.",
         rrule: "RRULE:FREQ=DAILY",
         reminderMinutes: 10,
@@ -204,7 +204,7 @@ export function buildRecurringPracticeIcs(params: {
         uidSeed: "recurring-evening",
         start: zonedTimeToUtc(startDateKey, eveningTime, timeZone),
         durationMinutes: 45,
-        summary: "Abele Drums Coach — Evening Shed",
+        summary: "Abele Drums Coach — Evening practice",
         description: "Keep your consistency. Today's practice session is waiting.",
         rrule: "RRULE:FREQ=DAILY",
         reminderMinutes: 10,

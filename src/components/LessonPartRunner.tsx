@@ -82,7 +82,7 @@ export function LessonPartRunner({
     <div className="space-y-5">
       <div>
         <p className="text-sm text-gold-300">
-          Part {part.part} &middot; {part.duration} min
+          Part {part.part} of 4 &middot; {part.duration} min
         </p>
         <h2 className="text-xl font-bold">{part.title}</h2>
         <p className="text-sm text-parchment/60">{part.exerciseName}</p>

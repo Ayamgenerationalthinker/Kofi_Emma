@@ -1,43 +1,24 @@
 import { PHOTOS } from "../data/photos";
 import { themeColor } from "../lib/themeColor";
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { Flame, Gauge, Clock, CheckCircle2, ArrowRight, Trophy } from "lucide-react";
 import { useAppContext } from "../context/AppContext";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
-import { getProgressSummary, getBpmHistory, getAccuracyHistory, getRecentSessions } from "../services/progressService";
+import { getProgressSummary, getRecentSessions } from "../services/progressService";
 import { buildSkillTrends, lessonForSkill, skillToWorkOn, SKILL_EXPLANATION, type SkillTrend } from "../services/skillTrendService";
 import { loadTimingStore } from "../lib/timingStore";
 import { getUnlockedAchievements } from "../services/achievementService";
 import { ACHIEVEMENTS } from "../data/achievements";
-import { EmptyState } from "../components/StatusStates";
 import { getDb } from "../lib/localDb";
-
-const RANGES = [
-  { key: "7", label: "7 days" },
-  { key: "30", label: "30 days" },
-  { key: "90", label: "90 days" },
-  { key: "all", label: "All time" },
-];
-
-function parseRangeDays(value: string): number | "all" {
-  if (value === "all") return "all";
-  const n = Number(value);
-  return Number.isFinite(n) && n > 0 ? n : 30;
-}
 
 export function Progress() {
   const { user } = useAppContext();
-  const [range, setRange] = useState("30");
 
   useLocalDbVersion();
   const db = getDb();
   const summary = getProgressSummary(user!.timezone);
 
-  const rangeDays = parseRangeDays(range);
-  const bpmData = getBpmHistory({ days: rangeDays }).map((p) => ({ ...p, dateLabel: formatDate(p.date) }));
-  const accuracyData = getAccuracyHistory({ days: rangeDays }).map((p) => ({ ...p, dateLabel: formatDate(p.date) }));
 
   const skillTrends = buildSkillTrends(db.attempts || [], loadTimingStore().sessions);
   const focusSkill = skillToWorkOn(skillTrends);
@@ -59,33 +40,30 @@ export function Progress() {
   const yesterday = yesterdayDate.toISOString().split("T")[0];
 
   const attempts = db.attempts || [];
-  const fastestCleanAttempt = attempts
-    .filter((a) => a.accuracy >= 90)
-    .sort((a, b) => b.cleanBpm - a.cleanBpm)[0];
 
   return (
     <div className="space-y-8">
       {/* Header */}
       <div className="pt-2">
         <h1 className="text-[1.75rem] font-bold leading-tight md:text-4xl">Your progress</h1>
-        <p className="mt-1 text-sm text-parchment/60">Every clean rep adds up. Here's what your practice has built so far.</p>
+        <p className="mt-1 text-sm text-parchment/60">What you've done so far, and what to work on next.</p>
       </div>
 
       {/* Top 4 Core Metrics */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <SummaryCard
           icon={<Clock className="h-5 w-5" />}
-          label="Total Practice"
+          label="Time practised"
           value={`${Math.floor(summary.totalMinutesPracticed / 60)}h ${summary.totalMinutesPracticed % 60}m`}
         />
         <SummaryCard
           icon={<Flame className="h-5 w-5 text-warning" />}
-          label="Current Streak"
+          label="Days in a row"
           value={`${summary.streak.currentStreak} Days`}
         />
         <SummaryCard
           icon={<Gauge className="h-5 w-5 text-gold-400" />}
-          label="Fastest Clean BPM"
+          label="Best speed"
           value={summary.bestBpm ? `${summary.bestBpm} BPM` : "—"}
         />
         <SummaryCard
@@ -100,12 +78,12 @@ export function Progress() {
       <section className="panel p-6 shadow-[inset_0_0_0_1px_rgb(var(--c-gold-500)/0.25)]">
         <div className="flex items-start gap-4">
           <div className="flex-1">
-            <span className="text-sm font-semibold text-gold-300">Coach says</span>
+            <span className="text-sm font-semibold text-gold-300">What to do next</span>
             {summary.averageAccuracy >= 94 ? (
               <div>
-                <h3 className="text-base font-bold text-parchment">You are locked in. Ready to increase tempo!</h3>
+                <h3 className="text-base font-bold text-parchment">You're playing well. Time to speed up.</h3>
                 <p className="mt-1 text-xs text-parchment/70">
-                  Your accuracy average is {summary.averageAccuracy}%. Raise your tempo by 4–5 BPM, then confirm it with a Timing Coach take before you move on.
+                  Your average score is {summary.averageAccuracy}%. Go up 4–5 BPM, then check your timing with the Timing Coach.
                 </p>
                 <Link
                   to="/timing-coach"
@@ -132,9 +110,9 @@ export function Progress() {
               </div>
             ) : (
               <div>
-                <h3 className="text-base font-bold text-parchment">Build the daily practice habit.</h3>
+                <h3 className="text-base font-bold text-parchment">Practise a little every day.</h3>
                 <p className="mt-1 text-xs text-parchment/70">
-                  15 minutes of disciplined metronome work every day is superior to 2 hours once a week.
+                  15 minutes every day is better than 2 hours once a week.
                 </p>
                 <Link
                   to="/practice"
@@ -162,15 +140,15 @@ export function Progress() {
           />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/20" />
           <div className="relative max-w-md">
-            <h2 className="text-2xl font-bold leading-tight text-white">Your story starts with one session</h2>
+            <h2 className="text-2xl font-bold leading-tight text-white">Start your first practice</h2>
             <p className="mt-2 text-sm text-white/75">
-              Complete your first practice session to build your skill history, personal records, and unlocked achievements.
+              Your progress will show up here after your first practice.
             </p>
             <Link
               to="/practice"
               className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-display font-bold text-[#111]"
             >
-              Start First Practice <ArrowRight className="h-4 w-4" />
+              Start practising <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -196,18 +174,12 @@ export function Progress() {
       <section className="panel p-6">
         <div className="flex items-center gap-2 font-display text-lg font-bold text-gold-300">
           <Trophy className="h-4 w-4" />
-          Personal Records & Milestones
+          Your best
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="panel-raised p-4">
-            <span className="text-xs text-parchment/50">Longest Streak</span>
+            <span className="text-xs text-parchment/50">Most days in a row</span>
             <p className="mt-1 font-display text-2xl font-bold text-warning">{summary.streak.longestStreak} Days</p>
-          </div>
-          <div className="panel-raised p-4">
-            <span className="text-xs text-parchment/50">Fastest Clean Groove</span>
-            <p className="mt-1 font-display text-2xl font-bold text-gold-400">
-              {fastestCleanAttempt ? `${fastestCleanAttempt.cleanBpm} BPM` : "—"}
-            </p>
           </div>
           <div className="panel-raised p-4">
             <span className="text-xs text-parchment/50">Achievements unlocked</span>
@@ -223,7 +195,7 @@ export function Progress() {
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-parchment">Practice history</h2>
-            <span className="text-xs text-parchment/40">{recentSessions.length} Recent Logs</span>
+            <span className="text-xs text-parchment/40">Last {recentSessions.length}</span>
           </div>
 
           <div className="divide-y divide-charcoal-800 panel">
@@ -242,7 +214,7 @@ export function Progress() {
                       <span className="text-xs text-parchment/60">{s.date}</span>
                     </div>
                     <p className="mt-1 text-sm font-bold text-parchment">
-                      Shed Practice Session &middot; {s.totalMinutes} min
+                      Practice · {s.totalMinutes} min
                     </p>
                   </div>
                   <div className="flex items-center gap-4 text-xs text-parchment/50">
@@ -256,66 +228,6 @@ export function Progress() {
         </section>
       )}
 
-      {/* CHARTS WITH RANGE SELECTOR */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-bold text-parchment">Trends</h2>
-          <div className="flex flex-wrap gap-1.5">
-            {RANGES.map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                onClick={() => setRange(r.key)}
-                className={`rounded-lg px-3 py-1 text-xs font-semibold ${
-                  range === r.key
-                    ? "bg-gold-500 text-charcoal-950 font-bold"
-                    : "border border-charcoal-700 bg-charcoal-800 text-parchment/60 hover:text-parchment"
-                }`}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-2">
-          {/* BPM Chart */}
-          <div className="panel p-5">
-            <h3 className="mb-3 text-sm font-bold text-parchment">Clean BPM Progression</h3>
-            {bpmData.length === 0 ? (
-              <EmptyState message="Complete an exercise session to track your clean BPM trend." />
-            ) : (
-              <ResponsiveContainer width="100%" height={240}>
-                <LineChart data={bpmData} margin={{ left: 0, right: 16, top: 8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={themeColor("line", 0.08)} />
-                  <XAxis dataKey="dateLabel" stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} />
-                  <YAxis stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} width={36} />
-                  <Tooltip contentStyle={{ background: themeColor("charcoal-900"), border: `1px solid ${themeColor("charcoal-600")}`, color: themeColor("parchment") }} />
-                  <Line type="monotone" dataKey="cleanBpm" name="Clean BPM" stroke={themeColor("gold-500")} strokeWidth={2.5} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            )}
-          </div>
-
-          {/* Accuracy Chart */}
-          <div className="panel p-5">
-            <h3 className="mb-3 text-sm font-bold text-parchment">Accuracy Over Time</h3>
-            {accuracyData.length === 0 ? (
-              <EmptyState message="Complete an exercise session to track your accuracy trend." />
-            ) : (
-              <ResponsiveContainer width="100%" height={240}>
-                <LineChart data={accuracyData} margin={{ left: 0, right: 16, top: 8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={themeColor("line", 0.08)} />
-                  <XAxis dataKey="dateLabel" stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} />
-                  <YAxis domain={[0, 100]} stroke={themeColor("parchment", 0.4)} tick={{ fontSize: 11, fill: themeColor("parchment", 0.65) }} width={36} />
-                  <Tooltip contentStyle={{ background: themeColor("charcoal-900"), border: `1px solid ${themeColor("charcoal-600")}`, color: themeColor("parchment") }} />
-                  <Line type="monotone" dataKey="accuracy" name="Accuracy %" stroke={themeColor("success")} strokeWidth={2.5} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            )}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
