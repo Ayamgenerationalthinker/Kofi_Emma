@@ -8,10 +8,10 @@ function getBreadcrumb(pathname: string): { section?: string; current: string } 
   if (pathname === "/") return { current: "Home" };
   if (pathname === "/learn") return { current: "Learn" };
   if (pathname.startsWith("/curriculum/")) return { section: "Learn", current: "Exercise Studio" };
-  if (pathname === "/curriculum") return { section: "Learn", current: "11-Stage Curriculum" };
+  if (pathname === "/curriculum") return { section: "Learn", current: "Lessons" };
   if (pathname.startsWith("/rudiments/")) return { section: "Learn", current: "Rudiment Studio" };
   if (pathname === "/rudiments") return { section: "Learn", current: "40 PAS Rudiments" };
-  if (pathname === "/practice") return { current: "Daily Practice Shed" };
+  if (pathname === "/practice") return { current: "Practice" };
   if (pathname === "/timing-coach") return { current: "Timing Coach" };
   if (pathname === "/library") return { section: "Learn", current: "Knowledge Base" };
   if (pathname === "/metronome") return { section: "Tools", current: "Web Audio Metronome" };

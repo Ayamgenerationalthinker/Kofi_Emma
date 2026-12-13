@@ -32,7 +32,7 @@ describe("Rudiment method on the rudiment page", () => {
   it("shows the seven-step method for the paradiddle, starting at step 1", () => {
     renderAt("/rudiments/pas-16");
     expect(screen.getByRole("heading", { name: "The method" })).toBeInTheDocument();
-    for (const title of ["Learn it", "Accents and dynamics", "Inversions", "New rhythms", "Around the kit", "Grooves", "Fills"]) {
+    for (const title of ["Learn it", "Loud and soft", "Start on another note", "New rhythms", "Around the kit", "Beats", "Fills"]) {
       expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     }
     expect(screen.getByText("0/7")).toBeInTheDocument();
@@ -42,10 +42,10 @@ describe("Rudiment method on the rudiment page", () => {
   it("marking a step learned saves progress and opens the next step", async () => {
     const user = userEvent.setup();
     renderAt("/rudiments/pas-16");
-    await user.click(screen.getByRole("button", { name: /I can play this step cleanly/i }));
+    await user.click(screen.getByRole("button", { name: /I can play this step/i }));
     expect(getMethodProgress("pas-16")).toMatchObject({ learned: 1, nextStepId: "accents" });
     expect(screen.getByText("1/7")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: 'Play Accent on the "e"' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: 'Play Loud on the "e"' })).toBeInTheDocument();
   });
 
   it("plays an exercise and switches the button to Stop", async () => {
@@ -62,6 +62,6 @@ describe("Rudiment method on the rudiment page", () => {
     await user.click(within(card).getByRole("link", { name: /check your timing/i }));
     expect(await screen.findByRole("heading", { name: "Timing Coach" })).toBeInTheDocument();
     expect(screen.getByText("60")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /16ths/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /4 per click/ })).toHaveAttribute("aria-pressed", "true");
   });
 });

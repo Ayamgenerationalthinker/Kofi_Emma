@@ -104,7 +104,7 @@ export function Practice() {
   if (stage === "intro") {
     return (
       <div className="mx-auto max-w-3xl space-y-6 pt-2">
-        <PhotoHeader photo={PHOTOS.blueToms} title="Today's Shed">
+        <PhotoHeader photo={PHOTOS.blueToms} title="Today's practice">
           <span className="block text-white/70">{lesson.phaseTitle.replace(" — ", ": ")}</span>
           {lesson.coachMessage}
         </PhotoHeader>
@@ -136,7 +136,7 @@ export function Practice() {
         </section>
 
         <button type="button" onClick={beginSession} className="btn-stage w-full py-4 text-lg sm:w-auto sm:px-12">
-          START
+          Start
         </button>
       </div>
     );
@@ -165,11 +165,11 @@ export function Practice() {
         onClick={() => setExitConfirmOpen(true)}
         className="mb-4 flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-parchment/60 hover:text-parchment"
       >
-        <X className="h-4 w-4" /> Exit Shed
+        <X className="h-4 w-4" /> Exit
       </button>
       <LessonPartRunner key={activePart.exerciseId + stage} part={activePart} sessionId={sessionId} onComplete={handlePartComplete} />
 
-      <ActionSheet open={exitConfirmOpen} onClose={() => setExitConfirmOpen(false)} title="Leave the shed?">
+      <ActionSheet open={exitConfirmOpen} onClose={() => setExitConfirmOpen(false)} title="Stop practising?">
         <div className="space-y-4">
           <p className="text-sm text-parchment/70">Your progress from this session will be saved.</p>
           <div className="flex flex-col gap-2">
@@ -226,19 +226,19 @@ export function SessionSummary({
 
   const win =
     masteredCount > 0
-      ? `You mastered ${masteredCount} exercise${masteredCount > 1 ? "s" : ""} today. That's real progress.`
+      ? `You finished ${masteredCount} lesson${masteredCount > 1 ? "s" : ""} today. That's real progress.`
       : progress.bestBpm > startingBestBpm
-        ? `Your clean BPM improved from ${startingBestBpm || 0} → ${progress.bestBpm}.`
+        ? `Your best speed went up from ${startingBestBpm || 0} to ${progress.bestBpm} BPM.`
         : "You showed up and put in the work. That's how it's built.";
 
   return (
     <div className="space-y-6 text-center">
       <Flame className="mx-auto h-10 w-10 text-gold-400" />
-      <h1 className="text-2xl font-black">Shed Complete</h1>
+      <h1 className="text-2xl font-black">Practice done</h1>
       <p className="text-parchment/70">{totalMinutes} minutes</p>
 
       <div className="mx-auto max-w-md rounded-xl border border-gold-600/40 bg-charcoal-900/60 p-4">
-        <p className="text-sm text-gold-300">Your Win</p>
+        <p className="text-sm text-gold-300">Today's win</p>
         <p className="mt-1 text-parchment/80">{win}</p>
       </div>
 
@@ -253,7 +253,7 @@ export function SessionSummary({
                   <Flame className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm text-gold-300">Achievement Unlocked</p>
+                  <p className="text-sm text-gold-300">New achievement</p>
                   <p className="text-sm font-bold">{def.title}</p>
                 </div>
               </div>
@@ -271,10 +271,10 @@ export function SessionSummary({
       )}
 
       <div className="mx-auto grid max-w-md grid-cols-2 gap-4">
-        <SummaryTile label="Exercises" value={exerciseCount} />
-        <SummaryTile label="Mastered" value={masteredCount} />
-        <SummaryTile label="Avg Accuracy" value={progress.hasAnyData ? `${progress.averageAccuracy}%` : "—"} />
-        <SummaryTile label="Streak" value={`${progress.streak.currentStreak}d`} />
+        <SummaryTile label="Parts played" value={exerciseCount} />
+        <SummaryTile label="Lessons finished" value={masteredCount} />
+        <SummaryTile label="Average score" value={progress.hasAnyData ? `${progress.averageAccuracy}%` : "—"} />
+        <SummaryTile label="Days in a row" value={progress.streak.currentStreak} />
       </div>
       <div className="flex flex-col items-center gap-3">
         <Link to="/" className="rounded-full bg-gold-500 px-8 py-3 font-bold text-charcoal-950 hover:bg-gold-400">

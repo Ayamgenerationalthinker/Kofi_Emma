@@ -85,7 +85,7 @@ export function MetronomeControls({
         ].join(" ")}
       >
         {isRunning ? <Pause className="h-7 w-7" /> : <Play className="h-7 w-7" />}
-        {isRunning ? "STOP" : "START"}
+        {isRunning ? "Stop" : "Start"}
       </button>
 
       <div className="flex w-full max-w-sm items-center gap-3">
@@ -111,7 +111,7 @@ export function MetronomeControls({
             accentOn ? "border-gold-500 bg-gold-500/10 text-gold-300" : "border-charcoal-600 text-parchment/60",
           ].join(" ")}
         >
-          Beat 1 Accent: {accentOn ? "ON" : "OFF"}
+          Louder first beat: {accentOn ? "On" : "Off"}
         </button>
       )}
 
@@ -119,9 +119,9 @@ export function MetronomeControls({
         <button
           type="button"
           onClick={onTap}
-          className="rounded-lg border border-charcoal-600 px-6 py-3 text-sm font-semibold uppercase tracking-wide hover:border-gold-500"
+          className="rounded-lg border border-charcoal-600 px-6 py-3 text-sm font-semibold hover:border-gold-500"
         >
-          Tap Tempo
+          Tap to set speed
         </button>
         {tapDetectedBpm != null && (
           <button

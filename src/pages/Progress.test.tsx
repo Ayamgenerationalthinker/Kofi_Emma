@@ -32,7 +32,7 @@ describe("Progress page", () => {
 
   it("shows an empty state before any practice data exists", () => {
     renderProgress();
-    expect(screen.getByText(/Complete your first practice session/i)).toBeInTheDocument();
+    expect(screen.getByText(/Your progress will show up here/i)).toBeInTheDocument();
   });
 
   it("shows real skill progress and an achievements summary once there is practice data", () => {

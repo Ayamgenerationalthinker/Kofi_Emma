@@ -38,12 +38,12 @@ export function PerformanceLogForm({
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (cleanBpm < 0) return setFormError("Clean BPM cannot be negative.");
-    if (accuracy < 0 || accuracy > 100) return setFormError("Accuracy must be between 0 and 100.");
-    if (durationMinutes <= 0) return setFormError("Duration must be positive.");
+    if (cleanBpm < 0) return setFormError("Speed can't be below 0.");
+    if (accuracy < 0 || accuracy > 100) return setFormError("Score must be between 0 and 100.");
+    if (durationMinutes <= 0) return setFormError("Minutes must be more than 0.");
     const maxBpmValue = maximumBpm.trim() === "" ? null : Number(maximumBpm);
     if (maxBpmValue !== null && cleanBpm > maxBpmValue) {
-      return setFormError("Clean BPM cannot exceed maximum BPM.");
+      return setFormError("Your no-mistakes speed can't be higher than the fastest speed you tried.");
     }
     setFormError(null);
     const measuredNote =
@@ -56,12 +56,15 @@ export function PerformanceLogForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 panel p-4">
-      <h3 className="font-bold">Log this attempt</h3>
+      <div>
+        <h3 className="font-bold">How did it go?</h3>
+        <p className="text-xs text-parchment/55">Saving this tracks your progress and tells you when you're ready for the next lesson.</p>
+      </div>
 
       {measured && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gold-500/40 bg-gold-500/10 px-3 py-2 text-sm">
           <span>
-            Timing Coach measured <strong>{measured.accuracyPercent}%</strong> at {measured.bpm} BPM
+            Your Timing Coach score: <strong>{measured.accuracyPercent}%</strong> at {measured.bpm} BPM
           </span>
           <button
             type="button"
@@ -72,13 +75,13 @@ export function PerformanceLogForm({
             }}
             className="rounded-md bg-gold-500 px-3 py-1 text-xs font-bold text-charcoal-950 hover:bg-gold-400 disabled:opacity-60"
           >
-            {usedMeasured ? "Applied" : "Use measured accuracy"}
+            {usedMeasured ? "Used" : "Use this score"}
           </button>
         </div>
       )}
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Clean BPM">
+        <Field label="Fastest speed with no mistakes (BPM)">
           <input
             type="number"
             min={0}
@@ -87,16 +90,7 @@ export function PerformanceLogForm({
             className="w-full rounded-md border border-charcoal-600 bg-charcoal-950 px-3 py-2"
           />
         </Field>
-        <Field label="Maximum BPM (optional)">
-          <input
-            type="number"
-            min={0}
-            value={maximumBpm}
-            onChange={(e) => setMaximumBpm(e.target.value)}
-            className="w-full rounded-md border border-charcoal-600 bg-charcoal-950 px-3 py-2"
-          />
-        </Field>
-        <Field label="Accuracy %">
+        <Field label="Score out of 100 (100 = no mistakes)">
           <input
             type="number"
             min={0}
@@ -106,7 +100,7 @@ export function PerformanceLogForm({
             className="w-full rounded-md border border-charcoal-600 bg-charcoal-950 px-3 py-2"
           />
         </Field>
-        <Field label="Duration (minutes)">
+        <Field label="Minutes practised">
           <input
             type="number"
             min={1}
@@ -117,7 +111,19 @@ export function PerformanceLogForm({
         </Field>
       </div>
 
-      <Field label="Perceived difficulty (1-5)">
+      <details className="rounded-md border border-charcoal-700 px-3 py-2">
+        <summary className="cursor-pointer text-sm text-parchment/70">More details (optional)</summary>
+        <div className="mt-3 space-y-4">
+        <Field label="Fastest speed you tried, even with mistakes (BPM)">
+          <input
+            type="number"
+            min={0}
+            value={maximumBpm}
+            onChange={(e) => setMaximumBpm(e.target.value)}
+            className="w-full rounded-md border border-charcoal-600 bg-charcoal-950 px-3 py-2"
+          />
+        </Field>
+      <Field label="How hard was it? (1 = easy, 5 = very hard)">
         <input
           type="range"
           min={1}
@@ -134,10 +140,13 @@ export function PerformanceLogForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={2}
-          placeholder="e.g. Kick doubles become uneven above 125 BPM."
+          placeholder="e.g. My left hand gets tired after 2 minutes."
           className="w-full rounded-md border border-charcoal-600 bg-charcoal-950 px-3 py-2"
         />
       </Field>
+
+        </div>
+      </details>
 
       {formError && (
         <p role="alert" className="text-sm text-danger">
@@ -150,7 +159,7 @@ export function PerformanceLogForm({
         disabled={submitting}
         className="w-full rounded-md bg-gold-500 py-3 font-bold text-charcoal-950 hover:bg-gold-400 disabled:opacity-50"
       >
-        {submitting ? "Saving..." : "Mark Attempt"}
+        {submitting ? "Saving..." : "Save"}
       </button>
     </form>
   );

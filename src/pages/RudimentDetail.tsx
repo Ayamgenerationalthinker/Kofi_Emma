@@ -22,7 +22,7 @@ export function RudimentDetail() {
     return (
       <div className="space-y-4">
         <Link to="/rudiments" className="inline-flex items-center gap-1 text-xs text-parchment/60 hover:text-gold-400">
-          <ArrowLeft className="h-4 w-4" /> Back to 40 Rudiments School
+          <ArrowLeft className="h-4 w-4" /> All rudiments
         </Link>
         <EmptyState message="The requested PAS rudiment could not be found." />
       </div>
@@ -181,10 +181,10 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
           to="/rudiments"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-parchment/60 hover:text-gold-400 transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to 40 Rudiments
+          <ArrowLeft className="h-4 w-4" /> All rudiments
         </Link>
         <span className="rounded-full border border-gold-600/40 bg-gold-500/10 px-3 py-0.5 text-xs font-mono font-bold text-gold-300">
-          PAS #{rudiment.number} &middot; {rudiment.categoryLabel}
+          No. {rudiment.number} &middot; {rudiment.categoryLabel}
         </span>
       </div>
 
@@ -194,7 +194,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
           <div>
             <h1 className="text-2xl font-black text-parchment md:text-3xl">{rudiment.name}</h1>
             <p className="mt-1 text-xs text-parchment/60">
-              Subdivision: <strong className="text-gold-300">{rudiment.subdivision}</strong> &middot; Meter: <strong className="text-gold-300">{rudiment.timeSignature}</strong>
+              {rudiment.description}
             </p>
           </div>
 
@@ -231,13 +231,20 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
               Click only
             </button>
           </div>
+          <p className="mt-2 text-xs text-parchment/55 sm:text-right">
+            {mode === "LISTEN"
+              ? "Hear how it sounds."
+              : mode === "METRONOME_AND_RUDIMENT"
+                ? "Play along with the drums and the click."
+                : "Now you play it, with just the click."}
+          </p>
         </div>
 
         {/* Count-In Banner */}
         {countInBeat !== null && (
           <div className="mt-6 flex items-center justify-center rounded-2xl border border-gold-500 bg-gold-500/20 py-4 text-center animate-pulse">
             <span className="font-display text-3xl font-black text-gold-300 sm:text-4xl">
-              COUNT-IN: {countInBeat}
+              Get ready: {countInBeat}
             </span>
           </div>
         )}
@@ -245,14 +252,14 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
         {/* Sticking Notation Grid */}
         <div className="mt-6 rounded-2xl border border-charcoal-800 bg-charcoal-950/90 p-5 md:p-6">
           <div className="flex items-center justify-between text-xs text-parchment/50">
-            <span>Sticking Pattern ({useLeftLead ? "Left Lead" : "Right Lead"})</span>
+            <span>Hands — starting with the {useLeftLead ? "left" : "right"}</span>
             {rudiment.alternateStrokes && (
               <button
                 type="button"
                 onClick={() => setUseLeftLead(!useLeftLead)}
                 className="font-bold text-gold-400 hover:text-gold-300 underline"
               >
-                Switch to {useLeftLead ? "Right" : "Left"} Lead
+                Start with the {useLeftLead ? "right" : "left"} hand
               </button>
             )}
           </div>
@@ -274,7 +281,6 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
               }
               const isAccent = stroke.accent;
               const isGrace = stroke.grace;
-              const isDiddle = stroke.diddle;
 
               return (
                 <div
@@ -297,7 +303,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                     {stroke.bounce ? stroke.hand + stroke.hand : stroke.hand}
                   </span>
                   <span className="text-[9px] uppercase tracking-wider text-parchment/40">
-                    {isGrace ? "grace" : stroke.bounce ? "double" : isDiddle ? "diddle" : isAccent ? "accent" : "tap"}
+                    {isGrace ? "soft" : stroke.bounce ? "double" : isAccent ? "loud" : "normal"}
                   </span>
                 </div>
               );
@@ -311,7 +317,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
           <div className="flex-1 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-parchment/60">
-                {isOcoMode ? `Open-Close-Open Ramp (${ocoStage})` : "Practice Tempo"}
+                {isOcoMode ? `Slow → fast → slow (${ocoStage === "ACCEL" ? "speeding up" : ocoStage === "DECEL" ? "slowing down" : ocoStage === "PEAK" ? "fastest" : "ready"})` : "Speed"}
               </span>
               <span className="font-mono text-lg font-black text-gold-400">{bpm} BPM</span>
             </div>
@@ -368,11 +374,11 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
               ].join(" ")}
             >
               
-              OCO Ramp: {isOcoMode ? "ON" : "OFF"}
+              Slow → fast → slow: {isOcoMode ? "On" : "Off"}
             </button>
 
             <div className="flex items-center gap-1.5 panel px-3 py-2 text-xs">
-              <span className="text-parchment/50">Count-In:</span>
+              <span className="text-parchment/50">Count in:</span>
               {[0, 1, 2].map((bars) => (
                 <button
                   key={bars}
@@ -384,7 +390,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                     countInBars === bars ? "bg-gold-500 text-charcoal-950" : "text-parchment/60 hover:text-parchment",
                   ].join(" ")}
                 >
-                  {bars === 0 ? "Off" : `${bars} Bar`}
+                  {bars === 0 ? "Off" : `${bars} bar${bars > 1 ? "s" : ""}`}
                 </button>
               ))}
             </div>
@@ -396,7 +402,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                 className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-warning px-8 py-3 text-sm font-black text-charcoal-950 shadow-lg shadow-warning/20 hover:bg-warning active:scale-95"
               >
                 <Square className="h-4 w-4 fill-current" />
-                STOP
+                Stop
               </button>
             ) : (
               <button
@@ -405,7 +411,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                 className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-gold-500 px-8 py-3 text-sm font-black text-charcoal-950 shadow-lg shadow-gold-500/20 hover:bg-gold-400 active:scale-95"
               >
                 <Play className="h-4 w-4 fill-current" />
-                START {mode === "PRACTICE" ? "PRACTICE" : "DEMO"}
+                Play
               </button>
             )}
           </div>
@@ -416,13 +422,13 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
       <div className="grid gap-4 md:grid-cols-2">
         {/* Evenness & Spacing */}
         <div className="panel p-5">
-          <h3 className="font-display text-base font-bold text-gold-300">Evenness & Sound Quality</h3>
+          <h3 className="font-display text-base font-bold text-gold-300">How it should sound</h3>
           <p className="mt-2 text-sm text-parchment leading-relaxed">{rudiment.evennessTip}</p>
         </div>
 
         {/* Drum Kit Application */}
         <div className="panel p-5">
-          <h3 className="font-display text-base font-bold text-gold-300">Drum Set Application</h3>
+          <h3 className="font-display text-base font-bold text-gold-300">On the drum kit</h3>
           <p className="mt-2 text-sm text-parchment leading-relaxed">{rudiment.kitApplication}</p>
         </div>
       </div>
@@ -439,7 +445,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
       {/* Challenge & Practice Logger */}
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-gold-500/30 bg-gold-500/5 p-6 sm:flex-row sm:items-center">
         <div>
-          <span className="font-display text-base font-bold text-gold-300">Mastery Challenge</span>
+          <span className="font-display text-base font-bold text-gold-300">Final test</span>
           <h4 className="mt-1 text-base font-bold text-parchment">{rudiment.challengeTarget}</h4>
           <p className="mt-0.5 text-xs text-parchment/60">
             {loggedMinutes !== null ? (

@@ -17,8 +17,8 @@ describe("Curriculum page", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Master all Level 0 prerequisites/)).toBeInTheDocument();
-    expect(screen.getAllByText(/Stage 1 — Hand Technique/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Finish Level 0 to open this level/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Level 1 — Hand technique/).length).toBeGreaterThan(0);
   });
 
   it("shows the first stage-0 exercise as available once expanded", async () => {
@@ -29,8 +29,8 @@ describe("Curriculum page", () => {
       </MemoryRouter>
     );
 
-    await user.click(screen.getByText(/Stage 0 — Orientation/).closest("button")!);
-    expect(await screen.findByText("5-Piece Drum Kit Anatomy & Setup")).toBeInTheDocument();
+    await user.click(screen.getByText(/Level 0 — Meet the drum kit/).closest("button")!);
+    expect(await screen.findByText("The Parts of the Drum Kit")).toBeInTheDocument();
     expect(screen.getByText("Available")).toBeInTheDocument();
   });
 });

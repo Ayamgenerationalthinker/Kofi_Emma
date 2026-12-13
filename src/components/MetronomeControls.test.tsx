@@ -55,7 +55,7 @@ describe("MetronomeControls", () => {
   it("calls onTap when Tap Tempo is clicked", async () => {
     const user = userEvent.setup();
     const props = setup();
-    await user.click(screen.getByRole("button", { name: /tap tempo/i }));
+    await user.click(screen.getByRole("button", { name: /tap to set speed/i }));
     expect(props.onTap).toHaveBeenCalledTimes(1);
   });
 

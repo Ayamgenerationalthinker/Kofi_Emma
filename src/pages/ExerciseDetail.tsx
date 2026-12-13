@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   ArrowRight,
-  BookOpen,
 } from "lucide-react";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
 import { getDb } from "../lib/localDb";
@@ -125,7 +124,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="text-sm text-parchment/55">
-              {phase?.title.replace(" — ", ": ")} · {exercise.styleLabel}
+              {phase?.title.replace(" — ", ": ")}
             </span>
           </div>
           <StatusBadge status={progress?.status ?? "AVAILABLE"} />
@@ -134,47 +133,21 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
         <h1 className="mt-3 text-[1.75rem] font-bold leading-tight text-parchment md:text-4xl">{exercise.name}</h1>
         <p className="mt-2 text-sm text-parchment/80 leading-relaxed">{exercise.description}</p>
 
-        {/* Source Attribution Tag */}
-        {exercise.source && (
-          <div className="mt-4 inline-flex items-center gap-2 panel-raised px-3 py-1.5 text-xs text-parchment/60">
-            <BookOpen className="h-3.5 w-3.5 text-gold-400" />
-            <span>
-              Source: <strong className="text-parchment/90">{exercise.source.name}</strong>
-              {exercise.source.chapter ? ` — ${exercise.source.chapter}` : ""}
-              {exercise.source.page ? ` (p. ${exercise.source.page})` : ""}
-            </span>
-          </div>
-        )}
+        <p className="mt-3 text-sm text-parchment/65">
+          <span className="font-semibold text-parchment/80">Why: </span>
+          {exercise.purpose}
+        </p>
       </header>
-
-      {/* 1. UNDERSTAND & WHY */}
-      <section className="panel p-6 shadow-md">
-<h2 className="font-display text-lg font-bold text-parchment">Why you are learning this</h2>
-        <p className="mt-2 text-sm text-parchment/80 leading-relaxed">{exercise.purpose}</p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {exercise.skills?.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-lg border border-charcoal-700 bg-charcoal-800/80 px-2.5 py-1 text-xs font-medium text-parchment/70"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-      </section>
 
       {/* 2. HEAR IT AND PLAY IT */}
       <section className="panel p-6 shadow-md">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-lg font-bold text-parchment">Hear it, then play it</h2>
-          <span className="text-xs text-parchment/60">
-            {exercise.timeSignature} &middot;{" "}
-            {exercise.timeSignature === "6/8" && exercise.subdivision === "triplet" ? "8th" : exercise.subdivision} notes
-            {isPlaying && (
-              <> &middot; practising {Math.floor(practiceSeconds / 60)}:{(practiceSeconds % 60).toString().padStart(2, "0")}</>
-            )}
-          </span>
+          {isPlaying && (
+            <span className="text-xs text-parchment/60">
+              Practising {Math.floor(practiceSeconds / 60)}:{(practiceSeconds % 60).toString().padStart(2, "0")}
+            </span>
+          )}
         </div>
         <div className="mt-4">
           <DrumScore
@@ -187,19 +160,19 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
           />
         </div>
         <p className="mt-3 text-xs text-parchment/45">
-          Start at {exercise.minimumBpm} BPM. Target: {exercise.targetBpm} BPM, clean, before moving on.
+          Start slowly at {exercise.minimumBpm} BPM. When you can play it at {exercise.targetBpm} BPM with no mistakes, you're ready to move on.
         </p>
       </section>
 
       {/* 4. TECHNIQUE & COMMON MISTAKES */}
       <section className="grid gap-4 sm:grid-cols-2">
         <div className="panel p-5">
-<h2 className="font-display text-lg font-bold text-parchment">Technique</h2>
+<h2 className="font-display text-lg font-bold text-parchment">How to play it</h2>
           <p className="mt-2 text-xs text-parchment/80 leading-relaxed">{exercise.techniqueNotes}</p>
         </div>
 
         <div className="panel p-5">
-          <h2 className="font-display text-lg font-bold text-parchment">Common mistakes</h2>
+          <h2 className="font-display text-lg font-bold text-parchment">Watch out for</h2>
           <ul className="mt-2 space-y-1.5 text-xs text-parchment/70 list-disc list-inside leading-relaxed">
             {exercise.commonMistakes.map((mistake, idx) => (
               <li key={idx}>{mistake}</li>
@@ -212,9 +185,7 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
       {exercise.applications && exercise.applications.length > 0 && (
         <section className="rounded-2xl border border-gold-500/30 bg-charcoal-900/60 p-6">
 <h2 className="font-display text-lg font-bold text-parchment">On the kit</h2>
-          <p className="mt-1 text-xs text-parchment/70">
-            Take this pattern from the practice pad to the drum set:
-          </p>
+          <p className="mt-1 text-xs text-parchment/70">Lessons that use this on the drum kit:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {exercise.applications.map((appId) => {
               const appExercise = getExercise(appId);
@@ -236,17 +207,17 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
 
       {/* 6. MASTERY CRITERIA & UNLOCK NEXT */}
       <section className="rounded-3xl border border-gold-500/40 bg-gradient-to-br from-charcoal-900 to-charcoal-950 p-6 md:p-8 shadow-xl">
-<h2 className="font-display text-lg font-bold text-parchment">When it's mastered</h2>
+<h2 className="font-display text-lg font-bold text-parchment">Ready to move on?</h2>
 
         <div className="mt-4 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-base font-bold text-parchment">
-              {isMastered ? "Lesson Mastered!" : "Mastery Requirements"}
+              {isMastered ? "Lesson done" : "You're ready when"}
             </h3>
             <p className="mt-1 text-xs text-parchment/70">
               {isMastered
-                ? `You have mastered this exercise at ${progress?.cleanBpm ?? exercise.targetBpm} BPM.`
-                : `Play cleanly at target tempo (${exercise.targetBpm} BPM) with consistent dynamic control.`}
+                ? `You finished this lesson at ${progress?.cleanBpm ?? exercise.targetBpm} BPM.`
+                : `you can play it at ${exercise.targetBpm} BPM with no mistakes, loud and soft notes where they should be.`}
             </p>
           </div>
 
@@ -258,11 +229,11 @@ function ExerciseDetailView({ exercise }: { exercise: CurriculumExercise }) {
           >
             {isMastered ? (
               <>
-                <CheckCircle2 className="h-4 w-4 text-charcoal-950" /> Continue to Next Lesson
+                <CheckCircle2 className="h-4 w-4 text-charcoal-950" /> Next lesson
               </>
             ) : (
               <>
-                <CheckCircle2 className="h-4 w-4 text-charcoal-950" /> Complete & Unlock Next
+                <CheckCircle2 className="h-4 w-4 text-charcoal-950" /> I can play it — next lesson
               </>
             )}
             <ArrowRight className="h-4 w-4" />
