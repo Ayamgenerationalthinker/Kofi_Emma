@@ -261,8 +261,8 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     id: "learn",
     title: "Learn it",
     teacherNote:
-      "Before anything fancy, the sticking must be automatic with either hand leading. Start slow enough that every stroke is perfect — speed comes later and only from clean repetitions.",
-    listenFor: ornamentAdvice(base) ?? "Every note the same volume and the same distance apart, except the written accents.",
+      "Learn the hand pattern until you can play it without thinking, starting with either hand. Go slow enough that every note is right.",
+    listenFor: ornamentAdvice(base) ?? "Every note the same loudness and the same distance apart, except the loud (gold) notes.",
     exercises: [
       exercise("learn-r", "Right hand lead", r.sticking, cycle(base, loopLength(base.length, npb)).map((n) => snareSlot(n)), {
         timingCheck: true,
@@ -287,8 +287,8 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     accentExercises.push(
       exercise(
         `accent-${p}`,
-        `Accent on the "${label}"`,
-        `Same sticking, one accent per beat on the ${label}. Everything else stays soft.`,
+        `Loud on the "${label}"`,
+        `One loud note on the "${label}" of every beat. Everything else soft.`,
         cycle(plain, accentLen).map((n, i) => snareSlot(n, i % npb === p)),
         { timingCheck: true }
       )
@@ -310,11 +310,11 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
   );
   steps.push({
     id: "accents",
-    title: "Accents and dynamics",
+    title: "Loud and soft",
     teacherNote:
-      "Moving the accent forces each hand to play loud and soft at any moment. This is what turns a sticking into music — and it's the control you need for ghost notes and backbeats later.",
+      "Play one note in each beat loud and the rest soft. This teaches each hand to play loud or soft whenever it needs to.",
     listenFor:
-      "A big gap between loud and soft: accents from high sticks (about 30 cm), soft notes from low sticks (about 3 cm). The soft notes must not creep louder after an accent.",
+      "Loud notes from high sticks (about 30 cm), soft notes from low sticks (about 3 cm). Keep the soft notes soft.",
     exercises: accentExercises,
   });
 
@@ -337,7 +337,7 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
         exercise(
           `inversion-${k}`,
           `Inversion ${inversions.length + 1}`,
-          `Start the sticking from note ${k + 1}: ${accented.map((n) => n.hand).join(" ")}. Accent the first note of each group.`,
+          `Start from note ${k + 1}: ${accented.map((n) => n.hand).join(" ")}. Play the first note of each group loud.`,
           cycle(accented, loopLength(accented.length, npb)).map((n) => snareSlot(n)),
           { timingCheck: true }
         )
@@ -346,10 +346,10 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     if (inversions.length > 0) {
       steps.push({
         id: "inversions",
-        title: "Inversions",
+        title: "Start on another note",
         teacherNote:
-          "An inversion starts the same sticking from a different note. Each one puts the doubles and accents in new places, which gives you completely different grooves and fills from one rudiment.",
-        listenFor: "That the new starting note feels like beat 1 — count out loud until it does.",
+          "Play the same pattern but start from a different note. It gives you new sounds from the same rudiment.",
+        listenFor: "The new first note should feel like beat 1. Count out loud.",
         exercises: inversions,
       });
     }
@@ -361,14 +361,14 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     id: "rhythms",
     title: "New rhythms",
     teacherNote:
-      "The same hands over a different pulse. Played as triplets or sextuplets, any rudiment becomes 6/8 and 12/8 vocabulary — the feel of so much African and gospel praise music. When the sticking doesn't fit the beat evenly, it travels across the barline: great for your counting.",
-    listenFor: "The click stays on the beat while the sticking moves over it. Count the beats, not the sticking.",
+      "The same hands with a different number of notes per click. Three notes per click gives the 6/8 feel used in a lot of African and gospel praise music.",
+    listenFor: "Keep counting the clicks, not the notes.",
     exercises: rhythmNpbs.map((x) =>
       exercise(
         `rhythm-${x}`,
         `As ${SUBDIVISION_NAMES[x]}`,
         x === 3 || x === 6
-          ? `${x} notes per click — the compound (6/8, 12/8) feel.`
+          ? `${x} notes per click — the 6/8 feel.`
           : `${x} notes per click.`,
         cycle(base, loopLength(base.length, x)).map((n) => snareSlot(n)),
         {
@@ -391,8 +391,8 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     id: "kit",
     title: "Around the kit",
     teacherNote:
-      "Now take it off the pad. Splitting the hands between drums and cymbals, and moving accents to the toms, is exactly how drummers turn rudiments into the sounds you hear on stage.",
-    listenFor: "The same evenness you had on the pad. Moving between drums must not make you rush or lose volume control.",
+      "Now play it on the drum kit: hands on different drums and cymbals, loud notes on the toms.",
+    listenFor: "It should sound as even as on one drum. Don't speed up when you move between drums.",
     exercises: [
       exercise(
         "kit-split",
@@ -474,9 +474,9 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     const feel = compound ? "12/8" : "4/4";
     steps.push({
       id: "grooves",
-      title: "Grooves",
-      teacherNote: `A rudiment you can only play as an exercise isn't finished. Here it becomes a ${feel} beat: the right hand plays time, the left hand fills the gaps with ghost notes, and the backbeat cuts through. This is where rudiments make your grooves sound alive in church.`,
-      listenFor: "Ghost notes so soft they're felt more than heard, and a backbeat that's clearly the loudest sound. The groove should feel like music, not an exercise.",
+      title: "Beats",
+      teacherNote: `Turn the rudiment into a ${feel} beat: right hand on the hi-hat, left hand soft notes on the snare, loud snare on 2 and 4.`,
+      listenFor: "Very soft in-between notes, and a loud snare on beats 2 and 4.",
       exercises: [
         exercise(
           "groove-hihat",
@@ -539,8 +539,8 @@ export function buildRudimentMethod(r: RudimentDefinition): MethodStep[] {
     id: "fills",
     title: "Fills",
     teacherNote:
-      "The real test: a bar of time, then the rudiment as a fill, landing on a crash right on beat 1. Short fills first. A clean one-beat fill that lands perfectly beats a long fill that falls apart — the band and the congregation follow your landing.",
-    listenFor: "The groove doesn't slow down going into the fill, and the crash on 1 lands exactly with the click.",
+      "Play a bar of beat, then the rudiment as a fill, and land on the crash on beat 1. Start with short fills.",
+    listenFor: "Don't slow down or speed up in the fill. The crash lands with the click.",
     exercises: fillLengths.map((beats) => {
       const fillSlots = beats * npb;
       const fill = cycle(base, fillSlots).map((n, i): PlaySlot => {

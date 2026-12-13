@@ -117,7 +117,7 @@ export function Onboarding() {
               setStep(1);
             }}
           >
-            START
+            Start
           </PrimaryButton>
         </OnboardingScreen>
       )}
@@ -133,7 +133,7 @@ export function Onboarding() {
             ))}
           </div>
           <PrimaryButton disabled={!experience} onClick={() => setStep(2)}>
-            CONTINUE
+            Continue
           </PrimaryButton>
           <BackLink onClick={() => setStep(0)} />
         </OnboardingScreen>
@@ -160,7 +160,7 @@ export function Onboarding() {
             ))}
           </div>
           <PrimaryButton disabled={goals.length === 0} onClick={() => setStep(3)}>
-            CONTINUE
+            Continue
           </PrimaryButton>
           <BackLink onClick={() => setStep(1)} />
         </OnboardingScreen>
@@ -178,7 +178,7 @@ export function Onboarding() {
             ))}
           </div>
           <PrimaryButton disabled={!duration} onClick={() => setStep(4)}>
-            CONTINUE
+            Continue
           </PrimaryButton>
           <BackLink onClick={() => setStep(2)} />
         </OnboardingScreen>
@@ -188,15 +188,14 @@ export function Onboarding() {
         <OnboardingScreen>
           <h1 className="text-2xl font-black">Let's build your first groove.</h1>
           <p className="mt-2 text-parchment/60">
-            Abele Drums Coach runs entirely on this device — your practice data stays local and never
-            leaves your browser.
+            Your progress is saved on this phone.
           </p>
           {error && (
             <p role="alert" className="mt-2 text-sm text-danger">
               {error}
             </p>
           )}
-          <PrimaryButton onClick={finish}>START MY FIRST SHED</PrimaryButton>
+          <PrimaryButton onClick={finish}>Start my first lesson</PrimaryButton>
           <BackLink onClick={() => setStep(3)} />
         </OnboardingScreen>
       )}

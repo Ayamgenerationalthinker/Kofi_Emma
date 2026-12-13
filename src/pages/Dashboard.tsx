@@ -22,7 +22,7 @@ function getGreeting(name?: string): string {
   return name ? `${timeGreeting}, ${name}` : `${timeGreeting}, Drummer`;
 }
 
-/** Splits "Stage 0 — Orientation & Kit Fundamentals" into its number label and name. */
+/** Splits "Level 0 — Meet the drum kit" into its number label and name. */
 function splitStageTitle(title?: string): { label: string; name: string } {
   if (!title) return { label: "", name: "" };
   const [label, ...rest] = title.split(" — ");
@@ -84,11 +84,11 @@ export function Dashboard() {
           className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${
             streak > 0 ? "bg-ember-500/15 text-ember-400" : "bg-charcoal-800/80 text-parchment/50"
           }`}
-          title={`${streak}-day practice streak`}
+          title={`${streak} days in a row`}
         >
           <Flame className="h-4 w-4" aria-hidden="true" />
           <span>{streak}</span>
-          <span className="sr-only">day streak</span>
+          <span className="sr-only">days in a row</span>
         </div>
       </header>
 
@@ -111,7 +111,7 @@ export function Dashboard() {
         <div className="flex min-h-[420px] flex-col justify-end gap-6 p-6 md:min-h-[340px] md:max-w-[58%] md:justify-center md:p-10">
           <div>
             <p className="text-sm font-medium text-white/70">
-              Up next · {stage.label} of {totalStages}
+              Next lesson · {stage.label}
             </p>
             <h2 id="next-lesson-title" className="mt-2 text-[2rem] font-bold leading-[1.05] md:text-[2.75rem]">
               {activeExercise?.name ?? "Double Stroke Roll — Open/Close/Open"}
@@ -120,7 +120,7 @@ export function Dashboard() {
               {activeExercise?.description ?? "Develop clean diddle rebound and smooth tempo modulation."}
             </p>
             <p className="mt-4 text-sm text-white/70">
-              Target {activeExercise?.targetBpm ?? 80} BPM · {activeExercise?.durationMinutes ?? 5} min
+              Goal speed {activeExercise?.targetBpm ?? 80} BPM · {activeExercise?.durationMinutes ?? 5} min
             </p>
           </div>
 
@@ -131,7 +131,7 @@ export function Dashboard() {
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#111] text-white transition group-hover:scale-105">
               <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
             </span>
-            Start Lesson
+            Start lesson
           </Link>
         </div>
       </section>
@@ -141,7 +141,7 @@ export function Dashboard() {
         <section className="panel p-5 md:p-6" aria-labelledby="routine-title">
           <div className="flex items-baseline justify-between">
             <h2 id="routine-title" className="text-xl font-bold text-parchment">
-              Today's routine
+              Today's practice
             </h2>
             {lesson && <span className="text-sm text-parchment/50">{lesson.totalMinutes} min</span>}
           </div>
@@ -167,7 +167,7 @@ export function Dashboard() {
             ))}
           </ol>
           <Link to="/practice" className="btn-quiet mt-6 w-full">
-            Start the full guided session
+            Start today's practice
           </Link>
         </section>
 
@@ -180,7 +180,7 @@ export function Dashboard() {
                 {stage.label} of {totalStages}
               </p>
               <p className="font-display text-lg font-bold leading-snug text-parchment">{stage.name}</p>
-              <p className="mt-0.5 text-xs text-gold-400">See your whole journey</p>
+              <p className="mt-0.5 text-xs text-gold-400">See all levels</p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-parchment/30 transition group-hover:translate-x-0.5 group-hover:text-gold-400" />
           </Link>
@@ -209,7 +209,7 @@ export function Dashboard() {
               <p className="text-sm text-parchment/55">
                 {lastTake
                   ? `${lastTake.bpm} BPM. Play another take and beat it.`
-                  : "Play to the click and the app listens for rushing and dragging."}
+                  : "Play along with the click. The app listens and tells you if you are too fast or too slow."}
               </p>
             </div>
             <ChevronRight className="h-5 w-5 shrink-0 text-parchment/30 transition group-hover:translate-x-0.5 group-hover:text-gold-400" />
@@ -245,7 +245,7 @@ function StageRing({ value }: { value: number }) {
   const r = 30;
   const c = 2 * Math.PI * r;
   return (
-    <div className="relative h-[72px] w-[72px] shrink-0" role="img" aria-label={`Stage ${clamped}% complete`}>
+    <div className="relative h-[72px] w-[72px] shrink-0" role="img" aria-label={`Level ${clamped}% complete`}>
       <svg viewBox="0 0 72 72" className="h-full w-full -rotate-90">
         <defs>
           <linearGradient id="stage-ring" x1="0" y1="0" x2="1" y2="1">

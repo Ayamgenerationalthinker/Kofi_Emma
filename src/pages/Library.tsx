@@ -15,8 +15,7 @@ export function Library() {
       <div className="pt-2">
         <h1 className="text-[1.75rem] font-bold leading-tight md:text-4xl">Drummer's library</h1>
         <p className="mt-1 max-w-2xl text-sm text-parchment/60">
-          What a teacher tells you beyond the sticking: dynamics, listening to the band, serving the song, and Ghanaian
-          highlife and gospel heritage.
+          Short, simple guides on practising, playing in church, and Ghanaian music.
         </p>
       </div>
 

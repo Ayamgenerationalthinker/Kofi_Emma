@@ -30,21 +30,21 @@ export interface AchievementDefinition {
 }
 
 export const ACHIEVEMENTS: AchievementDefinition[] = [
-  { id: "first_practice", title: "First Shed", description: "Complete your first practice session.", category: "MILESTONE" },
-  { id: "first_groove", title: "First Groove", description: "Master your first exercise.", category: "MILESTONE" },
-  { id: "first_clean_bpm", title: "Clean Take", description: "Record your first clean BPM.", category: "MILESTONE" },
-  { id: "practice_3_days", title: "Building the Habit", description: "Practice on 3 different days.", category: "CONSISTENCY" },
-  { id: "streak_7", title: "Seven Days Deep", description: "Reach a 7-day practice streak.", category: "CONSISTENCY" },
-  { id: "streak_30", title: "One Month Strong", description: "Reach a 30-day practice streak.", category: "CONSISTENCY" },
-  { id: "level_0_complete", title: "Foundations Set", description: "Complete every exercise in Level 0.", category: "LEVEL" },
-  { id: "level_1_complete", title: "Intermediate Mastered", description: "Complete every exercise in Level 1.", category: "LEVEL" },
-  { id: "level_2_complete", title: "Advanced Mastered", description: "Complete every exercise in Level 2.", category: "LEVEL" },
-  { id: "level_3_complete", title: "Maestro", description: "Complete every exercise in Level 3.", category: "LEVEL" },
-  { id: "clean_bpm_60", title: "60 BPM Clean", description: "Hit a clean BPM of 60 or higher.", category: "TEMPO" },
-  { id: "clean_bpm_80", title: "80 BPM Clean", description: "Hit a clean BPM of 80 or higher.", category: "TEMPO" },
-  { id: "clean_bpm_100", title: "100 BPM Clean", description: "Hit a clean BPM of 100 or higher.", category: "TEMPO" },
-  { id: "clean_bpm_120", title: "120 BPM Clean", description: "Hit a clean BPM of 120 or higher.", category: "TEMPO" },
-  { id: "clean_bpm_140", title: "140 BPM Clean", description: "Hit a clean BPM of 140 or higher.", category: "TEMPO" },
+  { id: "first_practice", title: "First practice", description: "Complete your first practice session.", category: "MILESTONE" },
+  { id: "first_groove", title: "First lesson", description: "Finish your first lesson.", category: "MILESTONE" },
+  { id: "first_clean_bpm", title: "First score", description: "Save how you did after practising for the first time.", category: "MILESTONE" },
+  { id: "practice_3_days", title: "Building the habit", description: "Practise on 3 different days.", category: "CONSISTENCY" },
+  { id: "streak_7", title: "One week", description: "Practise 7 days in a row.", category: "CONSISTENCY" },
+  { id: "streak_30", title: "One month", description: "Practise 30 days in a row.", category: "CONSISTENCY" },
+  { id: "level_0_complete", title: "Level 0 done", description: "Finish every lesson in Level 0.", category: "LEVEL" },
+  { id: "level_1_complete", title: "Level 1 done", description: "Finish every lesson in Level 1.", category: "LEVEL" },
+  { id: "level_2_complete", title: "Level 2 done", description: "Finish every lesson in Level 2.", category: "LEVEL" },
+  { id: "level_3_complete", title: "Level 3 done", description: "Finish every lesson in Level 3.", category: "LEVEL" },
+  { id: "clean_bpm_60", title: "60 BPM", description: "Play a lesson at 60 BPM or faster with no mistakes.", category: "TEMPO" },
+  { id: "clean_bpm_80", title: "80 BPM", description: "Play a lesson at 80 BPM or faster with no mistakes.", category: "TEMPO" },
+  { id: "clean_bpm_100", title: "100 BPM", description: "Play a lesson at 100 BPM or faster with no mistakes.", category: "TEMPO" },
+  { id: "clean_bpm_120", title: "120 BPM", description: "Play a lesson at 120 BPM or faster with no mistakes.", category: "TEMPO" },
+  { id: "clean_bpm_140", title: "140 BPM", description: "Play a lesson at 140 BPM or faster with no mistakes.", category: "TEMPO" },
 ];
 
 const BY_ID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));

@@ -109,7 +109,7 @@ export function DrumScore({
   for (let start = 0; start < length; start += barLen) {
     bars.push(Array.from({ length: Math.min(barLen, length - start) }, (_, i) => start + i));
   }
-  const showSticking = playback.sticking?.some((t) => t !== ".") ?? false;
+  const showSticking = playback.sticking?.some((t) => t === "R" || t === "L" || t === "K") ?? false;
   const cell = length / bars.length > 16 ? "w-[18px]" : "w-[24px]";
 
   return (
@@ -198,7 +198,7 @@ export function DrumScore({
                 {showSticking && (
                   <tr>
                     <th scope="row" className="pr-2 pt-1 text-left text-xs font-semibold text-parchment/50">
-                      Sticking
+                      Hands
                     </th>
                     {steps.map((i) => {
                       const t = playback.sticking?.[i] ?? ".";
@@ -212,7 +212,7 @@ export function DrumScore({
                             i === active ? "bg-gold-500/25" : "",
                           ].join(" ")}
                         >
-                          {t === "." || t === "REST" ? "" : t}
+                          {t === "R" || t === "L" || t === "K" ? t : ""}
                         </td>
                       );
                     })}
@@ -224,9 +224,7 @@ export function DrumScore({
         ))}
       </div>
 
-      <p className="mt-2 text-xs text-parchment/45">
-        ● hit &nbsp; gold = accent &nbsp; (●) ghost note &nbsp; ○ open hi-hat &nbsp; ♪ flam &nbsp; ♫ drag &nbsp; ●● double (two 32nds). Tap an instrument to mute it.
-      </p>
+      <ScoreKey lines={playback.lines} sticking={showSticking ? playback.sticking : null} />
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button
@@ -274,5 +272,24 @@ export function DrumScore({
         {active === -1 ? "Count-in…" : "Listen first with the drums on. Then switch the drums off and play it yourself with the click."}
       </p>
     </div>
+  );
+}
+
+/** Explains only the marks this lesson actually uses, in plain words. */
+function ScoreKey({ lines, sticking }: { lines: { hits: string }[]; sticking: string[] | null }) {
+  const all = lines.map((l) => l.hits).join("");
+  const has = (re: RegExp) => re.test(all);
+  const parts: string[] = ["● = hit the drum", "Gold = play it louder"];
+  if (has(/g/)) parts.push("(●) = very soft note");
+  if (has(/o/)) parts.push("○ = open hi-hat");
+  if (has(/[fF]/)) parts.push("♪ = flam (two sticks almost together)");
+  if (has(/[dD]/)) parts.push("♫ = drag (two quick soft notes first)");
+  if (has(/[bB]/)) parts.push("●● = two quick notes, same hand");
+  if (sticking?.some((t) => t === "R" || t === "L")) parts.push("R = right hand, L = left hand");
+  if (sticking?.includes("K")) parts.push("K = bass drum (right foot)");
+  return (
+    <p className="mt-2 text-xs leading-relaxed text-parchment/55">
+      {parts.join(". ")}. Tap a drum's name to mute it.
+    </p>
   );
 }

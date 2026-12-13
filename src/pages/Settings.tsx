@@ -83,7 +83,7 @@ export function Settings() {
           </select>
         </FieldRow>
         <button type="button" onClick={handleSaveProfile} className="rounded-md bg-gold-500 px-4 py-2 text-sm font-bold text-charcoal-950 hover:bg-gold-400">
-          Save Profile
+          Save
         </button>
       </SettingsSection>
 
@@ -102,7 +102,7 @@ export function Settings() {
           </button>
         ) : (
           <p className="flex items-center gap-2 text-sm text-parchment/50">
-            <CloudOff className="h-4 w-4 shrink-0" /> Cloud sync isn't configured on this deployment. Your progress still saves on this device.
+            <CloudOff className="h-4 w-4 shrink-0" /> Accounts aren't available right now. Your progress is still saved on this phone.
           </p>
         )}
       </SettingsSection>
@@ -122,7 +122,7 @@ export function Settings() {
             to="/calendar"
             className="flex min-h-[44px] items-center gap-2 rounded-md border border-charcoal-600 px-4 py-2 text-sm hover:border-gold-500"
           >
-            <CalendarDays className="h-4 w-4" /> Calendar Export
+            <CalendarDays className="h-4 w-4" /> Add practice to my calendar
           </Link>
           <Link
             to="/achievements"
@@ -134,7 +134,7 @@ export function Settings() {
       </SettingsSection>
 
       <SettingsSection title="Practice">
-        <FieldRow label="Preferred duration (minutes)">
+        <FieldRow label="Practice length (minutes)">
           <input
             type="number"
             min={10}
@@ -144,7 +144,7 @@ export function Settings() {
             className="input"
           />
         </FieldRow>
-        <FieldRow label="Accuracy threshold (%)">
+        <FieldRow label="Score needed to pass a lesson (%)">
           <input
             type="number"
             min={0}
@@ -154,7 +154,7 @@ export function Settings() {
             className="input"
           />
         </FieldRow>
-        <FieldRow label="Default BPM increase">
+        <FieldRow label="How much to speed up each time (BPM)">
           <input
             type="number"
             min={1}
@@ -179,12 +179,11 @@ export function Settings() {
       <SettingsSection title="Notifications">
         <p className="mb-2 flex items-start gap-2 text-xs text-parchment/50">
           <BellRing className="mt-0.5 h-4 w-4 shrink-0" />
-          Browser notifications only fire while this app is open in a tab — the browser cannot guarantee background
-          delivery when it's fully closed. Use the calendar export for guaranteed reminders.
+          Reminders only work while the app is open. To get reminders when it's closed, add practice to your calendar.
         </p>
         {notifPermission !== "granted" && notifPermission !== "unsupported" && (
           <button type="button" onClick={handleEnableNotifications} className="mb-3 rounded-md border border-gold-500 px-3 py-1.5 text-sm text-gold-300">
-            Enable browser notifications
+            Turn on reminders
           </button>
         )}
         <ToggleRow
@@ -272,10 +271,8 @@ export function Settings() {
 
       <SettingsSection title="Data">
         <p className="mb-3 text-sm text-parchment/60">
-          Your practice data is stored locally on this device (browser LocalStorage) and never sent anywhere. No
-          third-party analytics or tracking, and no server exists to lose it — but that also means it does not
-          sync across devices, and clearing your browser's site data will erase it. Export regularly if you want a
-          backup.
+          Your progress is saved on this phone only. If you clear your browser data, it is deleted — use "Save a backup"
+          to keep a copy.
         </p>
         <div className="flex flex-wrap gap-3">
           <button
@@ -283,14 +280,14 @@ export function Settings() {
             onClick={downloadExport}
             className="flex items-center gap-2 rounded-md border border-charcoal-600 px-4 py-2 text-sm hover:border-gold-500"
           >
-            <Download className="h-4 w-4" /> Export data
+            <Download className="h-4 w-4" /> Save a backup
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="flex items-center gap-2 rounded-md border border-charcoal-600 px-4 py-2 text-sm hover:border-gold-500"
           >
-            <Upload className="h-4 w-4" /> Import data
+            <Upload className="h-4 w-4" /> Load a backup
           </button>
           <input ref={fileInputRef} type="file" accept="application/json" className="hidden" onChange={handleImport} />
           <button
@@ -298,7 +295,7 @@ export function Settings() {
             onClick={() => setResetSheetOpen(true)}
             className="flex min-h-[44px] items-center gap-2 rounded-md border border-charcoal-600 px-4 py-2 text-sm text-parchment/70 hover:border-danger/50"
           >
-            <Trash2 className="h-4 w-4" /> Reset progress
+            <Trash2 className="h-4 w-4" /> Start over
           </button>
         </div>
         {importMessage && <p className="mt-2 text-sm text-parchment/60">{importMessage}</p>}
@@ -307,8 +304,7 @@ export function Settings() {
       <SettingsSection title="About">
         <p className="text-sm font-bold">Abele Drums Coach</p>
         <p className="text-sm text-parchment/60">
-          An independent drum-learning application inspired by Ghanaian gospel drumming study and public
-          performances. Built as a personal Ghanaian gospel drum practice system.
+          A drum teacher in your pocket, for Ghanaian gospel drumming.
         </p>
         <p className="text-xs text-parchment/50">
           Not affiliated with or endorsed by Kofi Emma or any drum maker.

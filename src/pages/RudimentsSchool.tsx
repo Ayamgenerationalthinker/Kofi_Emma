@@ -2,7 +2,7 @@ import { PhotoHeader } from "../components/media/PhotoHeader";
 import { PHOTOS } from "../data/photos";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ExternalLink, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Search, ArrowRight, CheckCircle2 } from "lucide-react";
 import { PAS_RUDIMENTS, type RudimentCategory } from "../data/rudiments";
 import { getMethodProgress } from "../services/rudimentMethodService";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
@@ -22,7 +22,7 @@ export function RudimentsSchool() {
   });
 
   const categories: Array<{ key: "ALL" | RudimentCategory; label: string; count: number }> = [
-    { key: "ALL", label: "All 40 Rudiments", count: 40 },
+    { key: "ALL", label: "All", count: 40 },
     { key: "ROLL", label: "Rolls", count: 15 },
     { key: "PARADIDDLE", label: "Paradiddles", count: 4 },
     { key: "FLAM", label: "Flams", count: 11 },
@@ -32,15 +32,15 @@ export function RudimentsSchool() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-8 pt-2">
       <PhotoHeader photo={PHOTOS.snareStudio} title="The 40 rudiments">
-        The standard vocabulary of the hands, as set by the Percussive Arts Society. Each one comes with a full method: accents,
-        inversions, grooves and fills.
+        Rudiments are the basic hand patterns every drummer learns — like scales on a piano. There are 40 standard ones.
       </PhotoHeader>
 
       <section className="panel p-5">
-        <h2 className="font-display text-lg font-bold text-parchment">How to practise any rudiment</h2>
+        <h2 className="font-display text-lg font-bold text-parchment">How to read them</h2>
         <p className="mt-1 text-sm leading-relaxed text-parchment/70">
-          Start slow and open. Speed up gradually to the fastest tempo you can play cleanly, then come back down to slow.
-          Never trade even spacing or a good sound for speed.
+          <strong className="text-parchment">R</strong> = right hand, <strong className="text-parchment">L</strong> = left
+          hand. A small letter (like <strong className="text-parchment">lR</strong>) is a soft note played just before the
+          big one. Start slowly; only speed up when it sounds even.
         </p>
       </section>
 
@@ -70,7 +70,7 @@ export function RudimentsSchool() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search rudiment or sticking..."
+            placeholder="Search by name..."
             className="w-full panel py-2 pl-9 pr-3 text-xs text-parchment placeholder-parchment/40 focus:border-gold-500 focus:outline-none"
           />
         </div>
@@ -94,7 +94,7 @@ export function RudimentsSchool() {
                     <span className="text-xs font-semibold text-parchment/50">No. {rudiment.number}</span>
                     {complete && (
                       <span className="flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-[10px] font-bold text-success">
-                        <CheckCircle2 className="h-3 w-3" /> Method complete
+                        <CheckCircle2 className="h-3 w-3" /> Done
                       </span>
                     )}
                   </div>
@@ -119,10 +119,10 @@ export function RudimentsSchool() {
                   <span>
                     {method.learned > 0 ? (
                       <>
-                        <strong className="text-parchment">{method.learned}</strong> of {method.total} method steps
+                        <strong className="text-parchment">{method.learned}</strong> of {method.total} steps done
                       </>
                     ) : (
-                      <>{method.total}-step method: accents, inversions, grooves, fills</>
+                      <>{method.total} steps</>
                     )}
                   </span>
                   <span className="flex items-center gap-1 font-bold text-gold-400 transition-transform group-hover:translate-x-0.5">
@@ -143,20 +143,13 @@ export function RudimentsSchool() {
         })}
       </div>
 
-      {/* Verified Resource Notice */}
-      <div className="panel p-4 text-xs text-parchment/60 flex items-center justify-between gap-4">
-        <div>
-          <strong className="text-parchment">Percussive Arts Society Reference:</strong> All 40 names, stickings, and groupings correspond directly to the official PAS 40 International Drum Rudiments standard.
-        </div>
-        <a
-          href="https://www.pas.org/resources/rudiments"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-gold-400 hover:text-gold-300 shrink-0 font-bold"
-        >
-          PAS Official Reference <ExternalLink className="h-3.5 w-3.5" />
+      <p className="text-xs text-parchment/50">
+        Names and hand patterns follow the{" "}
+        <a href="https://www.pas.org/resources/rudiments" target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-400">
+          Percussive Arts Society list
         </a>
-      </div>
+        .
+      </p>
     </div>
   );
 }

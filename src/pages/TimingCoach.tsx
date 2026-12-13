@@ -43,10 +43,10 @@ import { outputDelay } from "../audio/audioOutput";
 type Phase = "idle" | "calibrating" | "recording" | "results";
 
 const SUBDIVISIONS: { notesPerBeat: number; label: string; hint: string }[] = [
-  { notesPerBeat: 1, label: "Quarters", hint: "1 note per click" },
-  { notesPerBeat: 2, label: "8ths", hint: "2 notes per click" },
-  { notesPerBeat: 3, label: "Triplets", hint: "3 notes per click" },
-  { notesPerBeat: 4, label: "16ths", hint: "4 notes per click" },
+  { notesPerBeat: 1, label: "1 per click", hint: "Quarter notes" },
+  { notesPerBeat: 2, label: "2 per click", hint: "8th notes" },
+  { notesPerBeat: 3, label: "3 per click", hint: "Triplets" },
+  { notesPerBeat: 4, label: "4 per click", hint: "16th notes" },
 ];
 const BAR_OPTIONS = [4, 8, 16];
 const SENSITIVITIES: { value: Sensitivity; label: string }[] = [
@@ -247,8 +247,8 @@ export function TimingCoach() {
     <div className="space-y-6 pb-12">
       {/* Header */}
       <PhotoHeader photo={PHOTOS.stageLights} title="Timing Coach" className="mt-2">
-        Play along with the click on a practice pad or snare. The app listens through your microphone and shows you exactly
-        where your timing drifts, then tells you what to work on next.
+        Play along with the click on a pad or snare. The app listens with the microphone and tells you if you play too
+        early or too late.
       </PhotoHeader>
 
       {error && (
@@ -292,7 +292,7 @@ export function TimingCoach() {
 
             {/* Setup */}
             <section className="panel p-5 md:p-6">
-              <h2 className="text-xl font-bold">Set up your take</h2>
+              <h2 className="text-xl font-bold">Set up</h2>
 
               <div className="mt-4">
                 <span className="text-xs font-semibold text-parchment/60">Tempo</span>
@@ -330,7 +330,7 @@ export function TimingCoach() {
               </div>
 
               <div className="mt-5">
-                <span className="text-xs font-semibold text-parchment/60">What you'll play (every note, even strokes)</span>
+                <span className="text-xs font-semibold text-parchment/60">What you'll play</span>
                 <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {SUBDIVISIONS.map((s) => (
                     <button
@@ -400,11 +400,11 @@ export function TimingCoach() {
                 className="btn-stage mt-6 min-h-[56px] w-full text-lg"
               >
                 <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-                {phase === "results" ? "Start another take" : "Start take"}
+                {phase === "results" ? "Try again" : "Start"}
               </button>
               {!calibration && (
                 <p className="mt-2 text-center text-xs text-warning">
-                  Calibrate once first for accurate numbers — it takes 6 seconds.
+                  First, set up the mic once (6 seconds) so your score is accurate.
                 </p>
               )}
               <BluetoothNote />
@@ -466,7 +466,7 @@ function LiveTake({
         <p className="mt-6 text-lg font-bold text-parchment/70">Get ready…</p>
       ) : beat.countIn ? (
         <div className="mt-4">
-          <p className="text-sm font-semibold text-parchment/60">Count-in — start playing on the next "1"</p>
+          <p className="text-sm font-semibold text-parchment/60">Listen to the count — start playing on the next "1"</p>
           <p className="font-display text-7xl font-black text-gold-400" aria-live="polite">
             {beatInBar}
           </p>
@@ -582,11 +582,11 @@ function Results({
 
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat icon={Target} label="Average" value={describeOffset(report.meanOffsetMs)} />
-        <Stat icon={Gauge} label="Steadiness" value={`±${report.consistencyMs.toFixed(0)} ms`} />
+        <Stat icon={Gauge} label="Evenness" value={`±${report.consistencyMs.toFixed(0)} ms`} />
         <Stat icon={Mic} label="Notes heard" value={`${heard} / ${report.expectedNotes}`} />
         <Stat
           icon={TrendingUp}
-          label="Over the take"
+          label="From start to end"
           value={Math.abs(report.driftMs) < 6 ? "Held tempo" : report.driftMs < 0 ? "Sped up" : "Slowed down"}
         />
       </div>
@@ -739,10 +739,10 @@ function CalibrationCard({
 }) {
   return (
     <section className="panel p-5">
-      <h2 className="text-xl font-bold">Calibration</h2>
+      <h2 className="text-xl font-bold">Mic setup</h2>
       <p className="mt-1 text-xs leading-relaxed text-parchment/60">
-        Every phone has a small audio delay. Calibration measures it so your scores are fair. Put the phone on a table,
-        turn media volume up, unplug earphones, and stay quiet for 6 seconds.
+        Every phone has a small sound delay. This measures it so your score is fair. Put the phone on a table, turn the
+        volume up, unplug earphones, and stay quiet for 6 seconds.
       </p>
 
       {calibration ? (
@@ -770,7 +770,7 @@ function CalibrationCard({
         disabled={busy}
         className="mt-4 w-full rounded-xl border border-gold-500/50 bg-gold-500/10 px-4 py-2.5 text-sm font-bold text-gold-300 hover:bg-gold-500/20 disabled:opacity-50"
       >
-        {calibrating ? "Listening…" : calibration ? "Recalibrate" : "Calibrate now"}
+        {calibrating ? "Listening…" : calibration ? "Set up again" : "Set up the mic"}
       </button>
 
       <details className="mt-4 text-xs text-parchment/60">
@@ -834,10 +834,10 @@ function HowItWorks() {
         What it measures
       </h2>
       <ul className="mt-2 list-disc space-y-1 pl-4">
-        <li>When each stroke lands compared with where it should be, to the millisecond.</li>
-        <li>Works best on one surface: a practice pad, snare, or any single drum. It doesn't tell kick, snare and hi-hat apart.</li>
-        <li>Play every note of the subdivision you chose with even volume — rests and ghost notes count as missed.</li>
-        <li>Everything is processed on your phone. No audio is recorded or uploaded.</li>
+        <li>How close each note is to the click.</li>
+        <li>Play on one thing: a practice pad or a snare. It can't tell different drums apart.</li>
+        <li>Play every note at the same loudness. Skipped notes count as missed.</li>
+        <li>Nothing is recorded or sent anywhere.</li>
       </ul>
     </section>
   );

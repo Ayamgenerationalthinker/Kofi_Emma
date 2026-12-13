@@ -56,16 +56,16 @@ export function LearnHub() {
     <div className="mx-auto max-w-4xl space-y-8 pb-8">
       {/* Header */}
       <PhotoHeader photo={PHOTOS.stageKit} title="Your journey">
-        From your first grip to leading praise on a live church stage. Master each stage to unlock the next.
+        From holding the sticks to playing in church. Finish a level to open the next one.
       </PhotoHeader>
       <div>
         <div>
           <div className="flex items-baseline justify-between text-sm">
             <span className="font-semibold text-parchment">
-              Stage {currentActivePhase.number} of {lastStage}
+              Level {currentActivePhase.number} of {lastStage}
             </span>
             <span className="text-parchment/50">
-              {totalMastered} of {totalExercises} lessons mastered
+              {totalMastered} of {totalExercises} lessons done
             </span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-charcoal-800" role="progressbar" aria-valuenow={overallPercent} aria-valuemin={0} aria-valuemax={100} aria-label="Whole curriculum progress">
@@ -87,7 +87,7 @@ export function LearnHub() {
             <p className="text-sm text-gold-300">Continue</p>
             <p className="font-display text-lg font-bold leading-snug text-parchment">{next.exercise.name}</p>
             <p className="text-xs text-parchment/50">
-              Target {next.exercise.targetBpm} BPM, {next.exercise.durationMinutes} min
+              Goal speed {next.exercise.targetBpm} BPM, {next.exercise.durationMinutes} min
             </p>
           </div>
           <ChevronRight className="h-5 w-5 shrink-0 text-parchment/30 transition group-hover:translate-x-0.5 group-hover:text-gold-400" />
@@ -97,7 +97,7 @@ export function LearnHub() {
       {/* The path: Stage 0 at the top, Stage 10 at the bottom */}
       <section aria-labelledby="path-title">
         <h2 id="path-title" className="text-xl font-bold text-parchment">
-          The path
+          All levels
         </h2>
 
         <ol className="relative mt-5">
@@ -139,7 +139,7 @@ export function LearnHub() {
                   >
                     <div className="min-w-0">
                       <p className={`text-xs font-semibold ${phase.isCurrent ? "text-gold-300" : "text-parchment/40"}`}>
-                        Stage {phase.number}
+                        Level {phase.number}
                         {phase.isCurrent && " · you are here"}
                         {phase.isComplete && " · complete"}
                       </p>
@@ -180,7 +180,7 @@ export function LearnHub() {
                                 {exercise.name}
                               </p>
                               <p className="text-xs text-parchment/40">
-                                Target {exercise.targetBpm} BPM, {exercise.durationMinutes} min
+                                Goal speed {exercise.targetBpm} BPM, {exercise.durationMinutes} min
                               </p>
                             </div>
                             <StatusBadge status={status} />
@@ -213,8 +213,7 @@ export function LearnHub() {
       {/* SPECIALIZED SCHOOLS & LIBRARIES (EXPLORATION SPACE) */}
       <section className="space-y-4 pt-2">
         <div>
-          <h2 className="text-xl font-bold text-parchment">Alongside the path</h2>
-          <p className="text-sm text-parchment/55">Technique, listening and musicianship — the other things a teacher would give you every week.</p>
+          <h2 className="text-xl font-bold text-parchment">Also practise</h2>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
@@ -227,11 +226,11 @@ export function LearnHub() {
             <div className="px-5 pt-4">
               <h3 className="text-sm font-bold text-parchment">The 40 rudiments</h3>
               <p className="mt-1 text-xs text-parchment/60">
-                Every standard rudiment with a full method: accents, inversions, grooves and fills.
+                The 40 basic hand patterns every drummer learns, step by step.
               </p>
             </div>
             <div className="mt-4 flex items-center gap-1 px-5 pb-5 text-xs font-bold text-gold-400">
-              Explore Rudiments <ArrowRight className="h-3.5 w-3.5" />
+              Open rudiments <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>
 
@@ -245,11 +244,11 @@ export function LearnHub() {
             <div className="px-5 pt-4">
               <h3 className="text-sm font-bold text-parchment">Drummer's Library</h3>
               <p className="mt-1 text-xs text-parchment/60">
-                Short reads on musicality, serving the church, Ghanaian heritage and technique.
+                Short, simple guides: practising, setting up, playing in church.
               </p>
             </div>
             <div className="mt-4 flex items-center gap-1 px-5 pb-5 text-xs font-bold text-gold-400">
-              Read Articles <ArrowRight className="h-3.5 w-3.5" />
+              Read guides <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </Link>
         </div>

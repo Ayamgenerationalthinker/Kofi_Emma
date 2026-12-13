@@ -4,11 +4,11 @@
 
 export const NOTIFICATION_COPY = {
   morning: {
-    title: "Abele Drums Coach — Morning Shed",
+    title: "Abele Drums Coach — Morning practice",
     body: "Your 55-minute drum session is ready.",
   },
   evening: {
-    title: "Abele Drums Coach — Evening Shed",
+    title: "Abele Drums Coach — Evening practice",
     body: "Keep your consistency. Today's session is waiting.",
   },
 };

@@ -43,7 +43,7 @@ export function defaultReminderSettings(): ReminderSettingsRecord {
 }
 
 export function defaultMetronomePreferences(): MetronomePreferencesRecord {
-  return { bpm: 100, timeSignature: "4/4", subdivision: "16th", grouping: null, accentOn: true, volume: 80 };
+  return { bpm: 80, timeSignature: "4/4", subdivision: "quarter", grouping: null, accentOn: true, volume: 80 };
 }
 
 export function defaultDb(): LocalDbShape {

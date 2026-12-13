@@ -10,7 +10,7 @@ describe("PerformanceLogForm", () => {
     const onSubmit = vi.fn();
     render(<PerformanceLogForm defaultDuration={10} defaultBpm={100} onSubmit={onSubmit} submitting={false} />);
 
-    await user.click(screen.getByRole("button", { name: /mark attempt/i }));
+    await user.click(screen.getByRole("button", { name: /^save$/i }));
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ cleanBpm: 100, accuracy: 90, durationMinutes: 10, maximumBpm: null })
@@ -22,14 +22,14 @@ describe("PerformanceLogForm", () => {
     const onSubmit = vi.fn();
     render(<PerformanceLogForm defaultDuration={10} defaultBpm={140} onSubmit={onSubmit} submitting={false} />);
 
-    const maxBpmInput = screen.getByLabelText(/maximum bpm/i);
+    const maxBpmInput = screen.getByLabelText(/fastest speed you tried/i);
     await user.clear(maxBpmInput);
     await user.type(maxBpmInput, "100");
 
-    await user.click(screen.getByRole("button", { name: /mark attempt/i }));
+    await user.click(screen.getByRole("button", { name: /^save$/i }));
 
     expect(onSubmit).not.toHaveBeenCalled();
-    expect(screen.getByRole("alert")).toHaveTextContent(/cannot exceed maximum/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(/can't be higher than the fastest speed/i);
   });
 
   it("offers a recent Timing Coach score and logs it as measured", async () => {
@@ -49,8 +49,8 @@ describe("PerformanceLogForm", () => {
     const onSubmit = vi.fn();
     render(<PerformanceLogForm defaultDuration={10} defaultBpm={96} onSubmit={onSubmit} submitting={false} />);
 
-    await user.click(screen.getByRole("button", { name: /use measured accuracy/i }));
-    await user.click(screen.getByRole("button", { name: /mark attempt/i }));
+    await user.click(screen.getByRole("button", { name: /use this score/i }));
+    await user.click(screen.getByRole("button", { name: /^save$/i }));
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ accuracy: 83, notes: expect.stringMatching(/measured by Timing Coach/) })
@@ -71,6 +71,6 @@ describe("PerformanceLogForm", () => {
       missedNotes: 0,
     });
     render(<PerformanceLogForm defaultDuration={10} defaultBpm={96} onSubmit={vi.fn()} submitting={false} />);
-    expect(screen.queryByRole("button", { name: /use measured accuracy/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /use this score/i })).not.toBeInTheDocument();
   });
 });
