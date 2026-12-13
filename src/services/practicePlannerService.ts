@@ -71,7 +71,7 @@ export function generateTodayLesson(timezone: string): DailyLesson {
     duration: 8,
     exerciseId: warmUp.id,
     exerciseName: warmUp.name,
-    instructions: `${isRecovery ? "Recovery day — take it easy. " : ""}Play slowly with a relaxed grip and loose shoulders. Every stroke the same height unless it's written as an accent. Don't push the tempo yet.`,
+    instructions: `${isRecovery ? "Easy day today. " : ""}Play slowly. Keep your hands and shoulders relaxed. Make every note the same loudness, except the loud ones marked in gold.`,
     sticking: warmUp.stickingPattern,
     targetBpm: slowBpm(warmUp, 0.7),
     category: "TECHNIQUE",
@@ -83,7 +83,7 @@ export function generateTodayLesson(timezone: string): DailyLesson {
     duration: 15,
     exerciseId: currentExercise.id,
     exerciseName: currentExercise.name,
-    instructions: `Listen to it first with the drums on. Then play along with the drums. Then switch the drums off and play it with just the click. ${currentExercise.techniqueNotes}`,
+    instructions: `1. Press Play and listen. 2. Play along with the drums. 3. Turn the drums off and play it yourself with the click. ${currentExercise.techniqueNotes}`,
     sticking: currentExercise.stickingPattern,
     targetBpm: slowBpm(currentExercise, 0.8),
     category: currentExercise.category,
@@ -97,7 +97,7 @@ export function generateTodayLesson(timezone: string): DailyLesson {
         duration: 10,
         exerciseId: review.id,
         exerciseName: review.name,
-        instructions: `Keep older material clean. Play it at its target tempo with the drums off — if it isn't clean, slow down until it is. ${review.techniqueNotes}`,
+        instructions: `Play an older lesson so you don't forget it. Turn the drums off and play with the click. If you make mistakes, slow down. ${review.techniqueNotes}`,
         sticking: review.stickingPattern,
         targetBpm: review.targetBpm,
         category: review.category,
@@ -108,7 +108,7 @@ export function generateTodayLesson(timezone: string): DailyLesson {
         duration: 10,
         exerciseId: currentExercise.id,
         exerciseName: currentExercise.name,
-        instructions: "Drums off, click on. Play today's lesson without any help for a full minute at a time. Count out loud.",
+        instructions: "Turn the drums off and keep the click on. Play today's lesson on your own for a minute at a time. Count out loud.",
         sticking: currentExercise.stickingPattern,
         targetBpm: slowBpm(currentExercise, 0.8),
         category: currentExercise.category,
@@ -123,11 +123,11 @@ export function generateTodayLesson(timezone: string): DailyLesson {
   const ladder = buildBpmLadder({ cleanBpm: baseCleanBpm, recentAccuracyDropped, maximumBpm: currentExercise.maximumBpm });
   const part4: LessonPart = {
     part: 4,
-    title: "Tempo ladder",
+    title: "Speed up slowly",
     duration: 10,
     exerciseId: currentExercise.id,
     exerciseName: currentExercise.name,
-    instructions: `Climb the tempo ladder: ${ladder.join(" -> ")} BPM. Spend 30-60 seconds per step. Drop back one step immediately if it stops being clean.`,
+    instructions: `Play it for about a minute at each speed: ${ladder.join(", ")} BPM. If you start making mistakes, go back to the last speed.`,
     sticking: currentExercise.stickingPattern,
     targetBpm: ladder[ladder.length - 1],
     category: "SPEED",
@@ -173,9 +173,9 @@ export function generateTodayLesson(timezone: string): DailyLesson {
 
 function buildCoachMessage(isRecovery: boolean): string {
   if (isRecovery) {
-    return "Yesterday's session was missed. Today's plan includes a short recovery review before moving forward — the curriculum stays exactly where you left it.";
+    return "You missed yesterday — no problem. Today starts a little easier. Your lessons are where you left them.";
   }
-  return "Today's lesson is ready. Clean first. Fast later.";
+  return "Play it right first. Speed comes later.";
 }
 
 /** Starts (or resumes) today's already-planned session, returning its id. */

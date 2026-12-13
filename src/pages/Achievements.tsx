@@ -25,7 +25,7 @@ export function Achievements() {
       <div>
         <h1 className="text-2xl font-black">Achievements</h1>
         <p className="mt-1 text-parchment/60">
-          {unlockedRecords.length} of {ACHIEVEMENTS.length} unlocked — earned through real practice, never by opening a screen.
+          {unlockedRecords.length} of {ACHIEVEMENTS.length} earned. You earn them by practising.
         </p>
       </div>
 

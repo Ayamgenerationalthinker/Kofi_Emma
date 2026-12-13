@@ -4,7 +4,6 @@ import { buildMeterSteps } from "../audio/PatternScheduler";
 import {
   getMeterDefinition,
   formatCountLabel,
-  beatUnitLabel,
   engineSubdivisionFor,
   isSimpleMeter,
   COMPOUND_GROUPING_OPTIONS,
@@ -25,10 +24,10 @@ const TIME_SIGNATURES: { value: TimeSignature; description: string }[] = [
 ];
 
 const SUBDIVISIONS: { value: Subdivision; label: string }[] = [
-  { value: "quarter", label: "Quarter" },
-  { value: "eighth", label: "8th" },
-  { value: "triplet", label: "Triplet" },
-  { value: "16th", label: "16th" },
+  { value: "quarter", label: "1" },
+  { value: "eighth", label: "2" },
+  { value: "triplet", label: "3" },
+  { value: "16th", label: "4" },
 ];
 
 const SOUNDS: { value: MetronomeSound; label: string }[] = [
@@ -110,8 +109,37 @@ export function Metronome() {
     <div className="mx-auto max-w-xl space-y-8">
       <h1 className="text-2xl font-black">Metronome</h1>
 
+      <div className="space-y-2 text-center">
+        <p className="text-sm text-parchment/60">Count: {countLabel}</p>
+        <p className="text-xs text-parchment/45">
+          BPM = beats per minute (the speed)
+          {timeSignature === "6/8" || timeSignature === "12/8" ? ". In 6/8 and 12/8, one beat is a group of three." : ""}
+          {timeSignature === "7/8" ? ". In 7/8, each click is one beat." : ""}
+        </p>
+        <BeatIndicator meter={meter} subdivision={effectiveSubdivision} currentStepIndex={metronome.currentStepIndex} />
+      </div>
+
+      <MetronomeControls
+        bpm={metronome.bpm}
+        minBpm={metronome.minBpm}
+        maxBpm={metronome.maxBpm}
+        setBpm={metronome.setBpm}
+        isRunning={metronome.isRunning}
+        onToggle={metronome.toggle}
+        volume={metronome.volume}
+        setVolume={metronome.setVolume}
+        onTap={metronome.tapTempo}
+        tapDetectedBpm={metronome.tapDetectedBpm}
+        onAcceptTap={metronome.acceptTapTempo}
+        accentOn={accentOn}
+        onToggleAccent={() => setAccentOn((v) => !v)}
+        large
+      />
+
+      <h2 className="border-t border-charcoal-800 pt-6 text-center text-lg font-bold">Options</h2>
+
       <div>
-        <h2 className="mb-2 text-center text-sm font-semibold text-parchment/60">Presets</h2>
+        <h2 className="mb-2 text-center text-sm font-semibold text-parchment/60">Quick settings</h2>
         <div className="flex flex-wrap justify-center gap-2">
           {PRESETS.map((preset) => (
             <button
@@ -185,7 +213,7 @@ export function Metronome() {
 
       {!isCompound && (
         <div>
-          <h2 className="mb-2 text-center text-sm font-semibold text-parchment/60">Subdivision</h2>
+          <h2 className="mb-2 text-center text-sm font-semibold text-parchment/60">Clicks per beat</h2>
           <div className="flex flex-wrap justify-center gap-2">
             {SUBDIVISIONS.map((s) => (
               <button
@@ -225,31 +253,6 @@ export function Metronome() {
         </div>
       </div>
 
-      <div className="space-y-2 text-center">
-        <p className="text-sm text-parchment/60">Count: {countLabel}</p>
-        <p className="text-xs text-parchment/45">
-          BPM = {beatUnitLabel(timeSignature)}s per minute
-          {timeSignature === "6/8" || timeSignature === "12/8" ? " (one per group of three eighths)" : ""}
-        </p>
-        <BeatIndicator meter={meter} subdivision={effectiveSubdivision} currentStepIndex={metronome.currentStepIndex} />
-      </div>
-
-      <MetronomeControls
-        bpm={metronome.bpm}
-        minBpm={metronome.minBpm}
-        maxBpm={metronome.maxBpm}
-        setBpm={metronome.setBpm}
-        isRunning={metronome.isRunning}
-        onToggle={metronome.toggle}
-        volume={metronome.volume}
-        setVolume={metronome.setVolume}
-        onTap={metronome.tapTempo}
-        tapDetectedBpm={metronome.tapDetectedBpm}
-        onAcceptTap={metronome.acceptTapTempo}
-        accentOn={accentOn}
-        onToggleAccent={() => setAccentOn((v) => !v)}
-        large
-      />
     </div>
   );
 }

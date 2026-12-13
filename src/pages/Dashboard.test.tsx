@@ -36,13 +36,13 @@ describe("Dashboard page", () => {
   it("renders the current stage, routine, and start-lesson CTA", async () => {
     renderDashboard();
     await waitFor(() => expect(screen.getByText(/Start Lesson/i)).toBeInTheDocument());
-    expect(screen.getAllByText(/STAGE 0 OF 10/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("5-Piece Drum Kit Anatomy & Setup").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Level 0 of 10/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText("The Parts of the Drum Kit").length).toBeGreaterThan(0);
   });
 
   it("reflects today's practice routine", () => {
     renderDashboard();
-    expect(screen.getByRole("heading", { name: "Today's routine" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Today's practice" })).toBeInTheDocument();
   });
 
   it("reflects mastery progress when an exercise is mastered", () => {

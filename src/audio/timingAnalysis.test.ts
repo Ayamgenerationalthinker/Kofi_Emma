@@ -112,7 +112,7 @@ describe("scoreTiming", () => {
   it("detects rushing as a negative mean offset", () => {
     const r = scoreTiming(playedGrid(grid16, () => -0.02), grid16, { latencySeconds: 0 });
     expect(r.meanOffsetMs).toBeCloseTo(-20, 1);
-    expect(coachTiming(r).feedback[0].title).toMatch(/Rushing by 20 ms/);
+    expect(coachTiming(r).feedback[0].title).toMatch(/too early \(rushing\) by 20 ms/);
   });
 
   it("counts missed notes against accuracy", () => {
