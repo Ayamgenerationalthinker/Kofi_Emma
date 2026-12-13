@@ -66,7 +66,7 @@ export class KitPatternPlayer {
     this.opts = { beatsPerBar: 4, click: true, demo: true, countInBeats: 4, ...options };
     this.slotCounter = 0;
     this.countInLeft = this.opts.countInBeats;
-    this.nextTime = this.audio.currentTime + 0.08;
+    this.nextTime = this.audio.currentTime + 0.08 + this.audio.holdOutput();
     this._playing = true;
     this.timer = window.setInterval(() => this.schedule(), LOOKAHEAD_MS);
     this.schedule();
@@ -92,6 +92,7 @@ export class KitPatternPlayer {
 
   stop(): void {
     this._playing = false;
+    this.audio.releaseOutput();
     if (this.timer !== null) window.clearInterval(this.timer);
     if (this.raf !== null) window.cancelAnimationFrame(this.raf);
     this.timer = null;
@@ -191,7 +192,7 @@ export class KitPatternPlayer {
 
   private drain(): void {
     if (!this._playing) return;
-    const now = this.audio.currentTime;
+    const now = this.audio.currentTime - this.audio.outputDelay;
     while (this.queue.length > 0 && this.queue[0].time <= now + 0.015) {
       const { slot } = this.queue.shift()!;
       for (const l of this.listeners) l(slot);

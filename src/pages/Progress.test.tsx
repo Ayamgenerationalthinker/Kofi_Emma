@@ -53,10 +53,10 @@ describe("Progress page", () => {
 
     renderProgress();
 
-    expect(screen.getByText("Skills")).toBeInTheDocument();
+    expect(screen.getByText("Your skills, week by week")).toBeInTheDocument();
     expect(screen.getAllByText("Timing").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Independence").length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Keep practicing to build this skill/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/No (takes|results) yet/i).length).toBeGreaterThan(0);
 
     expect(screen.getByText(/Achievements unlocked/i)).toBeInTheDocument();
   });

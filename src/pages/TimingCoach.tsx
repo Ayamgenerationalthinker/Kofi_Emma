@@ -38,6 +38,7 @@ import {
 } from "../lib/timingStore";
 import { newId } from "../lib/localDb";
 import { useWakeLock } from "../hooks/useWakeLock";
+import { outputDelay } from "../audio/audioOutput";
 
 type Phase = "idle" | "calibrating" | "recording" | "results";
 
@@ -406,6 +407,7 @@ export function TimingCoach() {
                   Calibrate once first for accurate numbers — it takes 6 seconds.
                 </p>
               )}
+              <BluetoothNote />
             </section>
           </div>
 
@@ -838,5 +840,27 @@ function HowItWorks() {
         <li>Everything is processed on your phone. No audio is recorded or uploaded.</li>
       </ul>
     </section>
+  );
+}
+
+/**
+ * Bluetooth delays sound by 0.15–0.3 s and, with the mic on, many phones switch
+ * Bluetooth to low-quality "headset" mode. Say so instead of giving unfair scores.
+ */
+function BluetoothNote() {
+  const [delayMs, setDelayMs] = useState(0);
+  useEffect(() => {
+    const read = () => setDelayMs(Math.round(outputDelay() * 1000));
+    read();
+    const id = window.setInterval(read, 2000);
+    return () => window.clearInterval(id);
+  }, []);
+  if (delayMs < 100) return null;
+  return (
+    <p className="mt-3 rounded-lg bg-warning/10 p-3 text-xs text-parchment/80">
+      Your audio has about {delayMs} ms of delay — usually Bluetooth. Scores still work because the delay is
+      subtracted, but for the most accurate timing use the phone speaker or wired earphones, and run Calibration
+      again whenever you switch.
+    </p>
   );
 }

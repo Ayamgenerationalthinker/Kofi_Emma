@@ -1,5 +1,6 @@
 import type { AccentType } from "./meter";
 import { loadDrumKit, type DrumSample } from "./drumSamples";
+import { getAudioContext, holdOutput, outputDelay, releaseOutput, resumeAudio } from "./audioOutput";
 
 // Central Web Audio engine for Abele Drums Coach. Drum voices play REAL recorded
 // samples (src/audio/drumSamples.ts — an acoustic kit, CC0). The procedural
@@ -41,8 +42,9 @@ export class AudioEngine {
 
   private ensureContext(): AudioContext {
     if (!this.ctx) {
-      const Ctor = window.AudioContext ?? (window as any).webkitAudioContext;
-      this.ctx = new Ctor();
+      // One shared context for the whole app (see audioOutput.ts); each engine
+      // keeps its own volume via its own master gain.
+      this.ctx = getAudioContext();
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = this.volume;
       this.masterGain.connect(this.ctx.destination);
@@ -113,11 +115,34 @@ export class AudioEngine {
     return this.ensureContext();
   }
 
+  /** Gets audio running from a tap — including after Bluetooth connects (iOS "interrupted" state). */
   async resume(): Promise<void> {
-    const ctx = this.ensureContext();
-    if (ctx.state === "suspended") {
-      await ctx.resume();
-    }
+    this.ensureContext();
+    await resumeAudio();
+  }
+
+  private holding = false;
+
+  /**
+   * Call when playback starts: keeps Bluetooth outputs awake and the screen on.
+   * Returns extra seconds to wait before the first note when the output was asleep.
+   */
+  holdOutput(): number {
+    if (this.holding) return 0;
+    this.holding = true;
+    return holdOutput();
+  }
+
+  /** Call when playback stops. */
+  releaseOutput(): void {
+    if (!this.holding) return;
+    this.holding = false;
+    releaseOutput();
+  }
+
+  /** Seconds between scheduling a sound and hearing it — big on Bluetooth. Used to sync visuals. */
+  get outputDelay(): number {
+    return outputDelay();
   }
 
   setVolume(percent: number): void {
@@ -443,7 +468,13 @@ export class AudioEngine {
   }
 
   dispose(): void {
-    this.ctx?.close();
+    // The context is shared by the whole app, so it is never closed here.
+    this.releaseOutput();
+    try {
+      this.masterGain?.disconnect();
+    } catch {
+      // already disconnected
+    }
     this.ctx = null;
     this.kit = null;
     this.kitLoading = null;

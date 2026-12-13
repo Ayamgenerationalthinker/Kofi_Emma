@@ -110,7 +110,7 @@ export class RudimentAudioEngine {
     this.currentCountInBeat = 0;
     this.currentStrokeIndex = 0;
 
-    this.nextEventTime = this.audioEngine.currentTime + 0.05;
+    this.nextEventTime = this.audioEngine.currentTime + 0.05 + this.audioEngine.holdOutput();
     this.isPlaying = true;
 
     this.timerId = window.setInterval(() => this.scheduler(), LOOKAHEAD_MS);
@@ -130,6 +130,7 @@ export class RudimentAudioEngine {
 
   stop(): void {
     this.isPlaying = false;
+    this.audioEngine.releaseOutput();
     if (this.timerId !== null) {
       clearInterval(this.timerId);
       this.timerId = null;
@@ -243,7 +244,7 @@ export class RudimentAudioEngine {
   private drainQueue(): void {
     if (!this.isPlaying) return;
 
-    const now = this.audioEngine.currentTime;
+    const now = this.audioEngine.currentTime - this.audioEngine.outputDelay;
     while (this.scheduledQueue.length > 0 && this.scheduledQueue[0].time <= now + 0.02) {
       const step = this.scheduledQueue.shift()!;
       for (const listener of this.stepListeners) {

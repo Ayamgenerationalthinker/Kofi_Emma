@@ -223,7 +223,7 @@ export class TimingCoachEngine {
     const scoredBeats = config.bars * beatsPerBar;
     const totalBeats = countIn + scoredBeats;
     const beatSeconds = 60 / config.bpm;
-    const firstBeat = ctx.currentTime + 0.6;
+    const firstBeat = ctx.currentTime + 0.6 + this.audio.holdOutput();
     const grid: TimingGrid = {
       startTime: firstBeat + countIn * beatSeconds,
       bpm: config.bpm,
@@ -266,6 +266,7 @@ export class TimingCoachEngine {
     });
 
     window.clearInterval(interval);
+    this.audio.releaseOutput();
     this.clearTimers();
     this.cancelTake = null;
     this.onsetListener = null;
@@ -277,6 +278,7 @@ export class TimingCoachEngine {
   /** Abort a running take (its promise resolves to null). */
   stopTake(): void {
     this.cancelTake?.();
+    this.audio.releaseOutput();
   }
 
   private wait(ms: number): Promise<void> {

@@ -115,7 +115,7 @@ export class MetronomeEngine {
     this.steps = steps;
     this.stepSeconds = stepSecondsFor(clampBpm(bpm), subdivision);
     this.currentStepIndex = 0;
-    this.nextStepTime = this.audioEngine.currentTime + 0.05;
+    this.nextStepTime = this.audioEngine.currentTime + 0.05 + this.audioEngine.holdOutput();
     this._status = "PLAYING";
 
     this.timerId = window.setInterval(() => this.scheduler(), LOOKAHEAD_MS);
@@ -132,7 +132,7 @@ export class MetronomeEngine {
   async resume(): Promise<void> {
     if (this._status !== "PAUSED" || this.steps.length === 0) return;
     await this.audioEngine.resume();
-    this.nextStepTime = this.audioEngine.currentTime + 0.05;
+    this.nextStepTime = this.audioEngine.currentTime + 0.05 + this.audioEngine.holdOutput();
     this._status = "PLAYING";
     this.timerId = window.setInterval(() => this.scheduler(), LOOKAHEAD_MS);
     this.rafId = window.requestAnimationFrame(() => this.drainQueue());
@@ -154,6 +154,7 @@ export class MetronomeEngine {
   }
 
   private stopScheduling(): void {
+    this.audioEngine.releaseOutput();
     if (this.timerId !== null) window.clearInterval(this.timerId);
     if (this.rafId !== null) window.cancelAnimationFrame(this.rafId);
     this.timerId = null;
@@ -187,7 +188,8 @@ export class MetronomeEngine {
 
   private drainQueue = (): void => {
     if (this._status !== "PLAYING") return;
-    const now = this.audioEngine.currentTime;
+    // Light the beat when it is heard (Bluetooth delays sound by 0.15–0.3 s).
+    const now = this.audioEngine.currentTime - this.audioEngine.outputDelay;
 
     while (this.scheduledQueue.length > 0 && this.scheduledQueue[0].time <= now) {
       const step = this.scheduledQueue.shift()!;
