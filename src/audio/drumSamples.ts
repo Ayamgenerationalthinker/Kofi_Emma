@@ -60,8 +60,20 @@ function fetchRaw(name: DrumSample): Promise<ArrayBuffer | null> {
   return p;
 }
 
-/** Decodes the whole kit for one AudioContext. Missing or undecodable files are simply skipped. */
-export async function loadDrumKit(ctx: BaseAudioContext): Promise<Map<DrumSample, AudioBuffer>> {
+// Decoded buffers are shared by every engine using the same AudioContext.
+const decodedCache = new WeakMap<BaseAudioContext, Promise<Map<DrumSample, AudioBuffer>>>();
+
+/** Decodes the whole kit for one AudioContext (once per context). Missing or undecodable files are skipped. */
+export function loadDrumKit(ctx: BaseAudioContext): Promise<Map<DrumSample, AudioBuffer>> {
+  let p = decodedCache.get(ctx);
+  if (!p) {
+    p = decodeKit(ctx);
+    decodedCache.set(ctx, p);
+  }
+  return p;
+}
+
+async function decodeKit(ctx: BaseAudioContext): Promise<Map<DrumSample, AudioBuffer>> {
   const kit = new Map<DrumSample, AudioBuffer>();
   await Promise.all(
     DRUM_SAMPLES.map(async (name) => {

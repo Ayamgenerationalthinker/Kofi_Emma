@@ -7,7 +7,8 @@ import { Flame, Gauge, Clock, CheckCircle2, ArrowRight, Trophy } from "lucide-re
 import { useAppContext } from "../context/AppContext";
 import { useLocalDbVersion } from "../hooks/useLocalDb";
 import { getProgressSummary, getBpmHistory, getAccuracyHistory, getRecentSessions } from "../services/progressService";
-import { getSkillProgress, getWeakestSkill } from "../services/skillService";
+import { buildSkillTrends, lessonForSkill, skillToWorkOn, SKILL_EXPLANATION, type SkillTrend } from "../services/skillTrendService";
+import { loadTimingStore } from "../lib/timingStore";
 import { getUnlockedAchievements } from "../services/achievementService";
 import { ACHIEVEMENTS } from "../data/achievements";
 import { EmptyState } from "../components/StatusStates";
@@ -38,8 +39,15 @@ export function Progress() {
   const bpmData = getBpmHistory({ days: rangeDays }).map((p) => ({ ...p, dateLabel: formatDate(p.date) }));
   const accuracyData = getAccuracyHistory({ days: rangeDays }).map((p) => ({ ...p, dateLabel: formatDate(p.date) }));
 
-  const skills = getSkillProgress();
-  const weakestSkill = getWeakestSkill(skills);
+  const skillTrends = buildSkillTrends(db.attempts || [], loadTimingStore().sessions);
+  const focusSkill = skillToWorkOn(skillTrends);
+  const focusLesson = focusSkill
+    ? lessonForSkill(
+        focusSkill.skill,
+        (id) => !!db.progress[id] && db.progress[id].status !== "LOCKED",
+        (id) => db.progress[id]?.status === "MASTERED"
+      )
+    : null;
   const unlockedAchievements = getUnlockedAchievements();
   const recentSessions = getRecentSessions(10);
 
@@ -106,19 +114,20 @@ export function Progress() {
                   Check my timing <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            ) : weakestSkill?.hasData ? (
+            ) : focusSkill ? (
               <div>
-                <h3 className="text-base font-bold text-parchment">
-                  Focus on {weakestSkill.skill} consistency.
-                </h3>
+                <h3 className="text-base font-bold text-parchment">Work on your {focusSkill.skill.toLowerCase()} next.</h3>
                 <p className="mt-1 text-xs text-parchment/70">
-                  Your recent session data indicates {weakestSkill.skill} has {weakestSkill.percentage}% completion. Drop 10 BPM and rebuild the clean pocket.
+                  {focusSkill.latest === null
+                    ? `You have no ${focusSkill.skill.toLowerCase()} results yet. ${SKILL_EXPLANATION[focusSkill.skill]}`
+                    : `It's your lowest skill right now (${focusSkill.latest}). Slow down 10 BPM and make it clean before you speed up again.`}
                 </p>
                 <Link
-                  to="/practice"
+                  to={focusSkill.skill === "Timing" ? "/timing-coach" : focusLesson ? `/curriculum/${focusLesson.id}` : "/practice"}
                   className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-gold-500 px-4 py-2 text-xs font-bold text-charcoal-950 hover:bg-gold-400"
                 >
-                  Practice Weak Spot <ArrowRight className="h-3.5 w-3.5" />
+                  {focusSkill.skill === "Timing" ? "Do a Timing Coach take" : focusLesson ? `Practise: ${focusLesson.name}` : "Start practice"}{" "}
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             ) : (
@@ -167,32 +176,18 @@ export function Progress() {
         </div>
       )}
 
-      {/* SKILL PROFILE RADAR & PROGRESS BARS */}
+      {/* SKILLS OVER TIME */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-parchment">Skills</h2>
-          <span className="text-xs text-parchment/40">Real Performance Data</span>
+        <div>
+          <h2 className="text-xl font-bold text-parchment">Your skills, week by week</h2>
+          <p className="mt-1 text-xs text-parchment/55">
+            The last 8 weeks, from your Timing Coach takes and the attempts you log. Weeks without practice for a skill
+            are left blank.
+          </p>
         </div>
-
         <div className="grid gap-3 sm:grid-cols-2">
-          {skills.map((s) => (
-            <div key={s.skill} className="panel p-4">
-              <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="font-bold text-parchment">{s.skill}</span>
-                <span className="font-semibold text-gold-300">
-                  {s.hasData ? `${s.percentage}% (${s.masteredCount}/${s.totalCount})` : "0%"}
-                </span>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-charcoal-800">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-gold-400 to-ember-500 transition-all duration-500"
-                  style={{ width: `${s.percentage}%` }}
-                />
-              </div>
-              <p className="mt-2 text-[11px] text-parchment/40">
-                {s.hasData ? `${s.masteredCount} exercises mastered` : "Keep practicing to build this skill"}
-              </p>
-            </div>
+          {skillTrends.map((t) => (
+            <SkillTrendCard key={t.skill} trend={t} />
           ))}
         </div>
       </section>
@@ -337,4 +332,61 @@ function SummaryCard({ icon, label, value }: { icon?: React.ReactNode; label: st
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+function SkillTrendCard({ trend }: { trend: SkillTrend }) {
+  const hasData = trend.latest !== null;
+  const changeText =
+    trend.change === null ? null : trend.change === 0 ? "no change" : `${trend.change > 0 ? "+" : ""}${trend.change} since ${trend.weeks.find((w) => w.value !== null)?.label}`;
+  return (
+    <div className="panel p-4">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="font-bold text-parchment">{trend.skill}</h3>
+        <span className="font-display text-2xl font-bold text-parchment">{hasData ? trend.latest : "—"}</span>
+      </div>
+      <p className="mt-0.5 text-xs text-parchment/55">{SKILL_EXPLANATION[trend.skill]}</p>
+      {hasData ? (
+        <>
+          <div className="mt-3 h-24" aria-label={`${trend.skill} over the last 8 weeks`}>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={trend.weeks} margin={{ top: 4, right: 6, bottom: 0, left: -18 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={themeColor("line", 0.08)} vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 10, fill: themeColor("parchment", 0.55) }} interval={1} stroke={themeColor("parchment", 0.25)} />
+                <YAxis domain={[0, 100]} ticks={[0, 50, 100]} tick={{ fontSize: 10, fill: themeColor("parchment", 0.55) }} stroke={themeColor("parchment", 0.25)} />
+                <Tooltip
+                  formatter={(v: number, _n, item) => [`${v} (${item.payload.samples} ${trend.skill === "Timing" ? "takes" : "attempts"})`, trend.skill]}
+                  contentStyle={{ fontSize: 12 }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="value"
+                  stroke={themeColor("gold-500")}
+                  strokeWidth={2}
+                  dot={{ r: 3, fill: themeColor("gold-500") }}
+                  connectNulls
+                  isAnimationActive={false}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <p className="mt-1 text-xs text-parchment/60">
+            {[changeText, trend.detail, `${trend.totalSamples} ${trend.skill === "Timing" ? "takes" : "attempts"}`]
+              .filter(Boolean)
+              .join(", ")}
+          </p>
+        </>
+      ) : (
+        <p className="mt-3 text-xs text-parchment/50">
+          {trend.skill === "Timing" ? (
+            <>
+              No takes yet. <Link to="/timing-coach" className="font-semibold text-gold-300">Do a Timing Coach take</Link> to start
+              tracking it.
+            </>
+          ) : (
+            "No results yet. Log an attempt after practising a lesson that trains this skill."
+          )}
+        </p>
+      )}
+    </div>
+  );
 }
