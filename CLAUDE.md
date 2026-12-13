@@ -169,6 +169,30 @@ lesson → Review → Tempo ladder, and Home shows that same plan instead of a s
 - **Library** articles live in `src/data/libraryArticles.ts` (16 articles, categories in
   `LIBRARY_CATEGORIES`). Keep every fact checkable.
 
+## Phone and Bluetooth audio (2026-12-13)
+
+The user reported no sound over Bluetooth. `src/audio/audioOutput.ts` now owns ONE shared
+AudioContext for the whole app (engines never close it; `AudioEngine.dispose()` only disconnects its
+own gain). `resumeAudio()` resumes any non-running state (iOS goes to `"interrupted"` on a route
+change — the old code only handled `"suspended"`), sets `navigator.audioSession.type = "playback"`
+(or loops a silent `<audio>` on older iPhones) so the silent switch doesn't mute drums, and listens
+for `statechange` / `devicechange` / `visibilitychange`. Every player calls
+`audioEngine.holdOutput()` on start (inaudible ~-72 dBFS keep-alive so Bluetooth sinks don't sleep
+and swallow clicks, screen wake lock, +0.25 s lead from idle) and `releaseOutput()` on stop. Visual
+highlights use `currentTime - outputDelay` so they match what you hear on Bluetooth. Rudiment play
+modes are labelled Listen / Drums + click / Click only.
+
+## Skills over time (2026-12-13)
+
+Progress → "Your skills, week by week": Timing, Speed, Independence, Groove over the last 8 weeks
+(`src/services/skillTrendService.ts`, tested). Only real data, gaps instead of zeros: Timing = mean
+Timing Coach `accuracyPercent` per week (+ ± ms spread); Speed = clean BPM ÷ the lesson's target
+BPM (cap 100) over logged attempts; Independence = logged accuracy on COORDINATION / DOUBLE_BASS /
+African 6/8 lessons and any lesson whose `LESSON_SCORES` entry has 3+ instruments; Groove = logged
+accuracy on groove/fill/church categories and every lesson with a kit score. The "Coach says" card
+points at the weakest (or empty) skill with a lesson or the Timing Coach. The old mastered-count
+bars (`skillService.ts`) are no longer shown.
+
 ## Rudiment method (2026-12-05)
 
 Each of the 40 rudiments has a teacher-style method — Learn it → Accents and dynamics → Inversions
@@ -258,8 +282,8 @@ TODAY'S SHED hero + TODAY'S FOCUS + secondary stats, `Dashboard.tsx`), the exit-
 and "Shed Complete / Your Win" completion framing (`Practice.tsx`), and the low-pressure "keep your
 progress safe" account prompt (never forced at onboarding). **Not** implemented: the dedicated
 pause action sheet (RESUME/RESTART/CHANGE BPM/END SHED — Practice.tsx only has exit, not pause),
-adaptive/shrinking session length for short-time users, a "Playground/Free Play" mode, and a
-skill-radar (Timing/Independence/Groove/Speed/Chops) progress view. If asked to continue this UX
+adaptive/shrinking session length for short-time users, and a "Playground/Free Play" mode (the
+skill view now exists as week-by-week trends — see "Skills over time"). If asked to continue this UX
 work, start with those four gaps.
 
 ## Commands

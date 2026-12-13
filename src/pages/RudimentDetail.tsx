@@ -208,7 +208,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                 mode === "LISTEN" ? "bg-gold-500 text-charcoal-950" : "text-parchment/60 hover:text-parchment",
               ].join(" ")}
             >
-              Mode A: Listen
+              Listen
             </button>
             <button
               type="button"
@@ -218,7 +218,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                 mode === "METRONOME_AND_RUDIMENT" ? "bg-gold-500 text-charcoal-950" : "text-parchment/60 hover:text-parchment",
               ].join(" ")}
             >
-              Mode B: Metro + Demo
+              Drums + click
             </button>
             <button
               type="button"
@@ -228,7 +228,7 @@ function RudimentPracticeStudio({ rudiment }: { rudiment: NonNullable<ReturnType
                 mode === "PRACTICE" ? "bg-gold-500 text-charcoal-950" : "text-parchment/60 hover:text-parchment",
               ].join(" ")}
             >
-              Mode C: Practice
+              Click only
             </button>
           </div>
         </div>
